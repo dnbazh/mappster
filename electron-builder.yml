@@ -1,0 +1,21 @@
+appId: dev.mappster.studio
+productName: Mappster
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+asar: true
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+  artifactName: "${productName}-${version}-portable.${ext}"
+linux:
+  target:
+    - AppImage
+mac:
+  target:
+    - dmg
