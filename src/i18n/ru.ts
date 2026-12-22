@@ -216,6 +216,8 @@ export const ru: TranslationDict = {
   'settings.support.ALL_DOUBLE_OPTIMIZED.tooltip': 'Добавляет дополнительный слой подложки под хрупкие и сыпучие блоки — позволяет безопасно использовать сыпучие блоки даже в роли подложки.',
   'settings.support.blockLabel': 'Блок подложки',
   'settings.support.blockSearchPlaceholder': 'Найти блок подложки…',
+  'settings.support.includeNoobline': 'Северная опорная линия (noobline)',
+  'settings.support.includeNoobline.tooltip': 'Добавляет ряд блоков с северной стороны карты (z = 0) для корректного затенения первой строки пикселей. При отключении схема начинается сразу с карты без этого ряда.',
   'settings.support.nooblineHint': 'Используется для северной опорной линии (noobline), даже когда подложка под картой отключена.',
 
   'settings.raster.title': 'Цветопередача и смешивание',

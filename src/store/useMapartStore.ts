@@ -444,6 +444,7 @@ export function createDefaultSettings(): RenderSettings {
     moreStaircaseOptions: false,
     whereSupportBlocks: 'IMPORTANT',
     supportBlockId: 'cobblestone',
+    includeNoobline: true,
     betterColour: true,
     ditherMethod: 'FloydSteinberg',
     preprocessingEnabled: false,
@@ -1378,7 +1379,8 @@ export const useMapartStore = create<MapartStore>((set, get) => ({
           partial.staircaseMode !== undefined ||
           nextStaircaseMode !== tab.settings.staircaseMode ||
           partial.whereSupportBlocks !== undefined ||
-          partial.supportBlockId !== undefined;
+          partial.supportBlockId !== undefined ||
+          partial.includeNoobline !== undefined;
 
         const resolved = needsRecompute
           ? computeResolved({

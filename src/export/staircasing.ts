@@ -220,8 +220,10 @@ function buildRunEntries(
   whereSupportBlocks: SupportBlockMode,
   supportBlockId: string,
   supportBlockProps: Record<string, string> | undefined,
+  includeNoobline: boolean,
 ): ColumnEntry[] {
-  const hasNoobline = rStart === 0;
+  const hasNoobline = includeNoobline && rStart === 0;
+  const zOffset = includeNoobline ? 1 : 0;
   const nodes: RunNode[] = [];
   let currentY = 0;
 
@@ -259,7 +261,7 @@ function buildRunEntries(
         : undefined;
 
     nodes.push({
-      z: row + 1,
+      z: row + zOffset,
       y: currentY,
       isNoobline: false,
       mandatory: block.supportBlockMandatory,
@@ -380,6 +382,7 @@ function buildUnifiedBlocks(
   const supportBlockProps = findSupportBlockProps(supportBlockId, colorGroups);
   const staircaseMode = settings.staircaseMode;
   const whereSupportBlocks = settings.whereSupportBlocks;
+  const includeNoobline = settings.includeNoobline ?? true;
 
   const allBlocks: PlacedBlock[] = [];
 
@@ -415,6 +418,7 @@ function buildUnifiedBlocks(
         whereSupportBlocks,
         supportBlockId,
         supportBlockProps,
+        includeNoobline,
       );
 
       for (let i = 0; i < runEntries.length; i++) {
@@ -501,6 +505,8 @@ export function buildMapartRegions(params: BuildMapartRegionsParams): BuiltRegio
       }
     }
 
+    const includeNoobline = settings.includeNoobline ?? true;
+    const zOffset = includeNoobline ? 1 : 0;
     const blocks = buildUnifiedBlocks(
       segW,
       segH,
@@ -524,12 +530,14 @@ export function buildMapartRegions(params: BuildMapartRegionsParams): BuiltRegio
         posZ: 0,
         sizeX: segW,
         sizeY: blocks.length > 0 ? maxY + 1 : 1,
-        sizeZ: segH + 1,
+        sizeZ: segH + zOffset,
         blocks,
       },
     ];
   }
 
+  const includeNoobline = settings.includeNoobline ?? true;
+  const zOffset = includeNoobline ? 1 : 0;
   const globalBlocks = buildUnifiedBlocks(
     width,
     height,
@@ -553,7 +561,7 @@ export function buildMapartRegions(params: BuildMapartRegionsParams): BuiltRegio
         posZ: 0,
         sizeX: width,
         sizeY: globalBlocks.length > 0 ? maxY + 1 : 1,
-        sizeZ: height + 1,
+        sizeZ: height + zOffset,
         blocks: globalBlocks,
       },
     ];
@@ -576,17 +584,17 @@ export function buildMapartRegions(params: BuildMapartRegionsParams): BuiltRegio
     const block = globalBlocks[i];
     const mx = Math.min(mapSizeX - 1, Math.floor(block.x / SEGMENT_SIZE));
     const mz =
-      block.z === 0
+      block.z < zOffset
         ? 0
-        : Math.min(mapSizeY - 1, Math.floor((block.z - 1) / SEGMENT_SIZE));
+        : Math.min(mapSizeY - 1, Math.floor((block.z - zOffset) / SEGMENT_SIZE));
     buckets[mz][mx].push(block);
   }
 
   const regions: BuiltRegion[] = [];
   for (let mz = 0; mz < mapSizeY; mz++) {
-    const posZ = mz === 0 ? 0 : mz * SEGMENT_SIZE + 1;
+    const posZ = mz === 0 ? 0 : mz * SEGMENT_SIZE + zOffset;
     const segH = Math.min(SEGMENT_SIZE, height - mz * SEGMENT_SIZE);
-    const sizeZ = mz === 0 ? segH + 1 : segH;
+    const sizeZ = mz === 0 ? segH + zOffset : segH;
 
     for (let mx = 0; mx < mapSizeX; mx++) {
       const posX = mx * SEGMENT_SIZE;
@@ -694,6 +702,8 @@ export function computeHeightmap(
   const supportBlockProps = findSupportBlockProps(supportBlockId, colorGroups);
   const staircaseMode = settings.staircaseMode;
   const whereSupportBlocks = settings.whereSupportBlocks;
+  const includeNoobline = settings.includeNoobline ?? true;
+  const zOffset = includeNoobline ? 1 : 0;
 
   let hasBlocks = false;
   let rawAllMinY = Number.POSITIVE_INFINITY;
@@ -732,6 +742,7 @@ export function computeHeightmap(
         whereSupportBlocks,
         supportBlockId,
         supportBlockProps,
+        includeNoobline,
       );
 
       for (let i = 0; i < runEntries.length; i++) {
@@ -741,7 +752,7 @@ export function computeHeightmap(
         if (entry.y > rawAllMaxY) rawAllMaxY = entry.y;
 
         if (!entry.isSupport && !entry.isNoobline) {
-          const pixelIdx = (entry.z - 1) * width + entry.x;
+          const pixelIdx = (entry.z - zOffset) * width + entry.x;
           heights[pixelIdx] = entry.y;
           hasVisible[pixelIdx] = 1;
           if (entry.y < rawVisibleMinY) rawVisibleMinY = entry.y;

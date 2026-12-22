@@ -880,7 +880,26 @@ export const SettingsSidebar: React.FC = () => {
             })}
           </div>
 
-          {/* Searchable Support Block Floating Portal Dropdown Picker (always visible for northern noobline) */}
+          {/* Northern reference row (noobline) toggle */}
+          <div className="flex items-center justify-between gap-2 rounded-xl bg-[var(--bg-subtle)]/60 border border-[var(--border-subtle)] px-3 py-2.5">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="text-[13px] font-medium leading-tight">
+                {t('settings.support.includeNoobline')}
+              </span>
+              <InfoTooltip
+                size={14}
+                title={t('settings.support.includeNoobline')}
+                content={t('settings.support.includeNoobline.tooltip')}
+              />
+            </div>
+            <ToggleSwitch
+              checked={settings.includeNoobline ?? true}
+              onChange={(includeNoobline) => updateSettings({ includeNoobline })}
+              ariaLabel={t('settings.support.includeNoobline')}
+            />
+          </div>
+
+          {/* Searchable Support Block Floating Portal Dropdown Picker */}
           <div className="space-y-2 pt-0.5">
             <div className="text-[13px] text-[var(--text-muted)]">
               {t('settings.support.blockLabel')}
@@ -916,7 +935,7 @@ export const SettingsSidebar: React.FC = () => {
               />
             </button>
 
-            {settings.whereSupportBlocks === 'NONE' && (
+            {settings.whereSupportBlocks === 'NONE' && (settings.includeNoobline ?? true) && (
               <p className="text-xs leading-relaxed text-[var(--text-muted)] px-0.5">
                 {t('settings.support.nooblineHint')}
               </p>

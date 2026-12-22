@@ -121,6 +121,7 @@ export function computeSupportBlockCounts(
 
   const mode = settings.whereSupportBlocks;
   const staircaseMode = settings.staircaseMode;
+  const includeNoobline = settings.includeNoobline ?? true;
   const effectiveToneIndex = (idx: number): number => {
     const rawTone: ToneKey = TONE_INDEX_TO_KEY[tones[idx]] ?? 'normal';
     return TONE_KEY_TO_INDEX[resolveEffectiveTone(rawTone, staircaseMode)];
@@ -147,8 +148,8 @@ export function computeSupportBlockCounts(
       }
       const runEnd = y - 1;
 
-      // Northern noobline block when column begins at y === 0
-      if (runStart === 0) {
+      // Northern noobline block when enabled and column begins at y === 0
+      if (includeNoobline && runStart === 0) {
         supportBlocks += 1;
         const firstIdx = x;
         const firstTone = effectiveToneIndex(firstIdx);
@@ -185,7 +186,8 @@ export function computeSupportBlockCounts(
         } else if (mode === 'ALL_OPTIMIZED') {
           const hasNorth = cy > runStart;
           const hasSouth = cy < runEnd;
-          const stepUpFromNorth = (hasNorth || runStart === 0) && curTone === TONE_LIGHT;
+          const stepUpFromNorth =
+            (hasNorth || (includeNoobline && runStart === 0)) && curTone === TONE_LIGHT;
           const northMandatory = hasNorth
             ? (mandatoryByGroupId.get(colorGroupIds[(cy - 1) * width + x]) ?? false)
             : false;
@@ -216,7 +218,8 @@ export function computeSupportBlockCounts(
         } else if (mode === 'ALL_DOUBLE_OPTIMIZED') {
           const hasNorth = cy > runStart;
           const hasSouth = cy < runEnd;
-          const stepUpFromNorth = (hasNorth || runStart === 0) && curTone === TONE_LIGHT;
+          const stepUpFromNorth =
+            (hasNorth || (includeNoobline && runStart === 0)) && curTone === TONE_LIGHT;
           const southTone = hasSouth ? effectiveToneIndex((cy + 1) * width + x) : 255;
           // First under-support block always placed
           supportBlocks += 1;

@@ -39,6 +39,7 @@ function makeBaseSettings(overrides: Partial<RenderSettings> = {}): RenderSettin
     moreStaircaseOptions: false,
     whereSupportBlocks: 'IMPORTANT',
     supportBlockId: 'cobblestone',
+    includeNoobline: true,
     betterColour: true,
     ditherMethod: 'FloydSteinberg',
     preprocessingEnabled: false,

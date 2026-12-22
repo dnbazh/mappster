@@ -46,8 +46,14 @@ function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
 }
 
-function isSupportOrNooblineBlock(world: VoxelWorldIndex, x: number, y: number, z: number): boolean {
-  if (z === 0) {
+function isSupportOrNooblineBlock(
+  world: VoxelWorldIndex,
+  x: number,
+  y: number,
+  z: number,
+  includeNoobline: boolean,
+): boolean {
+  if (includeNoobline && z === 0) {
     return true;
   }
   return world.getBlock(x, y + 1, z) !== null || world.getBlock(x, y + 2, z) !== null;
@@ -390,7 +396,13 @@ const Preview3DModalContent: React.FC = () => {
           y: hit.y,
           z: hit.z,
           blockId: hit.blockId,
-          isSupport: isSupportOrNooblineBlock(world, hit.x, hit.y, hit.z),
+          isSupport: isSupportOrNooblineBlock(
+            world,
+            hit.x,
+            hit.y,
+            hit.z,
+            settings.includeNoobline ?? true,
+          ),
         });
       }
     };

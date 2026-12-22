@@ -62,6 +62,7 @@ function makeSettings(overrides: Partial<RenderSettings> = {}): RenderSettings {
     moreStaircaseOptions: false,
     whereSupportBlocks: 'ALL_OPTIMIZED',
     supportBlockId: 'cobblestone',
+    includeNoobline: true,
     betterColour: true,
     ditherMethod: 'FloydSteinberg',
     preprocessingEnabled: false,

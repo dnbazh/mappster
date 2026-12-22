@@ -381,6 +381,8 @@ export function sanitizeSettings(raw: unknown, defaults: RenderSettings): Render
     moreStaircaseOptions,
     whereSupportBlocks,
     supportBlockId,
+    includeNoobline:
+      typeof raw.includeNoobline === 'boolean' ? raw.includeNoobline : defaults.includeNoobline,
     betterColour: typeof raw.betterColour === 'boolean' ? raw.betterColour : defaults.betterColour,
     ditherMethod,
     preprocessingEnabled:

@@ -29,6 +29,7 @@ function makeSettings(overrides: Partial<RenderSettings> = {}): RenderSettings {
     moreStaircaseOptions: false,
     whereSupportBlocks: 'NONE',
     supportBlockId: 'cobblestone',
+    includeNoobline: true,
     betterColour: true,
     ditherMethod: 'FloydSteinberg',
     preprocessingEnabled: false,
@@ -840,5 +841,114 @@ describe('staircasing: all 5 modes & 4 support modes', () => {
     expect(zero.hasBlocks).toBe(false);
     expect(zero.totalHeight).toBe(0);
     expect(zero.heights).toHaveLength(0);
+  });
+
+  it('includeNoobline=false removes northern row, shifts z to 0..height-1, and matches counts and heightmap', () => {
+    const width = 4;
+    const height = 4;
+    const colorGroupIds = new Int16Array(width * height).fill(1);
+    const tones = new Uint8Array(width * height).fill(1);
+    // Give row 0 light tone in col 0 and dark tone in col 1 to verify no artificial noobline step
+    tones[0] = 2;
+    tones[1] = 0;
+
+    const settings = makeSettings({
+      staircaseMode: 'CLASSIC',
+      whereSupportBlocks: 'ALL_OPTIMIZED',
+      supportBlockId: 'netherrack',
+      includeNoobline: false,
+    });
+
+    const regions = buildMapartRegions({
+      width,
+      height,
+      colorGroupIds,
+      tones,
+      selectedBlocks: defaultSelected,
+      colorGroups,
+      settings,
+      mode: 'unified_single',
+    });
+    expect(regions).toHaveLength(1);
+    const region = regions[0];
+    expect(region.sizeX).toBe(width);
+    expect(region.sizeZ).toBe(height);
+    expect(region.blocks.every((b) => b.z >= 0 && b.z < height)).toBe(true);
+    expect(region.blocks.filter((b) => b.z === 0 && b.blockId === 'netherrack')).toHaveLength(0);
+
+    const expectedSupports = computeSupportBlockCounts(
+      width,
+      height,
+      colorGroupIds,
+      tones,
+      defaultSelected,
+      colorGroups,
+      settings,
+    );
+    expect(region.blocks.length - width * height).toBe(expectedSupports);
+
+    const hm = computeHeightmap({
+      width,
+      height,
+      colorGroupIds,
+      tones,
+      selectedBlocks: defaultSelected,
+      colorGroups,
+      settings,
+    });
+    for (let x = 0; x < width; x++) {
+      for (let r = 0; r < height; r++) {
+        const colBlocks = region.blocks.filter((b) => b.x === x && b.z === r);
+        const topY = Math.max(...colBlocks.map((b) => b.y));
+        expect(hm.heights[r * width + x]).toBe(topY);
+      }
+    }
+  });
+
+  it('includeNoobline=false works across unified_subregions and single_segment modes', () => {
+    const width = 128;
+    const height = 256;
+    const colorGroupIds = new Int16Array(width * height).fill(1);
+    const tones = new Uint8Array(width * height).fill(1);
+    const settings = makeSettings({
+      staircaseMode: 'VALLEY',
+      whereSupportBlocks: 'NONE',
+      includeNoobline: false,
+    });
+
+    const subregions = buildMapartRegions({
+      width,
+      height,
+      colorGroupIds,
+      tones,
+      selectedBlocks: defaultSelected,
+      colorGroups,
+      settings,
+      mode: 'unified_subregions',
+    });
+    expect(subregions).toHaveLength(2);
+    expect(subregions[0].posZ).toBe(0);
+    expect(subregions[0].sizeZ).toBe(128);
+    expect(subregions[0].blocks).toHaveLength(128 * 128);
+    expect(subregions[1].posZ).toBe(128);
+    expect(subregions[1].sizeZ).toBe(128);
+    expect(subregions[1].blocks).toHaveLength(128 * 128);
+
+    const singleSeg = buildMapartRegions({
+      width,
+      height,
+      colorGroupIds,
+      tones,
+      selectedBlocks: defaultSelected,
+      colorGroups,
+      settings,
+      mode: 'single_segment',
+      segmentX: 0,
+      segmentY: 1,
+    });
+    expect(singleSeg).toHaveLength(1);
+    expect(singleSeg[0].sizeX).toBe(128);
+    expect(singleSeg[0].sizeZ).toBe(128);
+    expect(singleSeg[0].blocks).toHaveLength(128 * 128);
   });
 });

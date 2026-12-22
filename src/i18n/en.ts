@@ -214,6 +214,8 @@ export const en = {
   'settings.support.ALL_DOUBLE_OPTIMIZED.tooltip': 'Adds an extra support layer under fragile or gravity-affected blocks, allowing even gravity blocks to be used safely as support.',
   'settings.support.blockLabel': 'Support Block',
   'settings.support.blockSearchPlaceholder': 'Search support block…',
+  'settings.support.includeNoobline': 'Northern reference row (noobline)',
+  'settings.support.includeNoobline.tooltip': 'Adds a reference row along the north edge (z = 0) so the first row of map pixels receives accurate shading. When off, the schematic starts directly with the map.',
   'settings.support.nooblineHint': 'Used for the northern reference row (noobline) even when under-map supports are off.',
 
   'settings.raster.title': 'Color & Dithering',

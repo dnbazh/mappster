@@ -99,6 +99,7 @@ export interface RenderSettings {
   moreStaircaseOptions: boolean;
   whereSupportBlocks: SupportBlockMode;
   supportBlockId: string;
+  includeNoobline: boolean;
   betterColour: boolean;
   ditherMethod: DitherMethodId;
   preprocessingEnabled: boolean;
