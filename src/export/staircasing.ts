@@ -12,6 +12,8 @@ export interface PlacedBlock {
   y: number;
   z: number;
   blockId: string;
+  /** Original unique palette block ID when distinct from `blockId` (e.g. `oak_log_horizontal` -> `oak_log`). */
+  paletteId?: string;
   nbtProps?: Record<string, string>;
 }
 
@@ -63,6 +65,7 @@ interface RunNode {
   isNoobline: boolean;
   mandatory: boolean;
   blockId: string;
+  paletteId?: string;
   nbtProps?: Record<string, string>;
 }
 
@@ -71,6 +74,7 @@ interface ColumnEntry {
   y: number;
   z: number;
   blockId: string;
+  paletteId?: string;
   nbtProps?: Record<string, string>;
   isSupport: boolean;
   isNoobline: boolean;
@@ -120,20 +124,25 @@ function buildBlockLookup(
   return lookup;
 }
 
-function findSupportBlockProps(
+function resolveSupportBlockMeta(
   supportBlockId: string,
   colorGroups: ColorGroup[],
-): Record<string, string> | undefined {
+): { blockId: string; nbtProps?: Record<string, string> } {
   for (const group of colorGroups) {
     for (const block of group.blocks) {
       if (block.id === supportBlockId) {
-        return block.nbtProps && Object.keys(block.nbtProps).length > 0
-          ? block.nbtProps
-          : undefined;
+        const mcBlockId = normalizeBlockId(block.mcId ?? block.id, block.id);
+        return {
+          blockId: mcBlockId,
+          nbtProps:
+            block.nbtProps && Object.keys(block.nbtProps).length > 0
+              ? block.nbtProps
+              : undefined,
+        };
       }
     }
   }
-  return undefined;
+  return { blockId: supportBlockId };
 }
 
 function applyValleyPullDown(entries: ColumnEntry[]): void {
@@ -260,12 +269,15 @@ function buildRunEntries(
         ? block.nbtProps
         : undefined;
 
+    const resolvedBlockId = block.mcId ?? block.id;
+
     nodes.push({
       z: row + zOffset,
       y: currentY,
       isNoobline: false,
       mandatory: block.supportBlockMandatory,
-      blockId: normalizeBlockId(block.id, block.id),
+      blockId: normalizeBlockId(resolvedBlockId, resolvedBlockId),
+      paletteId: block.mcId ? block.id : undefined,
       nbtProps,
     });
   }
@@ -284,6 +296,7 @@ function buildRunEntries(
       y: node.y,
       z: node.z,
       blockId: node.blockId,
+      paletteId: node.paletteId,
       nbtProps: node.nbtProps,
       isSupport: false,
       isNoobline: node.isNoobline,
@@ -378,8 +391,10 @@ function buildUnifiedBlocks(
   settings: RenderSettings,
 ): PlacedBlock[] {
   const blockLookup = buildBlockLookup(colorGroups, selectedBlocks);
-  const supportBlockId = normalizeBlockId(settings.supportBlockId, 'cobblestone');
-  const supportBlockProps = findSupportBlockProps(supportBlockId, colorGroups);
+  const rawSupportBlockId = normalizeBlockId(settings.supportBlockId, 'cobblestone');
+  const resolvedSupport = resolveSupportBlockMeta(rawSupportBlockId, colorGroups);
+  const supportBlockId = resolvedSupport.blockId;
+  const supportBlockProps = resolvedSupport.nbtProps;
   const staircaseMode = settings.staircaseMode;
   const whereSupportBlocks = settings.whereSupportBlocks;
   const includeNoobline = settings.includeNoobline ?? true;
@@ -423,20 +438,18 @@ function buildUnifiedBlocks(
 
       for (let i = 0; i < runEntries.length; i++) {
         const entry = runEntries[i];
-        const placed: PlacedBlock = entry.nbtProps
-          ? {
-              x: entry.x,
-              y: entry.y,
-              z: entry.z,
-              blockId: entry.blockId,
-              nbtProps: entry.nbtProps,
-            }
-          : {
-              x: entry.x,
-              y: entry.y,
-              z: entry.z,
-              blockId: entry.blockId,
-            };
+        const placed: PlacedBlock = {
+          x: entry.x,
+          y: entry.y,
+          z: entry.z,
+          blockId: entry.blockId,
+        };
+        if (entry.paletteId) {
+          placed.paletteId = entry.paletteId;
+        }
+        if (entry.nbtProps) {
+          placed.nbtProps = entry.nbtProps;
+        }
         allBlocks.push(placed);
       }
     }
@@ -629,20 +642,19 @@ export function buildMapartRegions(params: BuildMapartRegionsParams): BuiltRegio
 
       for (let i = 0; i < bucket.length; i++) {
         const b = bucket[i];
-        localBlocks[i] = b.nbtProps
-          ? {
-              x: b.x - posX,
-              y: b.y - posY,
-              z: b.z - posZ,
-              blockId: b.blockId,
-              nbtProps: b.nbtProps,
-            }
-          : {
-              x: b.x - posX,
-              y: b.y - posY,
-              z: b.z - posZ,
-              blockId: b.blockId,
-            };
+        const local: PlacedBlock = {
+          x: b.x - posX,
+          y: b.y - posY,
+          z: b.z - posZ,
+          blockId: b.blockId,
+        };
+        if (b.paletteId) {
+          local.paletteId = b.paletteId;
+        }
+        if (b.nbtProps) {
+          local.nbtProps = b.nbtProps;
+        }
+        localBlocks[i] = local;
       }
 
       regions.push({
@@ -698,8 +710,10 @@ export function computeHeightmap(
   const hasVisible = new Uint8Array(totalPixels);
 
   const blockLookup = buildBlockLookup(colorGroups, selectedBlocks);
-  const supportBlockId = normalizeBlockId(settings.supportBlockId, 'cobblestone');
-  const supportBlockProps = findSupportBlockProps(supportBlockId, colorGroups);
+  const rawSupportBlockId = normalizeBlockId(settings.supportBlockId, 'cobblestone');
+  const resolvedSupport = resolveSupportBlockMeta(rawSupportBlockId, colorGroups);
+  const supportBlockId = resolvedSupport.blockId;
+  const supportBlockProps = resolvedSupport.nbtProps;
   const staircaseMode = settings.staircaseMode;
   const whereSupportBlocks = settings.whereSupportBlocks;
   const includeNoobline = settings.includeNoobline ?? true;

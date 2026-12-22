@@ -34,6 +34,7 @@ import {
   loadLocalStateV2,
   loadProjectFromIndexedDB,
   sanitizeFloatingToolbarLayout,
+  sanitizeSettings,
   saveLocalState,
   saveLocalStateV2,
   saveProjectToIndexedDB,
@@ -2997,6 +2998,21 @@ describe('useMapartStore', () => {
           (globalThis as { window?: unknown }).window = prevWindow;
         }
       }
+    });
+
+    it('rejects synthetic horizontal variant IDs as supportBlockId while accepting base Minecraft block IDs', () => {
+      const defaults = createDefaultSettings();
+      const withSynthetic = sanitizeSettings(
+        { ...defaults, supportBlockId: 'oak_log_horizontal' },
+        defaults,
+      );
+      expect(withSynthetic.supportBlockId).toBe(defaults.supportBlockId);
+
+      const withBaseLog = sanitizeSettings(
+        { ...defaults, supportBlockId: 'oak_log' },
+        defaults,
+      );
+      expect(withBaseLog.supportBlockId).toBe('oak_log');
     });
   });
 });

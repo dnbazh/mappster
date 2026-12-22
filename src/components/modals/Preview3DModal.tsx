@@ -27,6 +27,7 @@ interface SelectedVoxelInfo {
   y: number;
   z: number;
   blockId: string;
+  paletteId?: string;
   isSupport: boolean;
 }
 
@@ -396,6 +397,7 @@ const Preview3DModalContent: React.FC = () => {
           y: hit.y,
           z: hit.z,
           blockId: hit.blockId,
+          paletteId: hit.paletteId,
           isSupport: isSupportOrNooblineBlock(
             world,
             hit.x,
@@ -762,7 +764,7 @@ const Preview3DModalContent: React.FC = () => {
   }, [isEmpty, region, world, handleClose]);
 
   const selectedPaletteBlock = selectedBlock
-    ? BLOCK_BY_ID.get(selectedBlock.blockId)?.block ?? null
+    ? BLOCK_BY_ID.get(selectedBlock.paletteId ?? selectedBlock.blockId)?.block ?? null
     : null;
   const selectedBlockDisplayName = selectedPaletteBlock
     ? locale === 'ru'
@@ -913,7 +915,8 @@ const Preview3DModalContent: React.FC = () => {
         {selectedBlock !== null && !isEmpty && !webglError && (
           <div className="studio-glass pointer-events-auto flex max-w-[290px] items-start gap-3 rounded-2xl px-3.5 py-3 text-[var(--text-primary)]">
             <BlockSprite
-              blockId={selectedBlock.blockId}
+              block={selectedPaletteBlock}
+              blockId={selectedBlock.paletteId ?? selectedBlock.blockId}
               size={32}
               className="mt-0.5 rounded-md border border-[var(--border-subtle)]"
             />
@@ -923,6 +926,9 @@ const Preview3DModalContent: React.FC = () => {
               </div>
               <div className="mt-0.5 truncate font-mono text-[11px] text-[var(--text-muted)]">
                 minecraft:{selectedBlock.blockId}
+                {selectedPaletteBlock?.nbtProps?.axis
+                  ? ` [axis=${selectedPaletteBlock.nbtProps.axis}]`
+                  : ''}
               </div>
               <div className="mt-1.5 font-mono text-xs text-[var(--text-secondary)]">
                 {t('preview3d.wailaCoords', {

@@ -13,6 +13,8 @@ export type RgbTuple = [number, number, number];
 
 export interface PaletteBlock {
   id: string;
+  /** Real Minecraft block ID when distinct from unique palette `id` (e.g. horizontal logs `oak_log_horizontal` -> `oak_log`). */
+  mcId?: string;
   nameEn: string;
   nameRu: string;
   supportBlockMandatory: boolean;

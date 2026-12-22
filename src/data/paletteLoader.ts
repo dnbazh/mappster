@@ -95,6 +95,17 @@ export const BUILTIN_PRESETS: PalettePreset[] = [
   ),
 ];
 
+export function getMinecraftBlockId(block: Pick<PaletteBlock, 'id' | 'mcId'>): string {
+  return block.mcId ?? block.id;
+}
+
 export const ALL_SUPPORT_BLOCK_CANDIDATES: PaletteBlock[] = PALETTE_DATA.colorGroups
   .flatMap((g) => g.blocks)
-  .filter((b) => !b.supportBlockMandatory && !b.id.endsWith('_slab') && !b.id.endsWith('_leaves'));
+  .filter(
+    (b) =>
+      !b.supportBlockMandatory &&
+      !b.mcId &&
+      b.id !== 'sculk_shrieker' &&
+      !b.id.endsWith('_slab') &&
+      !b.id.endsWith('_leaves'),
+  );

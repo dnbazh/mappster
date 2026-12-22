@@ -1,7 +1,7 @@
 {
   "mcVersion": "26.4.1",
   "dataVersion": 5141,
-  "atlas": { "path": "textures/blocks-atlas.png", "tileSize": 16, "cols": 16, "rows": 34 },
+  "atlas": { "path": "textures/blocks-atlas.png", "tileSize": 16, "cols": 16, "rows": 36 },
   "colorGroups": [
     {
       "id": 1,
@@ -63,7 +63,9 @@
         "light": [199, 199, 199]
       },
       "blocks": [
-        { "id": "cobweb", "nameEn": "Cobweb", "nameRu": "Паутина", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 1] }
+        { "id": "cobweb", "nameEn": "Cobweb", "nameRu": "Паутина", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 1] },
+        { "id": "mushroom_stem", "nameEn": "Mushroom Stem", "nameRu": "Ножка гриба", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 1] },
+        { "id": "white_candle", "nameEn": "White Candle", "nameRu": "Белая свеча", "supportBlockMandatory": true, "flammable": false, "atlas": [9, 1] }
       ]
     },
     {
@@ -77,8 +79,8 @@
         "light": [255, 0, 0]
       },
       "blocks": [
-        { "id": "redstone_block", "nameEn": "Block of Redstone", "nameRu": "Редстоуновый блок", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 1] },
-        { "id": "tnt", "nameEn": "TNT", "nameRu": "Динамит", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 1] }
+        { "id": "redstone_block", "nameEn": "Block of Redstone", "nameRu": "Редстоуновый блок", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 1] },
+        { "id": "tnt", "nameEn": "TNT", "nameRu": "Динамит", "supportBlockMandatory": false, "flammable": true, "atlas": [11, 1] }
       ]
     },
     {
@@ -92,12 +94,12 @@
         "light": [160, 160, 255]
       },
       "blocks": [
-        { "id": "ice", "nameEn": "Ice", "nameRu": "Лёд", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 1] },
-        { "id": "packed_ice", "nameEn": "Packed Ice", "nameRu": "Плотный лёд", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 1] },
-        { "id": "packed_ice_brick_slab", "nameEn": "Packed Ice Brick Slab", "nameRu": "Плита из плотного ледяного кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 1], "nbtProps": { "type": "bottom" } },
-        { "id": "blue_ice", "nameEn": "Blue Ice", "nameRu": "Синий лёд", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 1] },
-        { "id": "chiseled_packed_ice", "nameEn": "Chiseled Packed Ice", "nameRu": "Резной плотный лёд", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 1] },
-        { "id": "packed_ice_bricks", "nameEn": "Packed Ice Bricks", "nameRu": "Плотные ледяные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 1] }
+        { "id": "ice", "nameEn": "Ice", "nameRu": "Лёд", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 1] },
+        { "id": "packed_ice", "nameEn": "Packed Ice", "nameRu": "Плотный лёд", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 1] },
+        { "id": "packed_ice_brick_slab", "nameEn": "Packed Ice Brick Slab", "nameRu": "Плита из плотного ледяного кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 1], "nbtProps": { "type": "bottom" } },
+        { "id": "blue_ice", "nameEn": "Blue Ice", "nameRu": "Синий лёд", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 1] },
+        { "id": "chiseled_packed_ice", "nameEn": "Chiseled Packed Ice", "nameRu": "Резной плотный лёд", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 2] },
+        { "id": "packed_ice_bricks", "nameEn": "Packed Ice Bricks", "nameRu": "Плотные ледяные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 2] }
       ]
     },
     {
@@ -111,10 +113,12 @@
         "light": [167, 167, 167]
       },
       "blocks": [
-        { "id": "iron_block", "nameEn": "Block of Iron", "nameRu": "Железный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 2] },
-        { "id": "lodestone", "nameEn": "Lodestone", "nameRu": "Магнетит", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 2] },
-        { "id": "pale_oak_leaves", "nameEn": "Pale Oak Leaves", "nameRu": "Листья бледного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 2], "nbtProps": { "persistent": "true" } },
-        { "id": "heavy_weighted_pressure_plate", "nameEn": "Heavy Weighted Pressure Plate", "nameRu": "Большегрузная весовая пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [3, 2] }
+        { "id": "iron_block", "nameEn": "Block of Iron", "nameRu": "Железный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 2] },
+        { "id": "lodestone", "nameEn": "Lodestone", "nameRu": "Магнетит", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 2] },
+        { "id": "pale_oak_leaves", "nameEn": "Pale Oak Leaves", "nameRu": "Листья бледного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [4, 2], "nbtProps": { "persistent": "true" } },
+        { "id": "brewing_stand", "nameEn": "Brewing Stand", "nameRu": "Зельеварка", "supportBlockMandatory": true, "flammable": false, "atlas": [5, 2] },
+        { "id": "heavy_weighted_pressure_plate", "nameEn": "Heavy Weighted Pressure Plate", "nameRu": "Большегрузная весовая пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [6, 2] },
+        { "id": "iron_trapdoor", "nameEn": "Iron Trapdoor", "nameRu": "Железный люк", "supportBlockMandatory": true, "flammable": false, "atlas": [7, 2], "nbtProps": { "half": "bottom" } }
       ]
     },
     {
@@ -128,15 +132,16 @@
         "light": [0, 124, 0]
       },
       "blocks": [
-        { "id": "acacia_leaves", "nameEn": "Acacia Leaves", "nameRu": "Акациевые листья", "supportBlockMandatory": false, "flammable": true, "atlas": [4, 2], "nbtProps": { "persistent": "true" } },
-        { "id": "azalea_leaves", "nameEn": "Azalea Leaves", "nameRu": "Листья азалии", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 2], "nbtProps": { "persistent": "true" } },
-        { "id": "birch_leaves", "nameEn": "Birch Leaves", "nameRu": "Берёзовые листья", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 2], "nbtProps": { "persistent": "true" } },
-        { "id": "dark_oak_leaves", "nameEn": "Dark Oak Leaves", "nameRu": "Листья тёмного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [7, 2], "nbtProps": { "persistent": "true" } },
-        { "id": "flowering_azalea_leaves", "nameEn": "Flowering Azalea Leaves", "nameRu": "Листья цветущей азалии", "supportBlockMandatory": false, "flammable": true, "atlas": [8, 2], "nbtProps": { "persistent": "true" } },
-        { "id": "jungle_leaves", "nameEn": "Jungle Leaves", "nameRu": "Листья джунглевого дерева", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 2], "nbtProps": { "persistent": "true" } },
-        { "id": "mangrove_leaves", "nameEn": "Mangrove Leaves", "nameRu": "Мангровые листья", "supportBlockMandatory": false, "flammable": true, "atlas": [10, 2], "nbtProps": { "persistent": "true" } },
-        { "id": "oak_leaves", "nameEn": "Oak Leaves", "nameRu": "Дубовые листья", "supportBlockMandatory": false, "flammable": true, "atlas": [11, 2], "nbtProps": { "persistent": "true" } },
-        { "id": "spruce_leaves", "nameEn": "Spruce Leaves", "nameRu": "Хвоя", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 2], "nbtProps": { "persistent": "true" } }
+        { "id": "acacia_leaves", "nameEn": "Acacia Leaves", "nameRu": "Акациевые листья", "supportBlockMandatory": false, "flammable": true, "atlas": [8, 2], "nbtProps": { "persistent": "true" } },
+        { "id": "azalea_leaves", "nameEn": "Azalea Leaves", "nameRu": "Листья азалии", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 2], "nbtProps": { "persistent": "true" } },
+        { "id": "birch_leaves", "nameEn": "Birch Leaves", "nameRu": "Берёзовые листья", "supportBlockMandatory": false, "flammable": true, "atlas": [10, 2], "nbtProps": { "persistent": "true" } },
+        { "id": "dark_oak_leaves", "nameEn": "Dark Oak Leaves", "nameRu": "Листья тёмного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [11, 2], "nbtProps": { "persistent": "true" } },
+        { "id": "flowering_azalea_leaves", "nameEn": "Flowering Azalea Leaves", "nameRu": "Листья цветущей азалии", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 2], "nbtProps": { "persistent": "true" } },
+        { "id": "jungle_leaves", "nameEn": "Jungle Leaves", "nameRu": "Листья джунглевого дерева", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 2], "nbtProps": { "persistent": "true" } },
+        { "id": "mangrove_leaves", "nameEn": "Mangrove Leaves", "nameRu": "Мангровые листья", "supportBlockMandatory": false, "flammable": true, "atlas": [14, 2], "nbtProps": { "persistent": "true" } },
+        { "id": "oak_leaves", "nameEn": "Oak Leaves", "nameRu": "Дубовые листья", "supportBlockMandatory": false, "flammable": true, "atlas": [15, 2], "nbtProps": { "persistent": "true" } },
+        { "id": "spruce_leaves", "nameEn": "Spruce Leaves", "nameRu": "Хвоя", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 3], "nbtProps": { "persistent": "true" } },
+        { "id": "bamboo_block_horizontal", "mcId": "bamboo_block", "nameEn": "Block of Bamboo (Horizontal)", "nameRu": "Блок бамбука (гориз.)", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 3], "nbtProps": { "axis": "x" } }
       ]
     },
     {
@@ -150,18 +155,18 @@
         "light": [255, 255, 255]
       },
       "blocks": [
-        { "id": "white_wool", "nameEn": "White Wool", "nameRu": "Белая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [14, 2] },
-        { "id": "white_carpet", "nameEn": "White Carpet", "nameRu": "Белый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [13, 2] },
-        { "id": "snow_block", "nameEn": "Snow Block", "nameRu": "Блок снега", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 2] },
-        { "id": "white_concrete", "nameEn": "White Concrete", "nameRu": "Белый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 3] },
-        { "id": "white_concrete_powder", "nameEn": "White Concrete Powder", "nameRu": "Белый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [1, 3] },
-        { "id": "snow_brick_slab", "nameEn": "Snow Brick Slab", "nameRu": "Плита из снежного кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 3], "nbtProps": { "type": "bottom" } },
-        { "id": "white_concrete_slab", "nameEn": "White Concrete Slab", "nameRu": "Белая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 3], "nbtProps": { "type": "bottom" } },
-        { "id": "white_wool_slab", "nameEn": "White Wool Slab", "nameRu": "Белая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [4, 3], "nbtProps": { "type": "bottom" } },
-        { "id": "snow", "nameEn": "Snow", "nameRu": "Снег", "supportBlockMandatory": true, "flammable": false, "atlas": [5, 3] },
-        { "id": "snow_bricks", "nameEn": "Snow Bricks", "nameRu": "Снежные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 3] },
-        { "id": "white_stained_glass", "nameEn": "White Stained Glass", "nameRu": "Белое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 3] },
-        { "id": "white_glazed_terracotta", "nameEn": "White Glazed Terracotta", "nameRu": "Белая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 3] }
+        { "id": "white_wool", "nameEn": "White Wool", "nameRu": "Белая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 3] },
+        { "id": "white_carpet", "nameEn": "White Carpet", "nameRu": "Белый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [3, 3] },
+        { "id": "snow_block", "nameEn": "Snow Block", "nameRu": "Блок снега", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 3] },
+        { "id": "white_concrete", "nameEn": "White Concrete", "nameRu": "Белый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 3] },
+        { "id": "white_concrete_powder", "nameEn": "White Concrete Powder", "nameRu": "Белый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [6, 3] },
+        { "id": "snow_brick_slab", "nameEn": "Snow Brick Slab", "nameRu": "Плита из снежного кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 3], "nbtProps": { "type": "bottom" } },
+        { "id": "white_concrete_slab", "nameEn": "White Concrete Slab", "nameRu": "Белая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 3], "nbtProps": { "type": "bottom" } },
+        { "id": "white_wool_slab", "nameEn": "White Wool Slab", "nameRu": "Белая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 3], "nbtProps": { "type": "bottom" } },
+        { "id": "snow", "nameEn": "Snow", "nameRu": "Снег", "supportBlockMandatory": true, "flammable": false, "atlas": [10, 3] },
+        { "id": "snow_bricks", "nameEn": "Snow Bricks", "nameRu": "Снежные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 3] },
+        { "id": "white_stained_glass", "nameEn": "White Stained Glass", "nameRu": "Белое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 3] },
+        { "id": "white_glazed_terracotta", "nameEn": "White Glazed Terracotta", "nameRu": "Белая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 3] }
       ]
     },
     {
@@ -175,7 +180,7 @@
         "light": [164, 168, 184]
       },
       "blocks": [
-        { "id": "clay", "nameEn": "Clay", "nameRu": "Глина", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 3] }
+        { "id": "clay", "nameEn": "Clay", "nameRu": "Глина", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 3] }
       ]
     },
     {
@@ -189,23 +194,23 @@
         "light": [151, 109, 77]
       },
       "blocks": [
-        { "id": "dirt", "nameEn": "Dirt", "nameRu": "Земля", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 3] },
-        { "id": "jungle_planks", "nameEn": "Jungle Planks", "nameRu": "Доски из джунглевого дерева", "supportBlockMandatory": false, "flammable": true, "atlas": [11, 3] },
-        { "id": "granite_slab", "nameEn": "Granite Slab", "nameRu": "Гранитная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 3], "nbtProps": { "type": "bottom" } },
-        { "id": "jungle_slab", "nameEn": "Jungle Slab", "nameRu": "Плита из джунглевого дерева", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 3], "nbtProps": { "type": "bottom" } },
-        { "id": "polished_granite_slab", "nameEn": "Polished Granite Slab", "nameRu": "Плита из полированного гранита", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 3], "nbtProps": { "type": "bottom" } },
-        { "id": "jungle_log", "nameEn": "Jungle Log", "nameRu": "Бревно джунглевого дерева", "supportBlockMandatory": false, "flammable": true, "atlas": [15, 3] },
-        { "id": "jungle_wood", "nameEn": "Jungle Wood", "nameRu": "Древесина джунглевого дерева", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 4] },
-        { "id": "stripped_jungle_log", "nameEn": "Stripped Jungle Log", "nameRu": "Обтёсанное бревно джунглевого дерева", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 4] },
-        { "id": "stripped_jungle_wood", "nameEn": "Stripped Jungle Wood", "nameRu": "Обтёсанная древесина джунглевого дерева", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 4] },
-        { "id": "brown_mushroom_block", "nameEn": "Brown Mushroom Block", "nameRu": "Блок коричневого гриба", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 4] },
-        { "id": "coarse_dirt", "nameEn": "Coarse Dirt", "nameRu": "Каменистая земля", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 4] },
-        { "id": "granite", "nameEn": "Granite", "nameRu": "Гранит", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 4] },
-        { "id": "jukebox", "nameEn": "Jukebox", "nameRu": "Проигрыватель", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 4] },
-        { "id": "packed_mud", "nameEn": "Packed Mud", "nameRu": "Плотная грязь", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 4] },
-        { "id": "polished_granite", "nameEn": "Polished Granite", "nameRu": "Полированный гранит", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 4] },
-        { "id": "rooted_dirt", "nameEn": "Rooted Dirt", "nameRu": "Корнистая земля", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 4] },
-        { "id": "jungle_pressure_plate", "nameEn": "Jungle Pressure Plate", "nameRu": "Нажимная пластина из джунглевого дерева", "supportBlockMandatory": true, "flammable": false, "atlas": [10, 4] }
+        { "id": "dirt", "nameEn": "Dirt", "nameRu": "Земля", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 3] },
+        { "id": "jungle_planks", "nameEn": "Jungle Planks", "nameRu": "Доски из джунглевого дерева", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 4] },
+        { "id": "granite_slab", "nameEn": "Granite Slab", "nameRu": "Гранитная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 4], "nbtProps": { "type": "bottom" } },
+        { "id": "jungle_slab", "nameEn": "Jungle Slab", "nameRu": "Плита из джунглевого дерева", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 4], "nbtProps": { "type": "bottom" } },
+        { "id": "polished_granite_slab", "nameEn": "Polished Granite Slab", "nameRu": "Плита из полированного гранита", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 4], "nbtProps": { "type": "bottom" } },
+        { "id": "jungle_log", "nameEn": "Jungle Log", "nameRu": "Бревно джунглевого дерева", "supportBlockMandatory": false, "flammable": true, "atlas": [4, 4] },
+        { "id": "jungle_wood", "nameEn": "Jungle Wood", "nameRu": "Древесина джунглевого дерева", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 4] },
+        { "id": "stripped_jungle_log", "nameEn": "Stripped Jungle Log", "nameRu": "Обтёсанное бревно джунглевого дерева", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 4] },
+        { "id": "stripped_jungle_wood", "nameEn": "Stripped Jungle Wood", "nameRu": "Обтёсанная древесина джунглевого дерева", "supportBlockMandatory": false, "flammable": true, "atlas": [7, 4] },
+        { "id": "brown_mushroom_block", "nameEn": "Brown Mushroom Block", "nameRu": "Блок коричневого гриба", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 4] },
+        { "id": "coarse_dirt", "nameEn": "Coarse Dirt", "nameRu": "Каменистая земля", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 4] },
+        { "id": "granite", "nameEn": "Granite", "nameRu": "Гранит", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 4] },
+        { "id": "jukebox", "nameEn": "Jukebox", "nameRu": "Проигрыватель", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 4] },
+        { "id": "packed_mud", "nameEn": "Packed Mud", "nameRu": "Плотная грязь", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 4] },
+        { "id": "polished_granite", "nameEn": "Polished Granite", "nameRu": "Полированный гранит", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 4] },
+        { "id": "rooted_dirt", "nameEn": "Rooted Dirt", "nameRu": "Корнистая земля", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 4] },
+        { "id": "jungle_pressure_plate", "nameEn": "Jungle Pressure Plate", "nameRu": "Нажимная пластина из джунглевого дерева", "supportBlockMandatory": true, "flammable": false, "atlas": [15, 4] }
       ]
     },
     {
@@ -219,44 +224,46 @@
         "light": [112, 112, 112]
       },
       "blocks": [
-        { "id": "cobblestone", "nameEn": "Cobblestone", "nameRu": "Булыжник", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 4] },
-        { "id": "stone", "nameEn": "Stone", "nameRu": "Камень", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 4] },
-        { "id": "andesite_slab", "nameEn": "Andesite Slab", "nameRu": "Андезитовая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 4], "nbtProps": { "type": "bottom" } },
-        { "id": "cobblestone_slab", "nameEn": "Cobblestone Slab", "nameRu": "Булыжная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 4], "nbtProps": { "type": "bottom" } },
-        { "id": "mossy_cobblestone_slab", "nameEn": "Mossy Cobblestone Slab", "nameRu": "Замшелая булыжная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 4], "nbtProps": { "type": "bottom" } },
-        { "id": "mossy_stone_brick_slab", "nameEn": "Mossy Stone Brick Slab", "nameRu": "Плита из замшелого каменного кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 5], "nbtProps": { "type": "bottom" } },
-        { "id": "polished_andesite_slab", "nameEn": "Polished Andesite Slab", "nameRu": "Плита из полированного андезита", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 5], "nbtProps": { "type": "bottom" } },
-        { "id": "smooth_stone_slab", "nameEn": "Smooth Stone Slab", "nameRu": "Плита из гладкого камня", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 5], "nbtProps": { "type": "bottom" } },
-        { "id": "stone_brick_slab", "nameEn": "Stone Brick Slab", "nameRu": "Плита из каменного кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 5], "nbtProps": { "type": "bottom" } },
-        { "id": "stone_slab", "nameEn": "Stone Slab", "nameRu": "Каменная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 5], "nbtProps": { "type": "bottom" } },
-        { "id": "pale_oak_wood", "nameEn": "Pale Oak Wood", "nameRu": "Древесина бледного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 5] },
-        { "id": "andesite", "nameEn": "Andesite", "nameRu": "Андезит", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 5] },
-        { "id": "blast_furnace", "nameEn": "Blast Furnace", "nameRu": "Плавильная печь", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 5] },
-        { "id": "chiseled_stone_bricks", "nameEn": "Chiseled Stone Bricks", "nameRu": "Резные каменные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 5] },
-        { "id": "cracked_stone_bricks", "nameEn": "Cracked Stone Bricks", "nameRu": "Потрескавшиеся каменные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 5] },
-        { "id": "crafter", "nameEn": "Crafter", "nameRu": "Сборщик", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 5] },
-        { "id": "dispenser", "nameEn": "Dispenser", "nameRu": "Раздатчик", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 5] },
-        { "id": "dropper", "nameEn": "Dropper", "nameRu": "Выбрасыватель", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 5] },
-        { "id": "furnace", "nameEn": "Furnace", "nameRu": "Печь", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 5] },
-        { "id": "gravel", "nameEn": "Gravel", "nameRu": "Гравий", "supportBlockMandatory": true, "flammable": false, "atlas": [14, 5] },
-        { "id": "mossy_cobblestone", "nameEn": "Mossy Cobblestone", "nameRu": "Замшелый булыжник", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 5] },
-        { "id": "mossy_stone_bricks", "nameEn": "Mossy Stone Bricks", "nameRu": "Замшелые каменные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 6] },
-        { "id": "observer", "nameEn": "Observer", "nameRu": "Наблюдатель", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 6] },
-        { "id": "piston", "nameEn": "Piston", "nameRu": "Поршень", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 6] },
-        { "id": "polished_andesite", "nameEn": "Polished Andesite", "nameRu": "Полированный андезит", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 6] },
-        { "id": "smoker", "nameEn": "Smoker", "nameRu": "Коптильня", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 6] },
-        { "id": "smooth_stone", "nameEn": "Smooth Stone", "nameRu": "Гладкий камень", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 6] },
-        { "id": "sticky_piston", "nameEn": "Sticky Piston", "nameRu": "Липкий поршень", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 6] },
-        { "id": "stone_bricks", "nameEn": "Stone Bricks", "nameRu": "Каменные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 6] },
-        { "id": "stone_pressure_plate", "nameEn": "Stone Pressure Plate", "nameRu": "Каменная нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [8, 6] },
-        { "id": "coal_ore", "nameEn": "Coal Ore", "nameRu": "Угольная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 6] },
-        { "id": "copper_ore", "nameEn": "Copper Ore", "nameRu": "Медная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 6] },
-        { "id": "diamond_ore", "nameEn": "Diamond Ore", "nameRu": "Алмазная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 6] },
-        { "id": "emerald_ore", "nameEn": "Emerald Ore", "nameRu": "Изумрудная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 6] },
-        { "id": "gold_ore", "nameEn": "Gold Ore", "nameRu": "Золотая руда", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 6] },
-        { "id": "iron_ore", "nameEn": "Iron Ore", "nameRu": "Железная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 6] },
-        { "id": "lapis_ore", "nameEn": "Lapis Lazuli Ore", "nameRu": "Лазуритовая руда", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 6] },
-        { "id": "redstone_ore", "nameEn": "Redstone Ore", "nameRu": "Редстоуновая руда", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 7] }
+        { "id": "cobblestone", "nameEn": "Cobblestone", "nameRu": "Булыжник", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 5] },
+        { "id": "stone", "nameEn": "Stone", "nameRu": "Камень", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 5] },
+        { "id": "andesite_slab", "nameEn": "Andesite Slab", "nameRu": "Андезитовая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 5], "nbtProps": { "type": "bottom" } },
+        { "id": "cobblestone_slab", "nameEn": "Cobblestone Slab", "nameRu": "Булыжная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 5], "nbtProps": { "type": "bottom" } },
+        { "id": "mossy_cobblestone_slab", "nameEn": "Mossy Cobblestone Slab", "nameRu": "Замшелая булыжная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 5], "nbtProps": { "type": "bottom" } },
+        { "id": "mossy_stone_brick_slab", "nameEn": "Mossy Stone Brick Slab", "nameRu": "Плита из замшелого каменного кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 5], "nbtProps": { "type": "bottom" } },
+        { "id": "polished_andesite_slab", "nameEn": "Polished Andesite Slab", "nameRu": "Плита из полированного андезита", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 5], "nbtProps": { "type": "bottom" } },
+        { "id": "smooth_stone_slab", "nameEn": "Smooth Stone Slab", "nameRu": "Плита из гладкого камня", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 5], "nbtProps": { "type": "bottom" } },
+        { "id": "stone_brick_slab", "nameEn": "Stone Brick Slab", "nameRu": "Плита из каменного кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 5], "nbtProps": { "type": "bottom" } },
+        { "id": "stone_slab", "nameEn": "Stone Slab", "nameRu": "Каменная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 5], "nbtProps": { "type": "bottom" } },
+        { "id": "pale_oak_wood", "nameEn": "Pale Oak Wood", "nameRu": "Древесина бледного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [10, 5] },
+        { "id": "andesite", "nameEn": "Andesite", "nameRu": "Андезит", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 5] },
+        { "id": "blast_furnace", "nameEn": "Blast Furnace", "nameRu": "Плавильная печь", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 5] },
+        { "id": "chiseled_stone_bricks", "nameEn": "Chiseled Stone Bricks", "nameRu": "Резные каменные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 5] },
+        { "id": "cracked_stone_bricks", "nameEn": "Cracked Stone Bricks", "nameRu": "Потрескавшиеся каменные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 5] },
+        { "id": "crafter", "nameEn": "Crafter", "nameRu": "Сборщик", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 5] },
+        { "id": "dispenser", "nameEn": "Dispenser", "nameRu": "Раздатчик", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 6] },
+        { "id": "dropper", "nameEn": "Dropper", "nameRu": "Выбрасыватель", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 6] },
+        { "id": "furnace", "nameEn": "Furnace", "nameRu": "Печь", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 6] },
+        { "id": "gravel", "nameEn": "Gravel", "nameRu": "Гравий", "supportBlockMandatory": true, "flammable": false, "atlas": [3, 6] },
+        { "id": "mossy_cobblestone", "nameEn": "Mossy Cobblestone", "nameRu": "Замшелый булыжник", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 6] },
+        { "id": "mossy_stone_bricks", "nameEn": "Mossy Stone Bricks", "nameRu": "Замшелые каменные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 6] },
+        { "id": "observer", "nameEn": "Observer", "nameRu": "Наблюдатель", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 6] },
+        { "id": "piston", "nameEn": "Piston", "nameRu": "Поршень", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 6] },
+        { "id": "polished_andesite", "nameEn": "Polished Andesite", "nameRu": "Полированный андезит", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 6] },
+        { "id": "smoker", "nameEn": "Smoker", "nameRu": "Коптильня", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 6] },
+        { "id": "smooth_stone", "nameEn": "Smooth Stone", "nameRu": "Гладкий камень", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 6] },
+        { "id": "sticky_piston", "nameEn": "Sticky Piston", "nameRu": "Липкий поршень", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 6] },
+        { "id": "stone_bricks", "nameEn": "Stone Bricks", "nameRu": "Каменные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 6] },
+        { "id": "acacia_log_horizontal", "mcId": "acacia_log", "nameEn": "Acacia Log (Horizontal)", "nameRu": "Акациевое бревно (гориз.)", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 6], "nbtProps": { "axis": "x" } },
+        { "id": "pale_oak_log_horizontal", "mcId": "pale_oak_log", "nameEn": "Pale Oak Log (Horizontal)", "nameRu": "Бревно бледного дуба (гориз.)", "supportBlockMandatory": false, "flammable": true, "atlas": [14, 6], "nbtProps": { "axis": "x" } },
+        { "id": "stone_pressure_plate", "nameEn": "Stone Pressure Plate", "nameRu": "Каменная нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [15, 6] },
+        { "id": "coal_ore", "nameEn": "Coal Ore", "nameRu": "Угольная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 7] },
+        { "id": "copper_ore", "nameEn": "Copper Ore", "nameRu": "Медная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 7] },
+        { "id": "diamond_ore", "nameEn": "Diamond Ore", "nameRu": "Алмазная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 7] },
+        { "id": "emerald_ore", "nameEn": "Emerald Ore", "nameRu": "Изумрудная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 7] },
+        { "id": "gold_ore", "nameEn": "Gold Ore", "nameRu": "Золотая руда", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 7] },
+        { "id": "iron_ore", "nameEn": "Iron Ore", "nameRu": "Железная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 7] },
+        { "id": "lapis_ore", "nameEn": "Lapis Lazuli Ore", "nameRu": "Лазуритовая руда", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 7] },
+        { "id": "redstone_ore", "nameEn": "Redstone Ore", "nameRu": "Редстоуновая руда", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 7] }
       ]
     },
     {
@@ -270,23 +277,23 @@
         "light": [143, 119, 72]
       },
       "blocks": [
-        { "id": "oak_log", "nameEn": "Oak Log", "nameRu": "Дубовое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 7] },
-        { "id": "oak_planks", "nameEn": "Oak Planks", "nameRu": "Дубовые доски", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 7] },
-        { "id": "oak_slab", "nameEn": "Oak Slab", "nameRu": "Дубовая плита", "supportBlockMandatory": false, "flammable": true, "atlas": [3, 7], "nbtProps": { "type": "bottom" } },
-        { "id": "oak_wood", "nameEn": "Oak Wood", "nameRu": "Дубовая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [4, 7] },
-        { "id": "stripped_oak_log", "nameEn": "Stripped Oak Log", "nameRu": "Обтёсанное дубовое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 7] },
-        { "id": "stripped_oak_wood", "nameEn": "Stripped Oak Wood", "nameRu": "Обтёсанная дубовая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 7] },
-        { "id": "barrel", "nameEn": "Barrel", "nameRu": "Бочка", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 7] },
-        { "id": "beehive", "nameEn": "Beehive", "nameRu": "Улей", "supportBlockMandatory": false, "flammable": true, "atlas": [8, 7] },
-        { "id": "bookshelf", "nameEn": "Bookshelf", "nameRu": "Книжная полка", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 7] },
-        { "id": "cartography_table", "nameEn": "Cartography Table", "nameRu": "Стол картографа", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 7] },
-        { "id": "chiseled_bookshelf", "nameEn": "Chiseled Bookshelf", "nameRu": "Резная книжная полка", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 7] },
-        { "id": "crafting_table", "nameEn": "Crafting Table", "nameRu": "Верстак", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 7] },
-        { "id": "fletching_table", "nameEn": "Fletching Table", "nameRu": "Стол лучника", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 7] },
-        { "id": "loom", "nameEn": "Loom", "nameRu": "Ткацкий станок", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 7] },
-        { "id": "note_block", "nameEn": "Note Block", "nameRu": "Нотный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 7] },
-        { "id": "smithing_table", "nameEn": "Smithing Table", "nameRu": "Стол кузнеца", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 8] },
-        { "id": "oak_pressure_plate", "nameEn": "Oak Pressure Plate", "nameRu": "Дубовая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [1, 8] }
+        { "id": "oak_log", "nameEn": "Oak Log", "nameRu": "Дубовое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [8, 7] },
+        { "id": "oak_planks", "nameEn": "Oak Planks", "nameRu": "Дубовые доски", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 7] },
+        { "id": "oak_slab", "nameEn": "Oak Slab", "nameRu": "Дубовая плита", "supportBlockMandatory": false, "flammable": true, "atlas": [10, 7], "nbtProps": { "type": "bottom" } },
+        { "id": "oak_wood", "nameEn": "Oak Wood", "nameRu": "Дубовая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [11, 7] },
+        { "id": "stripped_oak_log", "nameEn": "Stripped Oak Log", "nameRu": "Обтёсанное дубовое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 7] },
+        { "id": "stripped_oak_wood", "nameEn": "Stripped Oak Wood", "nameRu": "Обтёсанная дубовая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 7] },
+        { "id": "barrel", "nameEn": "Barrel", "nameRu": "Бочка", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 7] },
+        { "id": "beehive", "nameEn": "Beehive", "nameRu": "Улей", "supportBlockMandatory": false, "flammable": true, "atlas": [15, 7] },
+        { "id": "bookshelf", "nameEn": "Bookshelf", "nameRu": "Книжная полка", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 8] },
+        { "id": "cartography_table", "nameEn": "Cartography Table", "nameRu": "Стол картографа", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 8] },
+        { "id": "chiseled_bookshelf", "nameEn": "Chiseled Bookshelf", "nameRu": "Резная книжная полка", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 8] },
+        { "id": "crafting_table", "nameEn": "Crafting Table", "nameRu": "Верстак", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 8] },
+        { "id": "fletching_table", "nameEn": "Fletching Table", "nameRu": "Стол лучника", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 8] },
+        { "id": "loom", "nameEn": "Loom", "nameRu": "Ткацкий станок", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 8] },
+        { "id": "note_block", "nameEn": "Note Block", "nameRu": "Нотный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 8] },
+        { "id": "smithing_table", "nameEn": "Smithing Table", "nameRu": "Стол кузнеца", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 8] },
+        { "id": "oak_pressure_plate", "nameEn": "Oak Pressure Plate", "nameRu": "Дубовая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [8, 8] }
       ]
     },
     {
@@ -300,24 +307,26 @@
         "light": [255, 252, 245]
       },
       "blocks": [
-        { "id": "quartz_block", "nameEn": "Block of Quartz", "nameRu": "Кварцевый блок", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 8] },
-        { "id": "pale_oak_planks", "nameEn": "Pale Oak Planks", "nameRu": "Доски из бледного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [3, 8] },
-        { "id": "diorite_slab", "nameEn": "Diorite Slab", "nameRu": "Диоритовая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 8], "nbtProps": { "type": "bottom" } },
-        { "id": "pale_oak_slab", "nameEn": "Pale Oak Slab", "nameRu": "Плита из бледного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 8], "nbtProps": { "type": "bottom" } },
-        { "id": "polished_diorite_slab", "nameEn": "Polished Diorite Slab", "nameRu": "Плита из полированного диорита", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 8], "nbtProps": { "type": "bottom" } },
-        { "id": "quartz_slab", "nameEn": "Quartz Slab", "nameRu": "Кварцевая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 8], "nbtProps": { "type": "bottom" } },
-        { "id": "smooth_quartz_slab", "nameEn": "Smooth Quartz Slab", "nameRu": "Плита из гладкого кварца", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 8], "nbtProps": { "type": "bottom" } },
-        { "id": "pale_oak_log", "nameEn": "Pale Oak Log", "nameRu": "Бревно бледного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 8] },
-        { "id": "stripped_pale_oak_log", "nameEn": "Stripped Pale Oak Log", "nameRu": "Обтёсанное бревно бледного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [10, 8] },
-        { "id": "stripped_pale_oak_wood", "nameEn": "Stripped Pale Oak Wood", "nameRu": "Обтёсанная древесина бледного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [11, 8] },
-        { "id": "chiseled_quartz_block", "nameEn": "Chiseled Quartz Block", "nameRu": "Резной кварцевый блок", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 8] },
-        { "id": "diorite", "nameEn": "Diorite", "nameRu": "Диорит", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 8] },
-        { "id": "polished_diorite", "nameEn": "Polished Diorite", "nameRu": "Полированный диорит", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 8] },
-        { "id": "quartz_bricks", "nameEn": "Quartz Bricks", "nameRu": "Кварцевые кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 8] },
-        { "id": "quartz_pillar", "nameEn": "Quartz Pillar", "nameRu": "Кварцевая колонна", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 9] },
-        { "id": "smooth_quartz", "nameEn": "Smooth Quartz Block", "nameRu": "Гладкий кварц", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 9] },
-        { "id": "target", "nameEn": "Target", "nameRu": "Мишень", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 9] },
-        { "id": "pale_oak_pressure_plate", "nameEn": "Pale Oak Pressure Plate", "nameRu": "Нажимная пластина из бледного дуба", "supportBlockMandatory": true, "flammable": false, "atlas": [3, 9] }
+        { "id": "quartz_block", "nameEn": "Block of Quartz", "nameRu": "Кварцевый блок", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 8] },
+        { "id": "pale_oak_planks", "nameEn": "Pale Oak Planks", "nameRu": "Доски из бледного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [10, 8] },
+        { "id": "diorite_slab", "nameEn": "Diorite Slab", "nameRu": "Диоритовая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 8], "nbtProps": { "type": "bottom" } },
+        { "id": "pale_oak_slab", "nameEn": "Pale Oak Slab", "nameRu": "Плита из бледного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 8], "nbtProps": { "type": "bottom" } },
+        { "id": "polished_diorite_slab", "nameEn": "Polished Diorite Slab", "nameRu": "Плита из полированного диорита", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 8], "nbtProps": { "type": "bottom" } },
+        { "id": "quartz_slab", "nameEn": "Quartz Slab", "nameRu": "Кварцевая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 8], "nbtProps": { "type": "bottom" } },
+        { "id": "smooth_quartz_slab", "nameEn": "Smooth Quartz Slab", "nameRu": "Плита из гладкого кварца", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 8], "nbtProps": { "type": "bottom" } },
+        { "id": "pale_oak_log", "nameEn": "Pale Oak Log", "nameRu": "Бревно бледного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 9] },
+        { "id": "stripped_pale_oak_log", "nameEn": "Stripped Pale Oak Log", "nameRu": "Обтёсанное бревно бледного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 9] },
+        { "id": "stripped_pale_oak_wood", "nameEn": "Stripped Pale Oak Wood", "nameRu": "Обтёсанная древесина бледного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 9] },
+        { "id": "chiseled_quartz_block", "nameEn": "Chiseled Quartz Block", "nameRu": "Резной кварцевый блок", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 9] },
+        { "id": "diorite", "nameEn": "Diorite", "nameRu": "Диорит", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 9] },
+        { "id": "polished_diorite", "nameEn": "Polished Diorite", "nameRu": "Полированный диорит", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 9] },
+        { "id": "quartz_bricks", "nameEn": "Quartz Bricks", "nameRu": "Кварцевые кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 9] },
+        { "id": "quartz_pillar", "nameEn": "Quartz Pillar", "nameRu": "Кварцевая колонна", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 9] },
+        { "id": "sea_lantern", "nameEn": "Sea Lantern", "nameRu": "Морской фонарь", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 9] },
+        { "id": "smooth_quartz", "nameEn": "Smooth Quartz Block", "nameRu": "Гладкий кварц", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 9] },
+        { "id": "target", "nameEn": "Target", "nameRu": "Мишень", "supportBlockMandatory": false, "flammable": true, "atlas": [10, 9] },
+        { "id": "birch_log_horizontal", "mcId": "birch_log", "nameEn": "Birch Log (Horizontal)", "nameRu": "Берёзовое бревно (гориз.)", "supportBlockMandatory": false, "flammable": true, "atlas": [11, 9], "nbtProps": { "axis": "x" } },
+        { "id": "pale_oak_pressure_plate", "nameEn": "Pale Oak Pressure Plate", "nameRu": "Нажимная пластина из бледного дуба", "supportBlockMandatory": true, "flammable": false, "atlas": [12, 9] }
       ]
     },
     {
@@ -331,43 +340,47 @@
         "light": [216, 127, 51]
       },
       "blocks": [
-        { "id": "orange_wool", "nameEn": "Orange Wool", "nameRu": "Оранжевая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 9] },
-        { "id": "orange_carpet", "nameEn": "Orange Carpet", "nameRu": "Оранжевый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [4, 9] },
-        { "id": "copper_block", "nameEn": "Block of Copper", "nameRu": "Медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 9] },
-        { "id": "orange_concrete", "nameEn": "Orange Concrete", "nameRu": "Оранжевый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 9] },
-        { "id": "terracotta", "nameEn": "Terracotta", "nameRu": "Терракота", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 9] },
-        { "id": "acacia_planks", "nameEn": "Acacia Planks", "nameRu": "Акациевые доски", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 9] },
-        { "id": "orange_concrete_powder", "nameEn": "Orange Concrete Powder", "nameRu": "Оранжевый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [10, 9] },
-        { "id": "acacia_slab", "nameEn": "Acacia Slab", "nameRu": "Акациевая плита", "supportBlockMandatory": false, "flammable": true, "atlas": [11, 9], "nbtProps": { "type": "bottom" } },
-        { "id": "cut_copper_slab", "nameEn": "Cut Copper Slab", "nameRu": "Резная медная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 9], "nbtProps": { "type": "bottom" } },
-        { "id": "cut_red_sandstone_slab", "nameEn": "Cut Red Sandstone Slab", "nameRu": "Плита из пиленого красного песчаника", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 9], "nbtProps": { "type": "bottom" } },
-        { "id": "orange_concrete_slab", "nameEn": "Orange Concrete Slab", "nameRu": "Оранжевая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 9], "nbtProps": { "type": "bottom" } },
-        { "id": "orange_wool_slab", "nameEn": "Orange Wool Slab", "nameRu": "Оранжевая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [15, 9], "nbtProps": { "type": "bottom" } },
-        { "id": "red_sandstone_slab", "nameEn": "Red Sandstone Slab", "nameRu": "Плита из красного песчаника", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 10], "nbtProps": { "type": "bottom" } },
-        { "id": "smooth_red_sandstone_slab", "nameEn": "Smooth Red Sandstone Slab", "nameRu": "Плита из гладкого красного песчаника", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 10], "nbtProps": { "type": "bottom" } },
-        { "id": "waxed_cut_copper_slab", "nameEn": "Waxed Cut Copper Slab", "nameRu": "Вощёная резная медная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 10], "nbtProps": { "type": "bottom" } },
-        { "id": "acacia_log", "nameEn": "Acacia Log", "nameRu": "Акациевое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [3, 10] },
-        { "id": "stripped_acacia_log", "nameEn": "Stripped Acacia Log", "nameRu": "Обтёсанное акациевое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [4, 10] },
-        { "id": "stripped_acacia_wood", "nameEn": "Stripped Acacia Wood", "nameRu": "Обтёсанная акациевая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 10] },
-        { "id": "carved_pumpkin", "nameEn": "Carved Pumpkin", "nameRu": "Вырезанная тыква", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 10] },
-        { "id": "chiseled_copper", "nameEn": "Chiseled Copper", "nameRu": "Точёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 10] },
-        { "id": "chiseled_red_sandstone", "nameEn": "Chiseled Red Sandstone", "nameRu": "Резной красный песчаник", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 10] },
-        { "id": "cut_copper", "nameEn": "Cut Copper", "nameRu": "Резной медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 10] },
-        { "id": "cut_red_sandstone", "nameEn": "Cut Red Sandstone", "nameRu": "Пиленый красный песчаник", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 10] },
-        { "id": "honey_block", "nameEn": "Honey Block", "nameRu": "Блок мёда", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 10] },
-        { "id": "honeycomb_block", "nameEn": "Honeycomb Block", "nameRu": "Блок пчелиных сот", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 10] },
-        { "id": "orange_poplar_leaves", "nameEn": "Orange Poplar Leaves", "nameRu": "Оранжевые тополиные листья", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 10], "nbtProps": { "persistent": "true" } },
-        { "id": "orange_stained_glass", "nameEn": "Orange Stained Glass", "nameRu": "Оранжевое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 10] },
-        { "id": "pumpkin", "nameEn": "Pumpkin", "nameRu": "Тыква", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 10] },
-        { "id": "raw_copper_block", "nameEn": "Block of Raw Copper", "nameRu": "Блок рудной меди", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 11] },
-        { "id": "red_sand", "nameEn": "Red Sand", "nameRu": "Красный песок", "supportBlockMandatory": true, "flammable": false, "atlas": [1, 11] },
-        { "id": "red_sandstone", "nameEn": "Red Sandstone", "nameRu": "Красный песчаник", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 11] },
-        { "id": "smooth_red_sandstone", "nameEn": "Smooth Red Sandstone", "nameRu": "Гладкий красный песчаник", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 11] },
-        { "id": "acacia_pressure_plate", "nameEn": "Acacia Pressure Plate", "nameRu": "Акациевая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [4, 11] },
-        { "id": "orange_glazed_terracotta", "nameEn": "Orange Glazed Terracotta", "nameRu": "Оранжевая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 11] },
-        { "id": "waxed_chiseled_copper", "nameEn": "Waxed Chiseled Copper", "nameRu": "Вощёный точёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 11] },
-        { "id": "waxed_copper_block", "nameEn": "Waxed Block of Copper", "nameRu": "Вощёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 11] },
-        { "id": "waxed_cut_copper", "nameEn": "Waxed Cut Copper", "nameRu": "Вощёный резной медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 11] }
+        { "id": "orange_wool", "nameEn": "Orange Wool", "nameRu": "Оранжевая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 9] },
+        { "id": "orange_carpet", "nameEn": "Orange Carpet", "nameRu": "Оранжевый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [14, 9] },
+        { "id": "copper_block", "nameEn": "Block of Copper", "nameRu": "Медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 9] },
+        { "id": "orange_concrete", "nameEn": "Orange Concrete", "nameRu": "Оранжевый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 10] },
+        { "id": "terracotta", "nameEn": "Terracotta", "nameRu": "Терракота", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 10] },
+        { "id": "acacia_planks", "nameEn": "Acacia Planks", "nameRu": "Акациевые доски", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 10] },
+        { "id": "orange_concrete_powder", "nameEn": "Orange Concrete Powder", "nameRu": "Оранжевый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [3, 10] },
+        { "id": "acacia_slab", "nameEn": "Acacia Slab", "nameRu": "Акациевая плита", "supportBlockMandatory": false, "flammable": true, "atlas": [4, 10], "nbtProps": { "type": "bottom" } },
+        { "id": "cut_copper_slab", "nameEn": "Cut Copper Slab", "nameRu": "Резная медная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 10], "nbtProps": { "type": "bottom" } },
+        { "id": "cut_red_sandstone_slab", "nameEn": "Cut Red Sandstone Slab", "nameRu": "Плита из пиленого красного песчаника", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 10], "nbtProps": { "type": "bottom" } },
+        { "id": "orange_concrete_slab", "nameEn": "Orange Concrete Slab", "nameRu": "Оранжевая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 10], "nbtProps": { "type": "bottom" } },
+        { "id": "orange_wool_slab", "nameEn": "Orange Wool Slab", "nameRu": "Оранжевая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [8, 10], "nbtProps": { "type": "bottom" } },
+        { "id": "red_sandstone_slab", "nameEn": "Red Sandstone Slab", "nameRu": "Плита из красного песчаника", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 10], "nbtProps": { "type": "bottom" } },
+        { "id": "smooth_red_sandstone_slab", "nameEn": "Smooth Red Sandstone Slab", "nameRu": "Плита из гладкого красного песчаника", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 10], "nbtProps": { "type": "bottom" } },
+        { "id": "waxed_cut_copper_slab", "nameEn": "Waxed Cut Copper Slab", "nameRu": "Вощёная резная медная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 10], "nbtProps": { "type": "bottom" } },
+        { "id": "acacia_log", "nameEn": "Acacia Log", "nameRu": "Акациевое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 10] },
+        { "id": "stripped_acacia_log", "nameEn": "Stripped Acacia Log", "nameRu": "Обтёсанное акациевое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 10] },
+        { "id": "stripped_acacia_wood", "nameEn": "Stripped Acacia Wood", "nameRu": "Обтёсанная акациевая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [14, 10] },
+        { "id": "carved_pumpkin", "nameEn": "Carved Pumpkin", "nameRu": "Вырезанная тыква", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 10] },
+        { "id": "chiseled_copper", "nameEn": "Chiseled Copper", "nameRu": "Точёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 11] },
+        { "id": "chiseled_red_sandstone", "nameEn": "Chiseled Red Sandstone", "nameRu": "Резной красный песчаник", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 11] },
+        { "id": "copper_bulb", "nameEn": "Copper Bulb", "nameRu": "Медная лампа", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 11] },
+        { "id": "creaking_heart", "nameEn": "Creaking Heart", "nameRu": "Скрипцевина", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 11] },
+        { "id": "cut_copper", "nameEn": "Cut Copper", "nameRu": "Резной медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 11] },
+        { "id": "cut_red_sandstone", "nameEn": "Cut Red Sandstone", "nameRu": "Пиленый красный песчаник", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 11] },
+        { "id": "honey_block", "nameEn": "Honey Block", "nameRu": "Блок мёда", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 11] },
+        { "id": "honeycomb_block", "nameEn": "Honeycomb Block", "nameRu": "Блок пчелиных сот", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 11] },
+        { "id": "jack_o_lantern", "nameEn": "Jack o'Lantern", "nameRu": "Светильник Джека", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 11] },
+        { "id": "orange_poplar_leaves", "nameEn": "Orange Poplar Leaves", "nameRu": "Оранжевые тополиные листья", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 11], "nbtProps": { "persistent": "true" } },
+        { "id": "orange_stained_glass", "nameEn": "Orange Stained Glass", "nameRu": "Оранжевое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 11] },
+        { "id": "pumpkin", "nameEn": "Pumpkin", "nameRu": "Тыква", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 11] },
+        { "id": "raw_copper_block", "nameEn": "Block of Raw Copper", "nameRu": "Блок рудной меди", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 11] },
+        { "id": "red_sand", "nameEn": "Red Sand", "nameRu": "Красный песок", "supportBlockMandatory": true, "flammable": false, "atlas": [13, 11] },
+        { "id": "red_sandstone", "nameEn": "Red Sandstone", "nameRu": "Красный песчаник", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 11] },
+        { "id": "smooth_red_sandstone", "nameEn": "Smooth Red Sandstone", "nameRu": "Гладкий красный песчаник", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 11] },
+        { "id": "acacia_pressure_plate", "nameEn": "Acacia Pressure Plate", "nameRu": "Акациевая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [0, 12] },
+        { "id": "orange_glazed_terracotta", "nameEn": "Orange Glazed Terracotta", "nameRu": "Оранжевая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 12] },
+        { "id": "waxed_chiseled_copper", "nameEn": "Waxed Chiseled Copper", "nameRu": "Вощёный точёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 12] },
+        { "id": "waxed_copper_block", "nameEn": "Waxed Block of Copper", "nameRu": "Вощёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 12] },
+        { "id": "waxed_copper_bulb", "nameEn": "Waxed Copper Bulb", "nameRu": "Вощёная медная лампа", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 12] },
+        { "id": "waxed_cut_copper", "nameEn": "Waxed Cut Copper", "nameRu": "Вощёный резной медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 12] }
       ]
     },
     {
@@ -381,17 +394,17 @@
         "light": [178, 76, 216]
       },
       "blocks": [
-        { "id": "magenta_wool", "nameEn": "Magenta Wool", "nameRu": "Пурпурная шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [10, 11] },
-        { "id": "magenta_carpet", "nameEn": "Magenta Carpet", "nameRu": "Пурпурный ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [9, 11] },
-        { "id": "magenta_concrete", "nameEn": "Magenta Concrete", "nameRu": "Пурпурный бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 11] },
-        { "id": "magenta_concrete_powder", "nameEn": "Magenta Concrete Powder", "nameRu": "Пурпурный сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [12, 11] },
-        { "id": "magenta_concrete_slab", "nameEn": "Magenta Concrete Slab", "nameRu": "Пурпурная бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 11], "nbtProps": { "type": "bottom" } },
-        { "id": "magenta_wool_slab", "nameEn": "Magenta Wool Slab", "nameRu": "Пурпурная шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [14, 11], "nbtProps": { "type": "bottom" } },
-        { "id": "purpur_slab", "nameEn": "Purpur Slab", "nameRu": "Пурпуровая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 11], "nbtProps": { "type": "bottom" } },
-        { "id": "magenta_stained_glass", "nameEn": "Magenta Stained Glass", "nameRu": "Пурпурное стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 12] },
-        { "id": "purpur_block", "nameEn": "Purpur Block", "nameRu": "Пурпур", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 12] },
-        { "id": "purpur_pillar", "nameEn": "Purpur Pillar", "nameRu": "Пурпуровый пилон", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 12] },
-        { "id": "magenta_glazed_terracotta", "nameEn": "Magenta Glazed Terracotta", "nameRu": "Пурпурная глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 12] }
+        { "id": "magenta_wool", "nameEn": "Magenta Wool", "nameRu": "Пурпурная шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 12] },
+        { "id": "magenta_carpet", "nameEn": "Magenta Carpet", "nameRu": "Пурпурный ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [7, 12] },
+        { "id": "magenta_concrete", "nameEn": "Magenta Concrete", "nameRu": "Пурпурный бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 12] },
+        { "id": "magenta_concrete_powder", "nameEn": "Magenta Concrete Powder", "nameRu": "Пурпурный сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [9, 12] },
+        { "id": "magenta_concrete_slab", "nameEn": "Magenta Concrete Slab", "nameRu": "Пурпурная бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 12], "nbtProps": { "type": "bottom" } },
+        { "id": "magenta_wool_slab", "nameEn": "Magenta Wool Slab", "nameRu": "Пурпурная шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [11, 12], "nbtProps": { "type": "bottom" } },
+        { "id": "purpur_slab", "nameEn": "Purpur Slab", "nameRu": "Пурпуровая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 12], "nbtProps": { "type": "bottom" } },
+        { "id": "magenta_stained_glass", "nameEn": "Magenta Stained Glass", "nameRu": "Пурпурное стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 12] },
+        { "id": "purpur_block", "nameEn": "Purpur Block", "nameRu": "Пурпур", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 12] },
+        { "id": "purpur_pillar", "nameEn": "Purpur Pillar", "nameRu": "Пурпуровый пилон", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 12] },
+        { "id": "magenta_glazed_terracotta", "nameEn": "Magenta Glazed Terracotta", "nameRu": "Пурпурная глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 13] }
       ]
     },
     {
@@ -405,14 +418,14 @@
         "light": [102, 153, 216]
       },
       "blocks": [
-        { "id": "light_blue_wool", "nameEn": "Light Blue Wool", "nameRu": "Голубая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 12] },
-        { "id": "light_blue_carpet", "nameEn": "Light Blue Carpet", "nameRu": "Голубой ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [4, 12] },
-        { "id": "light_blue_concrete", "nameEn": "Light Blue Concrete", "nameRu": "Голубой бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 12] },
-        { "id": "light_blue_concrete_powder", "nameEn": "Light Blue Concrete Powder", "nameRu": "Голубой сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [7, 12] },
-        { "id": "light_blue_concrete_slab", "nameEn": "Light Blue Concrete Slab", "nameRu": "Голубая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 12], "nbtProps": { "type": "bottom" } },
-        { "id": "light_blue_wool_slab", "nameEn": "Light Blue Wool Slab", "nameRu": "Голубая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 12], "nbtProps": { "type": "bottom" } },
-        { "id": "light_blue_stained_glass", "nameEn": "Light Blue Stained Glass", "nameRu": "Голубое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 12] },
-        { "id": "light_blue_glazed_terracotta", "nameEn": "Light Blue Glazed Terracotta", "nameRu": "Голубая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 12] }
+        { "id": "light_blue_wool", "nameEn": "Light Blue Wool", "nameRu": "Голубая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 13] },
+        { "id": "light_blue_carpet", "nameEn": "Light Blue Carpet", "nameRu": "Голубой ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [2, 13] },
+        { "id": "light_blue_concrete", "nameEn": "Light Blue Concrete", "nameRu": "Голубой бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 13] },
+        { "id": "light_blue_concrete_powder", "nameEn": "Light Blue Concrete Powder", "nameRu": "Голубой сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [4, 13] },
+        { "id": "light_blue_concrete_slab", "nameEn": "Light Blue Concrete Slab", "nameRu": "Голубая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 13], "nbtProps": { "type": "bottom" } },
+        { "id": "light_blue_wool_slab", "nameEn": "Light Blue Wool Slab", "nameRu": "Голубая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 13], "nbtProps": { "type": "bottom" } },
+        { "id": "light_blue_stained_glass", "nameEn": "Light Blue Stained Glass", "nameRu": "Голубое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 13] },
+        { "id": "light_blue_glazed_terracotta", "nameEn": "Light Blue Glazed Terracotta", "nameRu": "Голубая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 13] }
       ]
     },
     {
@@ -426,34 +439,34 @@
         "light": [229, 229, 51]
       },
       "blocks": [
-        { "id": "yellow_wool", "nameEn": "Yellow Wool", "nameRu": "Жёлтая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 12] },
-        { "id": "yellow_carpet", "nameEn": "Yellow Carpet", "nameRu": "Жёлтый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [12, 12] },
-        { "id": "yellow_concrete", "nameEn": "Yellow Concrete", "nameRu": "Жёлтый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 12] },
-        { "id": "bamboo_planks", "nameEn": "Bamboo Planks", "nameRu": "Бамбуковые доски", "supportBlockMandatory": false, "flammable": true, "atlas": [15, 12] },
-        { "id": "yellow_concrete_powder", "nameEn": "Yellow Concrete Powder", "nameRu": "Жёлтый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [0, 13] },
-        { "id": "bamboo_mosaic_slab", "nameEn": "Bamboo Mosaic Slab", "nameRu": "Плита из бамбуковой мозаики", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 13], "nbtProps": { "type": "bottom" } },
-        { "id": "bamboo_slab", "nameEn": "Bamboo Slab", "nameRu": "Бамбуковая плита", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 13], "nbtProps": { "type": "bottom" } },
-        { "id": "polished_sulfur_slab", "nameEn": "Polished Sulfur Slab", "nameRu": "Плита из полированной серы", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 13], "nbtProps": { "type": "bottom" } },
-        { "id": "sulfur_brick_slab", "nameEn": "Sulfur Brick Slab", "nameRu": "Плита из серного кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 13], "nbtProps": { "type": "bottom" } },
-        { "id": "sulfur_slab", "nameEn": "Sulfur Slab", "nameRu": "Серная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 13], "nbtProps": { "type": "bottom" } },
-        { "id": "yellow_concrete_slab", "nameEn": "Yellow Concrete Slab", "nameRu": "Жёлтая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 13], "nbtProps": { "type": "bottom" } },
-        { "id": "yellow_wool_slab", "nameEn": "Yellow Wool Slab", "nameRu": "Жёлтая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [7, 13], "nbtProps": { "type": "bottom" } },
-        { "id": "bamboo_block", "nameEn": "Block of Bamboo", "nameRu": "Блок бамбука", "supportBlockMandatory": false, "flammable": true, "atlas": [8, 13] },
-        { "id": "bamboo_mosaic", "nameEn": "Bamboo Mosaic", "nameRu": "Бамбуковая мозаика", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 13] },
-        { "id": "bee_nest", "nameEn": "Bee Nest", "nameRu": "Пчелиное гнездо", "supportBlockMandatory": false, "flammable": true, "atlas": [10, 13] },
-        { "id": "chiseled_sulfur", "nameEn": "Chiseled Sulfur", "nameRu": "Резная сера", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 13] },
-        { "id": "hay_block", "nameEn": "Hay Bale", "nameRu": "Сноп сена", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 13] },
-        { "id": "horn_coral_block", "nameEn": "Horn Coral Block", "nameRu": "Блок рогового коралла", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 13] },
-        { "id": "polished_sulfur", "nameEn": "Polished Sulfur", "nameRu": "Полированная сера", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 13] },
-        { "id": "sponge", "nameEn": "Sponge", "nameRu": "Губка", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 13] },
-        { "id": "stripped_bamboo_block", "nameEn": "Block of Stripped Bamboo", "nameRu": "Блок обтёсанного бамбука", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 14] },
-        { "id": "sulfur", "nameEn": "Sulfur", "nameRu": "Сера", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 14] },
-        { "id": "sulfur_bricks", "nameEn": "Sulfur Bricks", "nameRu": "Серные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 14] },
-        { "id": "wet_sponge", "nameEn": "Wet Sponge", "nameRu": "Мокрая губка", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 14] },
-        { "id": "yellow_poplar_leaves", "nameEn": "Yellow Poplar Leaves", "nameRu": "Жёлтые тополиные листья", "supportBlockMandatory": false, "flammable": true, "atlas": [4, 14], "nbtProps": { "persistent": "true" } },
-        { "id": "yellow_stained_glass", "nameEn": "Yellow Stained Glass", "nameRu": "Жёлтое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 14] },
-        { "id": "bamboo_pressure_plate", "nameEn": "Bamboo Pressure Plate", "nameRu": "Бамбуковая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [6, 14] },
-        { "id": "yellow_glazed_terracotta", "nameEn": "Yellow Glazed Terracotta", "nameRu": "Жёлтая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 14] }
+        { "id": "yellow_wool", "nameEn": "Yellow Wool", "nameRu": "Жёлтая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 13] },
+        { "id": "yellow_carpet", "nameEn": "Yellow Carpet", "nameRu": "Жёлтый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [10, 13] },
+        { "id": "yellow_concrete", "nameEn": "Yellow Concrete", "nameRu": "Жёлтый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 13] },
+        { "id": "bamboo_planks", "nameEn": "Bamboo Planks", "nameRu": "Бамбуковые доски", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 13] },
+        { "id": "yellow_concrete_powder", "nameEn": "Yellow Concrete Powder", "nameRu": "Жёлтый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [13, 13] },
+        { "id": "bamboo_mosaic_slab", "nameEn": "Bamboo Mosaic Slab", "nameRu": "Плита из бамбуковой мозаики", "supportBlockMandatory": false, "flammable": true, "atlas": [14, 13], "nbtProps": { "type": "bottom" } },
+        { "id": "bamboo_slab", "nameEn": "Bamboo Slab", "nameRu": "Бамбуковая плита", "supportBlockMandatory": false, "flammable": true, "atlas": [15, 13], "nbtProps": { "type": "bottom" } },
+        { "id": "polished_sulfur_slab", "nameEn": "Polished Sulfur Slab", "nameRu": "Плита из полированной серы", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 14], "nbtProps": { "type": "bottom" } },
+        { "id": "sulfur_brick_slab", "nameEn": "Sulfur Brick Slab", "nameRu": "Плита из серного кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 14], "nbtProps": { "type": "bottom" } },
+        { "id": "sulfur_slab", "nameEn": "Sulfur Slab", "nameRu": "Серная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 14], "nbtProps": { "type": "bottom" } },
+        { "id": "yellow_concrete_slab", "nameEn": "Yellow Concrete Slab", "nameRu": "Жёлтая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 14], "nbtProps": { "type": "bottom" } },
+        { "id": "yellow_wool_slab", "nameEn": "Yellow Wool Slab", "nameRu": "Жёлтая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [4, 14], "nbtProps": { "type": "bottom" } },
+        { "id": "bamboo_block", "nameEn": "Block of Bamboo", "nameRu": "Блок бамбука", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 14] },
+        { "id": "bamboo_mosaic", "nameEn": "Bamboo Mosaic", "nameRu": "Бамбуковая мозаика", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 14] },
+        { "id": "bee_nest", "nameEn": "Bee Nest", "nameRu": "Пчелиное гнездо", "supportBlockMandatory": false, "flammable": true, "atlas": [7, 14] },
+        { "id": "chiseled_sulfur", "nameEn": "Chiseled Sulfur", "nameRu": "Резная сера", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 14] },
+        { "id": "hay_block", "nameEn": "Hay Bale", "nameRu": "Сноп сена", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 14] },
+        { "id": "horn_coral_block", "nameEn": "Horn Coral Block", "nameRu": "Блок рогового коралла", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 14] },
+        { "id": "polished_sulfur", "nameEn": "Polished Sulfur", "nameRu": "Полированная сера", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 14] },
+        { "id": "sponge", "nameEn": "Sponge", "nameRu": "Губка", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 14] },
+        { "id": "stripped_bamboo_block", "nameEn": "Block of Stripped Bamboo", "nameRu": "Блок обтёсанного бамбука", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 14] },
+        { "id": "sulfur", "nameEn": "Sulfur", "nameRu": "Сера", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 14] },
+        { "id": "sulfur_bricks", "nameEn": "Sulfur Bricks", "nameRu": "Серные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 14] },
+        { "id": "wet_sponge", "nameEn": "Wet Sponge", "nameRu": "Мокрая губка", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 15] },
+        { "id": "yellow_poplar_leaves", "nameEn": "Yellow Poplar Leaves", "nameRu": "Жёлтые тополиные листья", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 15], "nbtProps": { "persistent": "true" } },
+        { "id": "yellow_stained_glass", "nameEn": "Yellow Stained Glass", "nameRu": "Жёлтое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 15] },
+        { "id": "bamboo_pressure_plate", "nameEn": "Bamboo Pressure Plate", "nameRu": "Бамбуковая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [3, 15] },
+        { "id": "yellow_glazed_terracotta", "nameEn": "Yellow Glazed Terracotta", "nameRu": "Жёлтая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 15] }
       ]
     },
     {
@@ -467,15 +480,15 @@
         "light": [127, 204, 25]
       },
       "blocks": [
-        { "id": "lime_wool", "nameEn": "Lime Wool", "nameRu": "Лаймовая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 14] },
-        { "id": "lime_carpet", "nameEn": "Lime Carpet", "nameRu": "Лаймовый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [8, 14] },
-        { "id": "lime_concrete", "nameEn": "Lime Concrete", "nameRu": "Лаймовый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 14] },
-        { "id": "lime_concrete_powder", "nameEn": "Lime Concrete Powder", "nameRu": "Лаймовый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [11, 14] },
-        { "id": "lime_concrete_slab", "nameEn": "Lime Concrete Slab", "nameRu": "Лаймовая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 14], "nbtProps": { "type": "bottom" } },
-        { "id": "lime_wool_slab", "nameEn": "Lime Wool Slab", "nameRu": "Лаймовая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 14], "nbtProps": { "type": "bottom" } },
-        { "id": "lime_stained_glass", "nameEn": "Lime Stained Glass", "nameRu": "Лаймовое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 14] },
-        { "id": "melon", "nameEn": "Melon", "nameRu": "Арбуз", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 14] },
-        { "id": "lime_glazed_terracotta", "nameEn": "Lime Glazed Terracotta", "nameRu": "Лаймовая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 15] }
+        { "id": "lime_wool", "nameEn": "Lime Wool", "nameRu": "Лаймовая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 15] },
+        { "id": "lime_carpet", "nameEn": "Lime Carpet", "nameRu": "Лаймовый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [6, 15] },
+        { "id": "lime_concrete", "nameEn": "Lime Concrete", "nameRu": "Лаймовый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 15] },
+        { "id": "lime_concrete_powder", "nameEn": "Lime Concrete Powder", "nameRu": "Лаймовый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [8, 15] },
+        { "id": "lime_concrete_slab", "nameEn": "Lime Concrete Slab", "nameRu": "Лаймовая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 15], "nbtProps": { "type": "bottom" } },
+        { "id": "lime_wool_slab", "nameEn": "Lime Wool Slab", "nameRu": "Лаймовая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [10, 15], "nbtProps": { "type": "bottom" } },
+        { "id": "lime_stained_glass", "nameEn": "Lime Stained Glass", "nameRu": "Лаймовое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 15] },
+        { "id": "melon", "nameEn": "Melon", "nameRu": "Арбуз", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 15] },
+        { "id": "lime_glazed_terracotta", "nameEn": "Lime Glazed Terracotta", "nameRu": "Лаймовая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 15] }
       ]
     },
     {
@@ -489,17 +502,17 @@
         "light": [242, 127, 165]
       },
       "blocks": [
-        { "id": "pink_wool", "nameEn": "Pink Wool", "nameRu": "Розовая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 15] },
-        { "id": "pink_carpet", "nameEn": "Pink Carpet", "nameRu": "Розовый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [1, 15] },
-        { "id": "pink_concrete", "nameEn": "Pink Concrete", "nameRu": "Розовый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 15] },
-        { "id": "pink_concrete_powder", "nameEn": "Pink Concrete Powder", "nameRu": "Розовый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [4, 15] },
-        { "id": "pink_concrete_slab", "nameEn": "Pink Concrete Slab", "nameRu": "Розовая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 15], "nbtProps": { "type": "bottom" } },
-        { "id": "pink_wool_slab", "nameEn": "Pink Wool Slab", "nameRu": "Розовая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 15], "nbtProps": { "type": "bottom" } },
-        { "id": "brain_coral_block", "nameEn": "Brain Coral Block", "nameRu": "Блок коралла-мозговика", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 15] },
-        { "id": "cherry_leaves", "nameEn": "Cherry Leaves", "nameRu": "Вишнёвые листья", "supportBlockMandatory": false, "flammable": true, "atlas": [8, 15], "nbtProps": { "persistent": "true" } },
-        { "id": "pearlescent_froglight", "nameEn": "Pearlescent Froglight", "nameRu": "Перламутровая квампа", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 15] },
-        { "id": "pink_stained_glass", "nameEn": "Pink Stained Glass", "nameRu": "Розовое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 15] },
-        { "id": "pink_glazed_terracotta", "nameEn": "Pink Glazed Terracotta", "nameRu": "Розовая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 15] }
+        { "id": "pink_wool", "nameEn": "Pink Wool", "nameRu": "Розовая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [14, 15] },
+        { "id": "pink_carpet", "nameEn": "Pink Carpet", "nameRu": "Розовый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [15, 15] },
+        { "id": "pink_concrete", "nameEn": "Pink Concrete", "nameRu": "Розовый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 16] },
+        { "id": "pink_concrete_powder", "nameEn": "Pink Concrete Powder", "nameRu": "Розовый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [1, 16] },
+        { "id": "pink_concrete_slab", "nameEn": "Pink Concrete Slab", "nameRu": "Розовая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 16], "nbtProps": { "type": "bottom" } },
+        { "id": "pink_wool_slab", "nameEn": "Pink Wool Slab", "nameRu": "Розовая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [3, 16], "nbtProps": { "type": "bottom" } },
+        { "id": "brain_coral_block", "nameEn": "Brain Coral Block", "nameRu": "Блок коралла-мозговика", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 16] },
+        { "id": "cherry_leaves", "nameEn": "Cherry Leaves", "nameRu": "Вишнёвые листья", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 16], "nbtProps": { "persistent": "true" } },
+        { "id": "pearlescent_froglight", "nameEn": "Pearlescent Froglight", "nameRu": "Перламутровая квампа", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 16] },
+        { "id": "pink_stained_glass", "nameEn": "Pink Stained Glass", "nameRu": "Розовое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 16] },
+        { "id": "pink_glazed_terracotta", "nameEn": "Pink Glazed Terracotta", "nameRu": "Розовая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 16] }
       ]
     },
     {
@@ -513,21 +526,21 @@
         "light": [76, 76, 76]
       },
       "blocks": [
-        { "id": "gray_wool", "nameEn": "Gray Wool", "nameRu": "Серая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 15] },
-        { "id": "gray_carpet", "nameEn": "Gray Carpet", "nameRu": "Серый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [12, 15] },
-        { "id": "gray_concrete", "nameEn": "Gray Concrete", "nameRu": "Серый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 15] },
-        { "id": "gray_concrete_powder", "nameEn": "Gray Concrete Powder", "nameRu": "Серый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [15, 15] },
-        { "id": "gray_concrete_slab", "nameEn": "Gray Concrete Slab", "nameRu": "Серая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 16], "nbtProps": { "type": "bottom" } },
-        { "id": "gray_wool_slab", "nameEn": "Gray Wool Slab", "nameRu": "Серая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 16], "nbtProps": { "type": "bottom" } },
-        { "id": "acacia_wood", "nameEn": "Acacia Wood", "nameRu": "Акациевая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 16] },
-        { "id": "dead_brain_coral_block", "nameEn": "Dead Brain Coral Block", "nameRu": "Блок мёртвого коралла-мозговика", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 16] },
-        { "id": "dead_bubble_coral_block", "nameEn": "Dead Bubble Coral Block", "nameRu": "Блок мёртвого пузырчатого коралла", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 16] },
-        { "id": "dead_fire_coral_block", "nameEn": "Dead Fire Coral Block", "nameRu": "Блок мёртвого огненного коралла", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 16] },
-        { "id": "dead_horn_coral_block", "nameEn": "Dead Horn Coral Block", "nameRu": "Блок мёртвого рогового коралла", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 16] },
-        { "id": "dead_tube_coral_block", "nameEn": "Dead Tube Coral Block", "nameRu": "Блок мёртвого трубчатого коралла", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 16] },
-        { "id": "gray_stained_glass", "nameEn": "Gray Stained Glass", "nameRu": "Серое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 16] },
-        { "id": "tinted_glass", "nameEn": "Tinted Glass", "nameRu": "Тонированное стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 16] },
-        { "id": "gray_glazed_terracotta", "nameEn": "Gray Glazed Terracotta", "nameRu": "Серая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 16] }
+        { "id": "gray_wool", "nameEn": "Gray Wool", "nameRu": "Серая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 16] },
+        { "id": "gray_carpet", "nameEn": "Gray Carpet", "nameRu": "Серый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [10, 16] },
+        { "id": "gray_concrete", "nameEn": "Gray Concrete", "nameRu": "Серый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 16] },
+        { "id": "gray_concrete_powder", "nameEn": "Gray Concrete Powder", "nameRu": "Серый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [12, 16] },
+        { "id": "gray_concrete_slab", "nameEn": "Gray Concrete Slab", "nameRu": "Серая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 16], "nbtProps": { "type": "bottom" } },
+        { "id": "gray_wool_slab", "nameEn": "Gray Wool Slab", "nameRu": "Серая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [14, 16], "nbtProps": { "type": "bottom" } },
+        { "id": "acacia_wood", "nameEn": "Acacia Wood", "nameRu": "Акациевая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [15, 16] },
+        { "id": "dead_brain_coral_block", "nameEn": "Dead Brain Coral Block", "nameRu": "Блок мёртвого коралла-мозговика", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 17] },
+        { "id": "dead_bubble_coral_block", "nameEn": "Dead Bubble Coral Block", "nameRu": "Блок мёртвого пузырчатого коралла", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 17] },
+        { "id": "dead_fire_coral_block", "nameEn": "Dead Fire Coral Block", "nameRu": "Блок мёртвого огненного коралла", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 17] },
+        { "id": "dead_horn_coral_block", "nameEn": "Dead Horn Coral Block", "nameRu": "Блок мёртвого рогового коралла", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 17] },
+        { "id": "dead_tube_coral_block", "nameEn": "Dead Tube Coral Block", "nameRu": "Блок мёртвого трубчатого коралла", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 17] },
+        { "id": "gray_stained_glass", "nameEn": "Gray Stained Glass", "nameRu": "Серое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 17] },
+        { "id": "tinted_glass", "nameEn": "Tinted Glass", "nameRu": "Тонированное стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 17] },
+        { "id": "gray_glazed_terracotta", "nameEn": "Gray Glazed Terracotta", "nameRu": "Серая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 17] }
       ]
     },
     {
@@ -541,22 +554,22 @@
         "light": [153, 153, 153]
       },
       "blocks": [
-        { "id": "light_gray_wool", "nameEn": "Light Gray Wool", "nameRu": "Светло-серая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 16] },
-        { "id": "light_gray_carpet", "nameEn": "Light Gray Carpet", "nameRu": "Светло-серый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [11, 16] },
-        { "id": "pale_moss_carpet", "nameEn": "Pale Moss Carpet", "nameRu": "Бледный моховой ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [12, 16] },
-        { "id": "pale_moss_block", "nameEn": "Pale Moss Block", "nameRu": "Блок бледного мха", "supportBlockMandatory": false, "flammable": true, "atlas": [14, 16] },
-        { "id": "light_gray_concrete", "nameEn": "Light Gray Concrete", "nameRu": "Светло-серый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 16] },
-        { "id": "poplar_planks", "nameEn": "Poplar Planks", "nameRu": "Тополевые доски", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 17] },
-        { "id": "light_gray_concrete_powder", "nameEn": "Light Gray Concrete Powder", "nameRu": "Светло-серый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [1, 17] },
-        { "id": "light_gray_concrete_slab", "nameEn": "Light Gray Concrete Slab", "nameRu": "Светло-серая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 17], "nbtProps": { "type": "bottom" } },
-        { "id": "light_gray_wool_slab", "nameEn": "Light Gray Wool Slab", "nameRu": "Светло-серая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [3, 17], "nbtProps": { "type": "bottom" } },
-        { "id": "poplar_slab", "nameEn": "Poplar Slab", "nameRu": "Тополевая плита", "supportBlockMandatory": false, "flammable": true, "atlas": [4, 17], "nbtProps": { "type": "bottom" } },
-        { "id": "poplar_log", "nameEn": "Poplar Log", "nameRu": "Тополевое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 17] },
-        { "id": "stripped_poplar_log", "nameEn": "Stripped Poplar Log", "nameRu": "Обтёсанное тополевое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 17] },
-        { "id": "stripped_poplar_wood", "nameEn": "Stripped Poplar Wood", "nameRu": "Обтёсанная тополевая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [7, 17] },
-        { "id": "light_gray_stained_glass", "nameEn": "Light Gray Stained Glass", "nameRu": "Светло-серое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 17] },
-        { "id": "poplar_pressure_plate", "nameEn": "Poplar Pressure Plate", "nameRu": "Тополевая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [9, 17] },
-        { "id": "light_gray_glazed_terracotta", "nameEn": "Light Gray Glazed Terracotta", "nameRu": "Светло-серая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 17] }
+        { "id": "light_gray_wool", "nameEn": "Light Gray Wool", "nameRu": "Светло-серая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [8, 17] },
+        { "id": "light_gray_carpet", "nameEn": "Light Gray Carpet", "nameRu": "Светло-серый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [9, 17] },
+        { "id": "pale_moss_carpet", "nameEn": "Pale Moss Carpet", "nameRu": "Бледный моховой ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [10, 17] },
+        { "id": "pale_moss_block", "nameEn": "Pale Moss Block", "nameRu": "Блок бледного мха", "supportBlockMandatory": false, "flammable": true, "atlas": [11, 17] },
+        { "id": "light_gray_concrete", "nameEn": "Light Gray Concrete", "nameRu": "Светло-серый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 17] },
+        { "id": "poplar_planks", "nameEn": "Poplar Planks", "nameRu": "Тополевые доски", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 17] },
+        { "id": "light_gray_concrete_powder", "nameEn": "Light Gray Concrete Powder", "nameRu": "Светло-серый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [14, 17] },
+        { "id": "light_gray_concrete_slab", "nameEn": "Light Gray Concrete Slab", "nameRu": "Светло-серая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 17], "nbtProps": { "type": "bottom" } },
+        { "id": "light_gray_wool_slab", "nameEn": "Light Gray Wool Slab", "nameRu": "Светло-серая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 18], "nbtProps": { "type": "bottom" } },
+        { "id": "poplar_slab", "nameEn": "Poplar Slab", "nameRu": "Тополевая плита", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 18], "nbtProps": { "type": "bottom" } },
+        { "id": "poplar_log", "nameEn": "Poplar Log", "nameRu": "Тополевое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 18] },
+        { "id": "stripped_poplar_log", "nameEn": "Stripped Poplar Log", "nameRu": "Обтёсанное тополевое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [3, 18] },
+        { "id": "stripped_poplar_wood", "nameEn": "Stripped Poplar Wood", "nameRu": "Обтёсанная тополевая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [4, 18] },
+        { "id": "light_gray_stained_glass", "nameEn": "Light Gray Stained Glass", "nameRu": "Светло-серое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 18] },
+        { "id": "poplar_pressure_plate", "nameEn": "Poplar Pressure Plate", "nameRu": "Тополевая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [6, 18] },
+        { "id": "light_gray_glazed_terracotta", "nameEn": "Light Gray Glazed Terracotta", "nameRu": "Светло-серая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 18] }
       ]
     },
     {
@@ -570,16 +583,16 @@
         "light": [76, 127, 153]
       },
       "blocks": [
-        { "id": "cyan_wool", "nameEn": "Cyan Wool", "nameRu": "Бирюзовая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 17] },
-        { "id": "cyan_carpet", "nameEn": "Cyan Carpet", "nameRu": "Бирюзовый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [11, 17] },
-        { "id": "prismarine", "nameEn": "Prismarine", "nameRu": "Призмарин", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 17] },
-        { "id": "cyan_concrete", "nameEn": "Cyan Concrete", "nameRu": "Бирюзовый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 17] },
-        { "id": "cyan_concrete_powder", "nameEn": "Cyan Concrete Powder", "nameRu": "Бирюзовый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [15, 17] },
-        { "id": "cyan_concrete_slab", "nameEn": "Cyan Concrete Slab", "nameRu": "Бирюзовая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 18], "nbtProps": { "type": "bottom" } },
-        { "id": "cyan_wool_slab", "nameEn": "Cyan Wool Slab", "nameRu": "Бирюзовая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 18], "nbtProps": { "type": "bottom" } },
-        { "id": "prismarine_slab", "nameEn": "Prismarine Slab", "nameRu": "Призмариновая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 18], "nbtProps": { "type": "bottom" } },
-        { "id": "cyan_stained_glass", "nameEn": "Cyan Stained Glass", "nameRu": "Бирюзовое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 18] },
-        { "id": "cyan_glazed_terracotta", "nameEn": "Cyan Glazed Terracotta", "nameRu": "Бирюзовая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 18] }
+        { "id": "cyan_wool", "nameEn": "Cyan Wool", "nameRu": "Бирюзовая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [8, 18] },
+        { "id": "cyan_carpet", "nameEn": "Cyan Carpet", "nameRu": "Бирюзовый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [9, 18] },
+        { "id": "prismarine", "nameEn": "Prismarine", "nameRu": "Призмарин", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 18] },
+        { "id": "cyan_concrete", "nameEn": "Cyan Concrete", "nameRu": "Бирюзовый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 18] },
+        { "id": "cyan_concrete_powder", "nameEn": "Cyan Concrete Powder", "nameRu": "Бирюзовый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [12, 18] },
+        { "id": "cyan_concrete_slab", "nameEn": "Cyan Concrete Slab", "nameRu": "Бирюзовая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 18], "nbtProps": { "type": "bottom" } },
+        { "id": "cyan_wool_slab", "nameEn": "Cyan Wool Slab", "nameRu": "Бирюзовая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [14, 18], "nbtProps": { "type": "bottom" } },
+        { "id": "prismarine_slab", "nameEn": "Prismarine Slab", "nameRu": "Призмариновая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 18], "nbtProps": { "type": "bottom" } },
+        { "id": "cyan_stained_glass", "nameEn": "Cyan Stained Glass", "nameRu": "Бирюзовое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 19] },
+        { "id": "cyan_glazed_terracotta", "nameEn": "Cyan Glazed Terracotta", "nameRu": "Бирюзовая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 19] }
       ]
     },
     {
@@ -593,17 +606,17 @@
         "light": [127, 63, 178]
       },
       "blocks": [
-        { "id": "purple_wool", "nameEn": "Purple Wool", "nameRu": "Фиолетовая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 18] },
-        { "id": "purple_carpet", "nameEn": "Purple Carpet", "nameRu": "Фиолетовый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [5, 18] },
-        { "id": "purple_concrete", "nameEn": "Purple Concrete", "nameRu": "Фиолетовый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 18] },
-        { "id": "purple_concrete_powder", "nameEn": "Purple Concrete Powder", "nameRu": "Фиолетовый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [8, 18] },
-        { "id": "purple_concrete_slab", "nameEn": "Purple Concrete Slab", "nameRu": "Фиолетовая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 18], "nbtProps": { "type": "bottom" } },
-        { "id": "purple_wool_slab", "nameEn": "Purple Wool Slab", "nameRu": "Фиолетовая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [10, 18], "nbtProps": { "type": "bottom" } },
-        { "id": "amethyst_block", "nameEn": "Block of Amethyst", "nameRu": "Аметистовый блок", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 18] },
-        { "id": "bubble_coral_block", "nameEn": "Bubble Coral Block", "nameRu": "Блок пузырчатого коралла", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 18] },
-        { "id": "mycelium", "nameEn": "Mycelium", "nameRu": "Мицелий", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 18] },
-        { "id": "purple_stained_glass", "nameEn": "Purple Stained Glass", "nameRu": "Фиолетовое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 18] },
-        { "id": "purple_glazed_terracotta", "nameEn": "Purple Glazed Terracotta", "nameRu": "Фиолетовая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 18] }
+        { "id": "purple_wool", "nameEn": "Purple Wool", "nameRu": "Фиолетовая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 19] },
+        { "id": "purple_carpet", "nameEn": "Purple Carpet", "nameRu": "Фиолетовый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [3, 19] },
+        { "id": "purple_concrete", "nameEn": "Purple Concrete", "nameRu": "Фиолетовый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 19] },
+        { "id": "purple_concrete_powder", "nameEn": "Purple Concrete Powder", "nameRu": "Фиолетовый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [5, 19] },
+        { "id": "purple_concrete_slab", "nameEn": "Purple Concrete Slab", "nameRu": "Фиолетовая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 19], "nbtProps": { "type": "bottom" } },
+        { "id": "purple_wool_slab", "nameEn": "Purple Wool Slab", "nameRu": "Фиолетовая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [7, 19], "nbtProps": { "type": "bottom" } },
+        { "id": "amethyst_block", "nameEn": "Block of Amethyst", "nameRu": "Аметистовый блок", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 19] },
+        { "id": "bubble_coral_block", "nameEn": "Bubble Coral Block", "nameRu": "Блок пузырчатого коралла", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 19] },
+        { "id": "mycelium", "nameEn": "Mycelium", "nameRu": "Мицелий", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 19] },
+        { "id": "purple_stained_glass", "nameEn": "Purple Stained Glass", "nameRu": "Фиолетовое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 19] },
+        { "id": "purple_glazed_terracotta", "nameEn": "Purple Glazed Terracotta", "nameRu": "Фиолетовая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 19] }
       ]
     },
     {
@@ -617,15 +630,15 @@
         "light": [51, 76, 178]
       },
       "blocks": [
-        { "id": "blue_wool", "nameEn": "Blue Wool", "nameRu": "Синяя шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 19] },
-        { "id": "blue_carpet", "nameEn": "Blue Carpet", "nameRu": "Синий ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [0, 19] },
-        { "id": "blue_concrete", "nameEn": "Blue Concrete", "nameRu": "Синий бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 19] },
-        { "id": "blue_concrete_powder", "nameEn": "Blue Concrete Powder", "nameRu": "Синий сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [3, 19] },
-        { "id": "blue_concrete_slab", "nameEn": "Blue Concrete Slab", "nameRu": "Синяя бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 19], "nbtProps": { "type": "bottom" } },
-        { "id": "blue_wool_slab", "nameEn": "Blue Wool Slab", "nameRu": "Синяя шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 19], "nbtProps": { "type": "bottom" } },
-        { "id": "blue_stained_glass", "nameEn": "Blue Stained Glass", "nameRu": "Синее стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 19] },
-        { "id": "tube_coral_block", "nameEn": "Tube Coral Block", "nameRu": "Блок трубчатого коралла", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 19] },
-        { "id": "blue_glazed_terracotta", "nameEn": "Blue Glazed Terracotta", "nameRu": "Синяя глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 19] }
+        { "id": "blue_wool", "nameEn": "Blue Wool", "nameRu": "Синяя шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 19] },
+        { "id": "blue_carpet", "nameEn": "Blue Carpet", "nameRu": "Синий ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [14, 19] },
+        { "id": "blue_concrete", "nameEn": "Blue Concrete", "nameRu": "Синий бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 19] },
+        { "id": "blue_concrete_powder", "nameEn": "Blue Concrete Powder", "nameRu": "Синий сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [0, 20] },
+        { "id": "blue_concrete_slab", "nameEn": "Blue Concrete Slab", "nameRu": "Синяя бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 20], "nbtProps": { "type": "bottom" } },
+        { "id": "blue_wool_slab", "nameEn": "Blue Wool Slab", "nameRu": "Синяя шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 20], "nbtProps": { "type": "bottom" } },
+        { "id": "blue_stained_glass", "nameEn": "Blue Stained Glass", "nameRu": "Синее стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 20] },
+        { "id": "tube_coral_block", "nameEn": "Tube Coral Block", "nameRu": "Блок трубчатого коралла", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 20] },
+        { "id": "blue_glazed_terracotta", "nameEn": "Blue Glazed Terracotta", "nameRu": "Синяя глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 20] }
       ]
     },
     {
@@ -639,23 +652,24 @@
         "light": [102, 76, 51]
       },
       "blocks": [
-        { "id": "brown_wool", "nameEn": "Brown Wool", "nameRu": "Коричневая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [10, 19] },
-        { "id": "brown_carpet", "nameEn": "Brown Carpet", "nameRu": "Коричневый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [9, 19] },
-        { "id": "brown_concrete", "nameEn": "Brown Concrete", "nameRu": "Коричневый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 19] },
-        { "id": "dark_oak_planks", "nameEn": "Dark Oak Planks", "nameRu": "Доски из тёмного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 19] },
-        { "id": "brown_concrete_powder", "nameEn": "Brown Concrete Powder", "nameRu": "Коричневый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [13, 19] },
-        { "id": "brown_concrete_slab", "nameEn": "Brown Concrete Slab", "nameRu": "Коричневая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 19], "nbtProps": { "type": "bottom" } },
-        { "id": "brown_wool_slab", "nameEn": "Brown Wool Slab", "nameRu": "Коричневая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [15, 19], "nbtProps": { "type": "bottom" } },
-        { "id": "dark_oak_slab", "nameEn": "Dark Oak Slab", "nameRu": "Плита из тёмного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 20], "nbtProps": { "type": "bottom" } },
-        { "id": "dark_oak_log", "nameEn": "Dark Oak Log", "nameRu": "Бревно тёмного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 20] },
-        { "id": "dark_oak_wood", "nameEn": "Dark Oak Wood", "nameRu": "Древесина тёмного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 20] },
-        { "id": "stripped_dark_oak_log", "nameEn": "Stripped Dark Oak Log", "nameRu": "Обтёсанное бревно тёмного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [3, 20] },
-        { "id": "stripped_dark_oak_wood", "nameEn": "Stripped Dark Oak Wood", "nameRu": "Обтёсанная древесина тёмного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [4, 20] },
-        { "id": "brown_stained_glass", "nameEn": "Brown Stained Glass", "nameRu": "Коричневое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 20] },
-        { "id": "soul_sand", "nameEn": "Soul Sand", "nameRu": "Песок душ", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 20] },
-        { "id": "soul_soil", "nameEn": "Soul Soil", "nameRu": "Почва душ", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 20] },
-        { "id": "dark_oak_pressure_plate", "nameEn": "Dark Oak Pressure Plate", "nameRu": "Нажимная пластина из тёмного дуба", "supportBlockMandatory": true, "flammable": false, "atlas": [8, 20] },
-        { "id": "brown_glazed_terracotta", "nameEn": "Brown Glazed Terracotta", "nameRu": "Коричневая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 20] }
+        { "id": "brown_wool", "nameEn": "Brown Wool", "nameRu": "Коричневая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 20] },
+        { "id": "brown_carpet", "nameEn": "Brown Carpet", "nameRu": "Коричневый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [7, 20] },
+        { "id": "brown_concrete", "nameEn": "Brown Concrete", "nameRu": "Коричневый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 20] },
+        { "id": "dark_oak_planks", "nameEn": "Dark Oak Planks", "nameRu": "Доски из тёмного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 20] },
+        { "id": "brown_concrete_powder", "nameEn": "Brown Concrete Powder", "nameRu": "Коричневый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [10, 20] },
+        { "id": "brown_concrete_slab", "nameEn": "Brown Concrete Slab", "nameRu": "Коричневая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 20], "nbtProps": { "type": "bottom" } },
+        { "id": "brown_wool_slab", "nameEn": "Brown Wool Slab", "nameRu": "Коричневая шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 20], "nbtProps": { "type": "bottom" } },
+        { "id": "dark_oak_slab", "nameEn": "Dark Oak Slab", "nameRu": "Плита из тёмного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 20], "nbtProps": { "type": "bottom" } },
+        { "id": "dark_oak_log", "nameEn": "Dark Oak Log", "nameRu": "Бревно тёмного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [14, 20] },
+        { "id": "dark_oak_wood", "nameEn": "Dark Oak Wood", "nameRu": "Древесина тёмного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [15, 20] },
+        { "id": "stripped_dark_oak_log", "nameEn": "Stripped Dark Oak Log", "nameRu": "Обтёсанное бревно тёмного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 21] },
+        { "id": "stripped_dark_oak_wood", "nameEn": "Stripped Dark Oak Wood", "nameRu": "Обтёсанная древесина тёмного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 21] },
+        { "id": "brown_stained_glass", "nameEn": "Brown Stained Glass", "nameRu": "Коричневое стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 21] },
+        { "id": "soul_sand", "nameEn": "Soul Sand", "nameRu": "Песок душ", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 21] },
+        { "id": "soul_soil", "nameEn": "Soul Soil", "nameRu": "Почва душ", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 21] },
+        { "id": "spruce_log_horizontal", "mcId": "spruce_log", "nameEn": "Spruce Log (Horizontal)", "nameRu": "Еловое бревно (гориз.)", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 21], "nbtProps": { "axis": "x" } },
+        { "id": "dark_oak_pressure_plate", "nameEn": "Dark Oak Pressure Plate", "nameRu": "Нажимная пластина из тёмного дуба", "supportBlockMandatory": true, "flammable": false, "atlas": [6, 21] },
+        { "id": "brown_glazed_terracotta", "nameEn": "Brown Glazed Terracotta", "nameRu": "Коричневая глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 21] }
       ]
     },
     {
@@ -669,17 +683,17 @@
         "light": [102, 127, 51]
       },
       "blocks": [
-        { "id": "green_wool", "nameEn": "Green Wool", "nameRu": "Зелёная шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 20] },
-        { "id": "green_carpet", "nameEn": "Green Carpet", "nameRu": "Зелёный ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [10, 20] },
-        { "id": "moss_carpet", "nameEn": "Moss Carpet", "nameRu": "Моховой ковёр", "supportBlockMandatory": true, "flammable": false, "atlas": [11, 20] },
-        { "id": "green_concrete", "nameEn": "Green Concrete", "nameRu": "Зелёный бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 20] },
-        { "id": "green_concrete_powder", "nameEn": "Green Concrete Powder", "nameRu": "Зелёный сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [14, 20] },
-        { "id": "green_concrete_slab", "nameEn": "Green Concrete Slab", "nameRu": "Зелёная бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 20], "nbtProps": { "type": "bottom" } },
-        { "id": "green_wool_slab", "nameEn": "Green Wool Slab", "nameRu": "Зелёная шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 21], "nbtProps": { "type": "bottom" } },
-        { "id": "dried_kelp_block", "nameEn": "Dried Kelp Block", "nameRu": "Блок сушёной ламинарии", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 21] },
-        { "id": "green_stained_glass", "nameEn": "Green Stained Glass", "nameRu": "Зелёное стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 21] },
-        { "id": "moss_block", "nameEn": "Moss Block", "nameRu": "Блок мха", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 21] },
-        { "id": "green_glazed_terracotta", "nameEn": "Green Glazed Terracotta", "nameRu": "Зелёная глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 21] }
+        { "id": "green_wool", "nameEn": "Green Wool", "nameRu": "Зелёная шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [8, 21] },
+        { "id": "green_carpet", "nameEn": "Green Carpet", "nameRu": "Зелёный ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [9, 21] },
+        { "id": "moss_carpet", "nameEn": "Moss Carpet", "nameRu": "Моховой ковёр", "supportBlockMandatory": true, "flammable": false, "atlas": [10, 21] },
+        { "id": "green_concrete", "nameEn": "Green Concrete", "nameRu": "Зелёный бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 21] },
+        { "id": "green_concrete_powder", "nameEn": "Green Concrete Powder", "nameRu": "Зелёный сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [12, 21] },
+        { "id": "green_concrete_slab", "nameEn": "Green Concrete Slab", "nameRu": "Зелёная бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 21], "nbtProps": { "type": "bottom" } },
+        { "id": "green_wool_slab", "nameEn": "Green Wool Slab", "nameRu": "Зелёная шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [14, 21], "nbtProps": { "type": "bottom" } },
+        { "id": "dried_kelp_block", "nameEn": "Dried Kelp Block", "nameRu": "Блок сушёной ламинарии", "supportBlockMandatory": false, "flammable": true, "atlas": [15, 21] },
+        { "id": "green_stained_glass", "nameEn": "Green Stained Glass", "nameRu": "Зелёное стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 22] },
+        { "id": "moss_block", "nameEn": "Moss Block", "nameRu": "Блок мха", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 22] },
+        { "id": "green_glazed_terracotta", "nameEn": "Green Glazed Terracotta", "nameRu": "Зелёная глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 22] }
       ]
     },
     {
@@ -693,35 +707,35 @@
         "light": [153, 51, 51]
       },
       "blocks": [
-        { "id": "red_wool", "nameEn": "Red Wool", "nameRu": "Красная шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 21] },
-        { "id": "red_carpet", "nameEn": "Red Carpet", "nameRu": "Красный ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [5, 21] },
-        { "id": "red_concrete", "nameEn": "Red Concrete", "nameRu": "Красный бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 21] },
-        { "id": "mangrove_planks", "nameEn": "Mangrove Planks", "nameRu": "Мангровые доски", "supportBlockMandatory": false, "flammable": true, "atlas": [8, 21] },
-        { "id": "red_concrete_powder", "nameEn": "Red Concrete Powder", "nameRu": "Красный сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [9, 21] },
-        { "id": "brick_slab", "nameEn": "Brick Slab", "nameRu": "Кирпичная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 21], "nbtProps": { "type": "bottom" } },
-        { "id": "cinnabar_brick_slab", "nameEn": "Cinnabar Brick Slab", "nameRu": "Плита из киноварного кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 21], "nbtProps": { "type": "bottom" } },
-        { "id": "cinnabar_slab", "nameEn": "Cinnabar Slab", "nameRu": "Киноварная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 21], "nbtProps": { "type": "bottom" } },
-        { "id": "mangrove_slab", "nameEn": "Mangrove Slab", "nameRu": "Мангровая плита", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 21], "nbtProps": { "type": "bottom" } },
-        { "id": "polished_cinnabar_slab", "nameEn": "Polished Cinnabar Slab", "nameRu": "Плита из полированной киновари", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 21], "nbtProps": { "type": "bottom" } },
-        { "id": "red_concrete_slab", "nameEn": "Red Concrete Slab", "nameRu": "Красная бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 21], "nbtProps": { "type": "bottom" } },
-        { "id": "red_wool_slab", "nameEn": "Red Wool Slab", "nameRu": "Красная шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 22], "nbtProps": { "type": "bottom" } },
-        { "id": "mangrove_log", "nameEn": "Mangrove Log", "nameRu": "Мангровое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 22] },
-        { "id": "mangrove_wood", "nameEn": "Mangrove Wood", "nameRu": "Мангровая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 22] },
-        { "id": "stripped_mangrove_log", "nameEn": "Stripped Mangrove Log", "nameRu": "Обтёсанное мангровое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [3, 22] },
-        { "id": "stripped_mangrove_wood", "nameEn": "Stripped Mangrove Wood", "nameRu": "Обтёсанная мангровая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [4, 22] },
-        { "id": "bricks", "nameEn": "Bricks", "nameRu": "Кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 22] },
-        { "id": "chiseled_cinnabar", "nameEn": "Chiseled Cinnabar", "nameRu": "Резная киноварь", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 22] },
-        { "id": "cinnabar", "nameEn": "Cinnabar", "nameRu": "Киноварь", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 22] },
-        { "id": "cinnabar_bricks", "nameEn": "Cinnabar Bricks", "nameRu": "Киноварные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 22] },
-        { "id": "fire_coral_block", "nameEn": "Fire Coral Block", "nameRu": "Блок огненного коралла", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 22] },
-        { "id": "nether_wart_block", "nameEn": "Nether Wart Block", "nameRu": "Блок незерского нароста", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 22] },
-        { "id": "polished_cinnabar", "nameEn": "Polished Cinnabar", "nameRu": "Полированная киноварь", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 22] },
-        { "id": "red_mushroom_block", "nameEn": "Red Mushroom Block", "nameRu": "Блок красного гриба", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 22] },
-        { "id": "red_poplar_leaves", "nameEn": "Red Poplar Leaves", "nameRu": "Красные тополиные листья", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 22], "nbtProps": { "persistent": "true" } },
-        { "id": "red_stained_glass", "nameEn": "Red Stained Glass", "nameRu": "Красное стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 22] },
-        { "id": "shroomlight", "nameEn": "Shroomlight", "nameRu": "Грибосвет", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 22] },
-        { "id": "mangrove_pressure_plate", "nameEn": "Mangrove Pressure Plate", "nameRu": "Мангровая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [0, 23] },
-        { "id": "red_glazed_terracotta", "nameEn": "Red Glazed Terracotta", "nameRu": "Красная глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 23] }
+        { "id": "red_wool", "nameEn": "Red Wool", "nameRu": "Красная шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [3, 22] },
+        { "id": "red_carpet", "nameEn": "Red Carpet", "nameRu": "Красный ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [4, 22] },
+        { "id": "red_concrete", "nameEn": "Red Concrete", "nameRu": "Красный бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 22] },
+        { "id": "mangrove_planks", "nameEn": "Mangrove Planks", "nameRu": "Мангровые доски", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 22] },
+        { "id": "red_concrete_powder", "nameEn": "Red Concrete Powder", "nameRu": "Красный сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [7, 22] },
+        { "id": "brick_slab", "nameEn": "Brick Slab", "nameRu": "Кирпичная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 22], "nbtProps": { "type": "bottom" } },
+        { "id": "cinnabar_brick_slab", "nameEn": "Cinnabar Brick Slab", "nameRu": "Плита из киноварного кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 22], "nbtProps": { "type": "bottom" } },
+        { "id": "cinnabar_slab", "nameEn": "Cinnabar Slab", "nameRu": "Киноварная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 22], "nbtProps": { "type": "bottom" } },
+        { "id": "mangrove_slab", "nameEn": "Mangrove Slab", "nameRu": "Мангровая плита", "supportBlockMandatory": false, "flammable": true, "atlas": [11, 22], "nbtProps": { "type": "bottom" } },
+        { "id": "polished_cinnabar_slab", "nameEn": "Polished Cinnabar Slab", "nameRu": "Плита из полированной киновари", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 22], "nbtProps": { "type": "bottom" } },
+        { "id": "red_concrete_slab", "nameEn": "Red Concrete Slab", "nameRu": "Красная бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 22], "nbtProps": { "type": "bottom" } },
+        { "id": "red_wool_slab", "nameEn": "Red Wool Slab", "nameRu": "Красная шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [14, 22], "nbtProps": { "type": "bottom" } },
+        { "id": "mangrove_log", "nameEn": "Mangrove Log", "nameRu": "Мангровое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [15, 22] },
+        { "id": "mangrove_wood", "nameEn": "Mangrove Wood", "nameRu": "Мангровая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 23] },
+        { "id": "stripped_mangrove_log", "nameEn": "Stripped Mangrove Log", "nameRu": "Обтёсанное мангровое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 23] },
+        { "id": "stripped_mangrove_wood", "nameEn": "Stripped Mangrove Wood", "nameRu": "Обтёсанная мангровая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 23] },
+        { "id": "bricks", "nameEn": "Bricks", "nameRu": "Кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 23] },
+        { "id": "chiseled_cinnabar", "nameEn": "Chiseled Cinnabar", "nameRu": "Резная киноварь", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 23] },
+        { "id": "cinnabar", "nameEn": "Cinnabar", "nameRu": "Киноварь", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 23] },
+        { "id": "cinnabar_bricks", "nameEn": "Cinnabar Bricks", "nameRu": "Киноварные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 23] },
+        { "id": "fire_coral_block", "nameEn": "Fire Coral Block", "nameRu": "Блок огненного коралла", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 23] },
+        { "id": "nether_wart_block", "nameEn": "Nether Wart Block", "nameRu": "Блок незерского нароста", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 23] },
+        { "id": "polished_cinnabar", "nameEn": "Polished Cinnabar", "nameRu": "Полированная киноварь", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 23] },
+        { "id": "red_mushroom_block", "nameEn": "Red Mushroom Block", "nameRu": "Блок красного гриба", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 23] },
+        { "id": "red_poplar_leaves", "nameEn": "Red Poplar Leaves", "nameRu": "Красные тополиные листья", "supportBlockMandatory": false, "flammable": true, "atlas": [11, 23], "nbtProps": { "persistent": "true" } },
+        { "id": "red_stained_glass", "nameEn": "Red Stained Glass", "nameRu": "Красное стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 23] },
+        { "id": "shroomlight", "nameEn": "Shroomlight", "nameRu": "Грибосвет", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 23] },
+        { "id": "mangrove_pressure_plate", "nameEn": "Mangrove Pressure Plate", "nameRu": "Мангровая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [14, 23] },
+        { "id": "red_glazed_terracotta", "nameEn": "Red Glazed Terracotta", "nameRu": "Красная глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 23] }
       ]
     },
     {
@@ -735,35 +749,36 @@
         "light": [25, 25, 25]
       },
       "blocks": [
-        { "id": "black_wool", "nameEn": "Black Wool", "nameRu": "Чёрная шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [3, 23] },
-        { "id": "black_carpet", "nameEn": "Black Carpet", "nameRu": "Чёрный ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [2, 23] },
-        { "id": "obsidian", "nameEn": "Obsidian", "nameRu": "Обсидиан", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 23] },
-        { "id": "black_concrete", "nameEn": "Black Concrete", "nameRu": "Чёрный бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 23] },
-        { "id": "black_concrete_powder", "nameEn": "Black Concrete Powder", "nameRu": "Чёрный сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [6, 23] },
-        { "id": "black_concrete_slab", "nameEn": "Black Concrete Slab", "nameRu": "Чёрная бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 23], "nbtProps": { "type": "bottom" } },
-        { "id": "black_wool_slab", "nameEn": "Black Wool Slab", "nameRu": "Чёрная шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [8, 23], "nbtProps": { "type": "bottom" } },
-        { "id": "blackstone_slab", "nameEn": "Blackstone Slab", "nameRu": "Чернитная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 23], "nbtProps": { "type": "bottom" } },
-        { "id": "polished_blackstone_brick_slab", "nameEn": "Polished Blackstone Brick Slab", "nameRu": "Плита из полированно-чернитного кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 23], "nbtProps": { "type": "bottom" } },
-        { "id": "polished_blackstone_slab", "nameEn": "Polished Blackstone Slab", "nameRu": "Плита из полированного чернита", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 23], "nbtProps": { "type": "bottom" } },
-        { "id": "ancient_debris", "nameEn": "Ancient Debris", "nameRu": "Древние обломки", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 23] },
-        { "id": "basalt", "nameEn": "Basalt", "nameRu": "Базальт", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 23] },
-        { "id": "black_stained_glass", "nameEn": "Black Stained Glass", "nameRu": "Чёрное стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 23] },
-        { "id": "blackstone", "nameEn": "Blackstone", "nameRu": "Чернит", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 23] },
-        { "id": "chiseled_polished_blackstone", "nameEn": "Chiseled Polished Blackstone", "nameRu": "Резной полированный чернит", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 24] },
-        { "id": "coal_block", "nameEn": "Block of Coal", "nameRu": "Угольный блок", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 24] },
-        { "id": "cracked_polished_blackstone_bricks", "nameEn": "Cracked Polished Blackstone Bricks", "nameRu": "Потрескавшиеся полированно-чернитные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 24] },
-        { "id": "crying_obsidian", "nameEn": "Crying Obsidian", "nameRu": "Плачущий обсидиан", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 24] },
-        { "id": "gilded_blackstone", "nameEn": "Gilded Blackstone", "nameRu": "Золочёный чернит", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 24] },
-        { "id": "netherite_block", "nameEn": "Block of Netherite", "nameRu": "Незеритовый блок", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 24] },
-        { "id": "polished_basalt", "nameEn": "Polished Basalt", "nameRu": "Полированный базальт", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 24] },
-        { "id": "polished_blackstone", "nameEn": "Polished Blackstone", "nameRu": "Полированный чернит", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 24] },
-        { "id": "polished_blackstone_bricks", "nameEn": "Polished Blackstone Bricks", "nameRu": "Полированно-чернитные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 24] },
-        { "id": "respawn_anchor", "nameEn": "Respawn Anchor", "nameRu": "Якорь возрождения", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 24] },
-        { "id": "sculk", "nameEn": "Sculk", "nameRu": "Скалк", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 24] },
-        { "id": "sculk_catalyst", "nameEn": "Sculk Catalyst", "nameRu": "Скалковый катализатор", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 24] },
-        { "id": "smooth_basalt", "nameEn": "Smooth Basalt", "nameRu": "Гладкий базальт", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 24] },
-        { "id": "polished_blackstone_pressure_plate", "nameEn": "Polished Blackstone Pressure Plate", "nameRu": "Нажимная пластина из полированного чернита", "supportBlockMandatory": true, "flammable": false, "atlas": [13, 24] },
-        { "id": "black_glazed_terracotta", "nameEn": "Black Glazed Terracotta", "nameRu": "Чёрная глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 24] }
+        { "id": "black_wool", "nameEn": "Black Wool", "nameRu": "Чёрная шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 24] },
+        { "id": "black_carpet", "nameEn": "Black Carpet", "nameRu": "Чёрный ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [1, 24] },
+        { "id": "obsidian", "nameEn": "Obsidian", "nameRu": "Обсидиан", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 24] },
+        { "id": "black_concrete", "nameEn": "Black Concrete", "nameRu": "Чёрный бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 24] },
+        { "id": "black_concrete_powder", "nameEn": "Black Concrete Powder", "nameRu": "Чёрный сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [4, 24] },
+        { "id": "black_concrete_slab", "nameEn": "Black Concrete Slab", "nameRu": "Чёрная бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 24], "nbtProps": { "type": "bottom" } },
+        { "id": "black_wool_slab", "nameEn": "Black Wool Slab", "nameRu": "Чёрная шерстяная плита", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 24], "nbtProps": { "type": "bottom" } },
+        { "id": "blackstone_slab", "nameEn": "Blackstone Slab", "nameRu": "Чернитная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 24], "nbtProps": { "type": "bottom" } },
+        { "id": "polished_blackstone_brick_slab", "nameEn": "Polished Blackstone Brick Slab", "nameRu": "Плита из полированно-чернитного кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 24], "nbtProps": { "type": "bottom" } },
+        { "id": "polished_blackstone_slab", "nameEn": "Polished Blackstone Slab", "nameRu": "Плита из полированного чернита", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 24], "nbtProps": { "type": "bottom" } },
+        { "id": "ancient_debris", "nameEn": "Ancient Debris", "nameRu": "Древние обломки", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 24] },
+        { "id": "basalt", "nameEn": "Basalt", "nameRu": "Базальт", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 24] },
+        { "id": "black_stained_glass", "nameEn": "Black Stained Glass", "nameRu": "Чёрное стекло", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 24] },
+        { "id": "blackstone", "nameEn": "Blackstone", "nameRu": "Чернит", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 24] },
+        { "id": "chiseled_polished_blackstone", "nameEn": "Chiseled Polished Blackstone", "nameRu": "Резной полированный чернит", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 24] },
+        { "id": "coal_block", "nameEn": "Block of Coal", "nameRu": "Угольный блок", "supportBlockMandatory": false, "flammable": true, "atlas": [15, 24] },
+        { "id": "cracked_polished_blackstone_bricks", "nameEn": "Cracked Polished Blackstone Bricks", "nameRu": "Потрескавшиеся полированно-чернитные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 25] },
+        { "id": "crying_obsidian", "nameEn": "Crying Obsidian", "nameRu": "Плачущий обсидиан", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 25] },
+        { "id": "gilded_blackstone", "nameEn": "Gilded Blackstone", "nameRu": "Золочёный чернит", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 25] },
+        { "id": "netherite_block", "nameEn": "Block of Netherite", "nameRu": "Незеритовый блок", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 25] },
+        { "id": "polished_basalt", "nameEn": "Polished Basalt", "nameRu": "Полированный базальт", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 25] },
+        { "id": "polished_blackstone", "nameEn": "Polished Blackstone", "nameRu": "Полированный чернит", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 25] },
+        { "id": "polished_blackstone_bricks", "nameEn": "Polished Blackstone Bricks", "nameRu": "Полированно-чернитные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 25] },
+        { "id": "respawn_anchor", "nameEn": "Respawn Anchor", "nameRu": "Якорь возрождения", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 25] },
+        { "id": "sculk", "nameEn": "Sculk", "nameRu": "Скалк", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 25] },
+        { "id": "sculk_catalyst", "nameEn": "Sculk Catalyst", "nameRu": "Скалковый катализатор", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 25] },
+        { "id": "smooth_basalt", "nameEn": "Smooth Basalt", "nameRu": "Гладкий базальт", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 25] },
+        { "id": "polished_blackstone_pressure_plate", "nameEn": "Polished Blackstone Pressure Plate", "nameRu": "Нажимная пластина из полированного чернита", "supportBlockMandatory": true, "flammable": false, "atlas": [11, 25] },
+        { "id": "sculk_shrieker", "nameEn": "Sculk Shrieker", "nameRu": "Скалковый крикун", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 25] },
+        { "id": "black_glazed_terracotta", "nameEn": "Black Glazed Terracotta", "nameRu": "Чёрная глазурованная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 25] }
       ]
     },
     {
@@ -777,10 +792,10 @@
         "light": [250, 238, 77]
       },
       "blocks": [
-        { "id": "gold_block", "nameEn": "Block of Gold", "nameRu": "Золотой блок", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 24] },
-        { "id": "potent_sulfur", "nameEn": "Potent Sulfur", "nameRu": "Активная сера", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 25] },
-        { "id": "raw_gold_block", "nameEn": "Block of Raw Gold", "nameRu": "Блок рудного золота", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 25] },
-        { "id": "light_weighted_pressure_plate", "nameEn": "Light Weighted Pressure Plate", "nameRu": "Весовая пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [2, 25] }
+        { "id": "gold_block", "nameEn": "Block of Gold", "nameRu": "Золотой блок", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 25] },
+        { "id": "potent_sulfur", "nameEn": "Potent Sulfur", "nameRu": "Активная сера", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 25] },
+        { "id": "raw_gold_block", "nameEn": "Block of Raw Gold", "nameRu": "Блок рудного золота", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 26] },
+        { "id": "light_weighted_pressure_plate", "nameEn": "Light Weighted Pressure Plate", "nameRu": "Весовая пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [1, 26] }
       ]
     },
     {
@@ -794,11 +809,12 @@
         "light": [92, 219, 213]
       },
       "blocks": [
-        { "id": "diamond_block", "nameEn": "Block of Diamond", "nameRu": "Алмазный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 25] },
-        { "id": "dark_prismarine_slab", "nameEn": "Dark Prismarine Slab", "nameRu": "Плита из тёмного призмарина", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 25], "nbtProps": { "type": "bottom" } },
-        { "id": "prismarine_brick_slab", "nameEn": "Prismarine Brick Slab", "nameRu": "Плита из призмаринового кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 25], "nbtProps": { "type": "bottom" } },
-        { "id": "dark_prismarine", "nameEn": "Dark Prismarine", "nameRu": "Тёмный призмарин", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 25] },
-        { "id": "prismarine_bricks", "nameEn": "Prismarine Bricks", "nameRu": "Призмариновые кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 25] }
+        { "id": "diamond_block", "nameEn": "Block of Diamond", "nameRu": "Алмазный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 26] },
+        { "id": "dark_prismarine_slab", "nameEn": "Dark Prismarine Slab", "nameRu": "Плита из тёмного призмарина", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 26], "nbtProps": { "type": "bottom" } },
+        { "id": "prismarine_brick_slab", "nameEn": "Prismarine Brick Slab", "nameRu": "Плита из призмаринового кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 26], "nbtProps": { "type": "bottom" } },
+        { "id": "dark_prismarine", "nameEn": "Dark Prismarine", "nameRu": "Тёмный призмарин", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 26] },
+        { "id": "prismarine_bricks", "nameEn": "Prismarine Bricks", "nameRu": "Призмариновые кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 26] },
+        { "id": "beacon", "nameEn": "Beacon", "nameRu": "Маяк", "supportBlockMandatory": true, "flammable": false, "atlas": [7, 26] }
       ]
     },
     {
@@ -812,7 +828,7 @@
         "light": [74, 128, 255]
       },
       "blocks": [
-        { "id": "lapis_block", "nameEn": "Block of Lapis Lazuli", "nameRu": "Лазуритовый блок", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 25] }
+        { "id": "lapis_block", "nameEn": "Block of Lapis Lazuli", "nameRu": "Лазуритовый блок", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 26] }
       ]
     },
     {
@@ -826,7 +842,7 @@
         "light": [0, 217, 58]
       },
       "blocks": [
-        { "id": "emerald_block", "nameEn": "Block of Emerald", "nameRu": "Изумрудный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 25] }
+        { "id": "emerald_block", "nameEn": "Block of Emerald", "nameRu": "Изумрудный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 26] }
       ]
     },
     {
@@ -840,17 +856,21 @@
         "light": [129, 86, 49]
       },
       "blocks": [
-        { "id": "spruce_planks", "nameEn": "Spruce Planks", "nameRu": "Еловые доски", "supportBlockMandatory": false, "flammable": true, "atlas": [10, 25] },
-        { "id": "spruce_slab", "nameEn": "Spruce Slab", "nameRu": "Еловая плита", "supportBlockMandatory": false, "flammable": true, "atlas": [11, 25], "nbtProps": { "type": "bottom" } },
-        { "id": "poplar_wood", "nameEn": "Poplar Wood", "nameRu": "Тополевая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 25] },
-        { "id": "spruce_log", "nameEn": "Spruce Log", "nameRu": "Еловое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 25] },
-        { "id": "spruce_wood", "nameEn": "Spruce Wood", "nameRu": "Еловая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [14, 25] },
-        { "id": "stripped_spruce_log", "nameEn": "Stripped Spruce Log", "nameRu": "Обтёсанное еловое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [15, 25] },
-        { "id": "stripped_spruce_wood", "nameEn": "Stripped Spruce Wood", "nameRu": "Обтёсанная еловая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 26] },
-        { "id": "mangrove_roots", "nameEn": "Mangrove Roots", "nameRu": "Мангровые корни", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 26] },
-        { "id": "muddy_mangrove_roots", "nameEn": "Muddy Mangrove Roots", "nameRu": "Грязные мангровые корни", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 26] },
-        { "id": "podzol", "nameEn": "Podzol", "nameRu": "Подзол", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 26] },
-        { "id": "spruce_pressure_plate", "nameEn": "Spruce Pressure Plate", "nameRu": "Еловая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [4, 26] }
+        { "id": "spruce_planks", "nameEn": "Spruce Planks", "nameRu": "Еловые доски", "supportBlockMandatory": false, "flammable": true, "atlas": [10, 26] },
+        { "id": "spruce_slab", "nameEn": "Spruce Slab", "nameRu": "Еловая плита", "supportBlockMandatory": false, "flammable": true, "atlas": [11, 26], "nbtProps": { "type": "bottom" } },
+        { "id": "poplar_wood", "nameEn": "Poplar Wood", "nameRu": "Тополевая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 26] },
+        { "id": "spruce_log", "nameEn": "Spruce Log", "nameRu": "Еловое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 26] },
+        { "id": "spruce_wood", "nameEn": "Spruce Wood", "nameRu": "Еловая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [14, 26] },
+        { "id": "stripped_spruce_log", "nameEn": "Stripped Spruce Log", "nameRu": "Обтёсанное еловое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [15, 26] },
+        { "id": "stripped_spruce_wood", "nameEn": "Stripped Spruce Wood", "nameRu": "Обтёсанная еловая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 27] },
+        { "id": "mangrove_roots", "nameEn": "Mangrove Roots", "nameRu": "Мангровые корни", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 27] },
+        { "id": "muddy_mangrove_roots", "nameEn": "Muddy Mangrove Roots", "nameRu": "Грязные мангровые корни", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 27] },
+        { "id": "podzol", "nameEn": "Podzol", "nameRu": "Подзол", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 27] },
+        { "id": "jungle_log_horizontal", "mcId": "jungle_log", "nameEn": "Jungle Log (Horizontal)", "nameRu": "Бревно джунглевого дерева (гориз.)", "supportBlockMandatory": false, "flammable": true, "atlas": [4, 27], "nbtProps": { "axis": "x" } },
+        { "id": "mangrove_log_horizontal", "mcId": "mangrove_log", "nameEn": "Mangrove Log (Horizontal)", "nameRu": "Мангровое бревно (гориз.)", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 27], "nbtProps": { "axis": "x" } },
+        { "id": "oak_log_horizontal", "mcId": "oak_log", "nameEn": "Oak Log (Horizontal)", "nameRu": "Дубовое бревно (гориз.)", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 27], "nbtProps": { "axis": "x" } },
+        { "id": "poplar_log_horizontal", "mcId": "poplar_log", "nameEn": "Poplar Log (Horizontal)", "nameRu": "Тополевое бревно (гориз.)", "supportBlockMandatory": false, "flammable": true, "atlas": [7, 27], "nbtProps": { "axis": "x" } },
+        { "id": "spruce_pressure_plate", "nameEn": "Spruce Pressure Plate", "nameRu": "Еловая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [8, 27] }
       ]
     },
     {
@@ -864,16 +884,16 @@
         "light": [112, 2, 0]
       },
       "blocks": [
-        { "id": "netherrack", "nameEn": "Netherrack", "nameRu": "Незерак", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 26] },
-        { "id": "nether_brick_slab", "nameEn": "Nether Brick Slab", "nameRu": "Плита из незерского кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 26], "nbtProps": { "type": "bottom" } },
-        { "id": "red_nether_brick_slab", "nameEn": "Red Nether Brick Slab", "nameRu": "Плита из красного незерского кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 26], "nbtProps": { "type": "bottom" } },
-        { "id": "chiseled_nether_bricks", "nameEn": "Chiseled Nether Bricks", "nameRu": "Резные незерские кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 26] },
-        { "id": "cracked_nether_bricks", "nameEn": "Cracked Nether Bricks", "nameRu": "Потрескавшиеся незерские кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 26] },
-        { "id": "magma_block", "nameEn": "Magma Block", "nameRu": "Магма", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 26] },
-        { "id": "nether_bricks", "nameEn": "Nether Bricks", "nameRu": "Незерские кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 26] },
-        { "id": "red_nether_bricks", "nameEn": "Red Nether Bricks", "nameRu": "Красные незерские кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 26] },
-        { "id": "nether_gold_ore", "nameEn": "Nether Gold Ore", "nameRu": "Незерская золотая руда", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 26] },
-        { "id": "nether_quartz_ore", "nameEn": "Nether Quartz Ore", "nameRu": "Руда незерского кварца", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 26] }
+        { "id": "netherrack", "nameEn": "Netherrack", "nameRu": "Незерак", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 27] },
+        { "id": "nether_brick_slab", "nameEn": "Nether Brick Slab", "nameRu": "Плита из незерского кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 27], "nbtProps": { "type": "bottom" } },
+        { "id": "red_nether_brick_slab", "nameEn": "Red Nether Brick Slab", "nameRu": "Плита из красного незерского кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 27], "nbtProps": { "type": "bottom" } },
+        { "id": "chiseled_nether_bricks", "nameEn": "Chiseled Nether Bricks", "nameRu": "Резные незерские кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 27] },
+        { "id": "cracked_nether_bricks", "nameEn": "Cracked Nether Bricks", "nameRu": "Потрескавшиеся незерские кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 27] },
+        { "id": "magma_block", "nameEn": "Magma Block", "nameRu": "Магма", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 27] },
+        { "id": "nether_bricks", "nameEn": "Nether Bricks", "nameRu": "Незерские кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 27] },
+        { "id": "red_nether_bricks", "nameEn": "Red Nether Bricks", "nameRu": "Красные незерские кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 28] },
+        { "id": "nether_gold_ore", "nameEn": "Nether Gold Ore", "nameRu": "Незерская золотая руда", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 28] },
+        { "id": "nether_quartz_ore", "nameEn": "Nether Quartz Ore", "nameRu": "Руда незерского кварца", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 28] }
       ]
     },
     {
@@ -887,19 +907,19 @@
         "light": [209, 177, 161]
       },
       "blocks": [
-        { "id": "white_terracotta", "nameEn": "White Terracotta", "nameRu": "Белая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 26] },
-        { "id": "cherry_planks", "nameEn": "Cherry Planks", "nameRu": "Вишнёвые доски", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 27] },
-        { "id": "calcite_slab", "nameEn": "Calcite Slab", "nameRu": "Кальцитовая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 27], "nbtProps": { "type": "bottom" } },
-        { "id": "cherry_slab", "nameEn": "Cherry Slab", "nameRu": "Вишнёвая плита", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 27], "nbtProps": { "type": "bottom" } },
-        { "id": "polished_calcite_brick_slab", "nameEn": "Polished Calcite Brick Slab", "nameRu": "Плита из полированно-кальцитового кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 27], "nbtProps": { "type": "bottom" } },
-        { "id": "polished_calcite_slab", "nameEn": "Polished Calcite Slab", "nameRu": "Плита из полированного кальцита", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 27], "nbtProps": { "type": "bottom" } },
-        { "id": "cherry_log", "nameEn": "Cherry Log", "nameRu": "Вишнёвое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 27] },
-        { "id": "stripped_cherry_log", "nameEn": "Stripped Cherry Log", "nameRu": "Обтёсанное вишнёвое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 27] },
-        { "id": "calcite", "nameEn": "Calcite", "nameRu": "Кальцит", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 27] },
-        { "id": "calcite_pillar", "nameEn": "Calcite Pillar", "nameRu": "Кальцитовая колонна", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 27] },
-        { "id": "polished_calcite", "nameEn": "Polished Calcite", "nameRu": "Полированный кальцит", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 27] },
-        { "id": "polished_calcite_bricks", "nameEn": "Polished Calcite Bricks", "nameRu": "Полированно-кальцитовые кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 27] },
-        { "id": "cherry_pressure_plate", "nameEn": "Cherry Pressure Plate", "nameRu": "Вишнёвая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [11, 27] }
+        { "id": "white_terracotta", "nameEn": "White Terracotta", "nameRu": "Белая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 28] },
+        { "id": "cherry_planks", "nameEn": "Cherry Planks", "nameRu": "Вишнёвые доски", "supportBlockMandatory": false, "flammable": true, "atlas": [4, 28] },
+        { "id": "calcite_slab", "nameEn": "Calcite Slab", "nameRu": "Кальцитовая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 28], "nbtProps": { "type": "bottom" } },
+        { "id": "cherry_slab", "nameEn": "Cherry Slab", "nameRu": "Вишнёвая плита", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 28], "nbtProps": { "type": "bottom" } },
+        { "id": "polished_calcite_brick_slab", "nameEn": "Polished Calcite Brick Slab", "nameRu": "Плита из полированно-кальцитового кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 28], "nbtProps": { "type": "bottom" } },
+        { "id": "polished_calcite_slab", "nameEn": "Polished Calcite Slab", "nameRu": "Плита из полированного кальцита", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 28], "nbtProps": { "type": "bottom" } },
+        { "id": "cherry_log", "nameEn": "Cherry Log", "nameRu": "Вишнёвое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 28] },
+        { "id": "stripped_cherry_log", "nameEn": "Stripped Cherry Log", "nameRu": "Обтёсанное вишнёвое бревно", "supportBlockMandatory": false, "flammable": true, "atlas": [10, 28] },
+        { "id": "calcite", "nameEn": "Calcite", "nameRu": "Кальцит", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 28] },
+        { "id": "calcite_pillar", "nameEn": "Calcite Pillar", "nameRu": "Кальцитовая колонна", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 28] },
+        { "id": "polished_calcite", "nameEn": "Polished Calcite", "nameRu": "Полированный кальцит", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 28] },
+        { "id": "polished_calcite_bricks", "nameEn": "Polished Calcite Bricks", "nameRu": "Полированно-кальцитовые кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 28] },
+        { "id": "cherry_pressure_plate", "nameEn": "Cherry Pressure Plate", "nameRu": "Вишнёвая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [15, 28] }
       ]
     },
     {
@@ -913,12 +933,12 @@
         "light": [159, 82, 36]
       },
       "blocks": [
-        { "id": "resin_block", "nameEn": "Block of Resin", "nameRu": "Смоляной блок", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 27] },
-        { "id": "orange_terracotta", "nameEn": "Orange Terracotta", "nameRu": "Оранжевая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 27] },
-        { "id": "resin_brick_slab", "nameEn": "Resin Brick Slab", "nameRu": "Плита из смоляного кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 27], "nbtProps": { "type": "bottom" } },
-        { "id": "chiseled_resin_bricks", "nameEn": "Chiseled Resin Bricks", "nameRu": "Резные смоляные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 27] },
-        { "id": "redstone_lamp", "nameEn": "Redstone Lamp", "nameRu": "Редстоуновая лампа", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 28] },
-        { "id": "resin_bricks", "nameEn": "Resin Bricks", "nameRu": "Смоляные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 28] }
+        { "id": "resin_block", "nameEn": "Block of Resin", "nameRu": "Смоляной блок", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 29] },
+        { "id": "orange_terracotta", "nameEn": "Orange Terracotta", "nameRu": "Оранжевая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 29] },
+        { "id": "resin_brick_slab", "nameEn": "Resin Brick Slab", "nameRu": "Плита из смоляного кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 29], "nbtProps": { "type": "bottom" } },
+        { "id": "chiseled_resin_bricks", "nameEn": "Chiseled Resin Bricks", "nameRu": "Резные смоляные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 29] },
+        { "id": "redstone_lamp", "nameEn": "Redstone Lamp", "nameRu": "Редстоуновая лампа", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 29] },
+        { "id": "resin_bricks", "nameEn": "Resin Bricks", "nameRu": "Смоляные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 29] }
       ]
     },
     {
@@ -932,7 +952,7 @@
         "light": [149, 87, 108]
       },
       "blocks": [
-        { "id": "magenta_terracotta", "nameEn": "Magenta Terracotta", "nameRu": "Пурпурная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 28] }
+        { "id": "magenta_terracotta", "nameEn": "Magenta Terracotta", "nameRu": "Пурпурная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 29] }
       ]
     },
     {
@@ -946,7 +966,7 @@
         "light": [112, 108, 138]
       },
       "blocks": [
-        { "id": "light_blue_terracotta", "nameEn": "Light Blue Terracotta", "nameRu": "Голубая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 28] }
+        { "id": "light_blue_terracotta", "nameEn": "Light Blue Terracotta", "nameRu": "Голубая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 29] }
       ]
     },
     {
@@ -960,7 +980,7 @@
         "light": [186, 133, 36]
       },
       "blocks": [
-        { "id": "yellow_terracotta", "nameEn": "Yellow Terracotta", "nameRu": "Жёлтая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 28] }
+        { "id": "yellow_terracotta", "nameEn": "Yellow Terracotta", "nameRu": "Жёлтая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 29] }
       ]
     },
     {
@@ -974,7 +994,7 @@
         "light": [103, 117, 53]
       },
       "blocks": [
-        { "id": "lime_terracotta", "nameEn": "Lime Terracotta", "nameRu": "Лаймовая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 28] }
+        { "id": "lime_terracotta", "nameEn": "Lime Terracotta", "nameRu": "Лаймовая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 29] }
       ]
     },
     {
@@ -988,8 +1008,9 @@
         "light": [160, 77, 78]
       },
       "blocks": [
-        { "id": "pink_terracotta", "nameEn": "Pink Terracotta", "nameRu": "Розовая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 28] },
-        { "id": "stripped_cherry_wood", "nameEn": "Stripped Cherry Wood", "nameRu": "Обтёсанная вишнёвая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [7, 28] }
+        { "id": "pink_terracotta", "nameEn": "Pink Terracotta", "nameRu": "Розовая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 29] },
+        { "id": "stripped_cherry_wood", "nameEn": "Stripped Cherry Wood", "nameRu": "Обтёсанная вишнёвая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [11, 29] },
+        { "id": "stripped_cherry_log_horizontal", "mcId": "stripped_cherry_log", "nameEn": "Stripped Cherry Log (Horizontal)", "nameRu": "Обтёсанное вишнёвое бревно (гориз.)", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 29], "nbtProps": { "axis": "x" } }
       ]
     },
     {
@@ -1003,16 +1024,17 @@
         "light": [57, 41, 35]
       },
       "blocks": [
-        { "id": "tuff", "nameEn": "Tuff", "nameRu": "Туф", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 28] },
-        { "id": "gray_terracotta", "nameEn": "Gray Terracotta", "nameRu": "Серая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 28] },
-        { "id": "polished_tuff_slab", "nameEn": "Polished Tuff Slab", "nameRu": "Плита из полированного туфа", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 28], "nbtProps": { "type": "bottom" } },
-        { "id": "tuff_brick_slab", "nameEn": "Tuff Brick Slab", "nameRu": "Плита из туфового кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 28], "nbtProps": { "type": "bottom" } },
-        { "id": "tuff_slab", "nameEn": "Tuff Slab", "nameRu": "Туфовая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 28], "nbtProps": { "type": "bottom" } },
-        { "id": "cherry_wood", "nameEn": "Cherry Wood", "nameRu": "Вишнёвая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 28] },
-        { "id": "chiseled_tuff", "nameEn": "Chiseled Tuff", "nameRu": "Резной туф", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 28] },
-        { "id": "chiseled_tuff_bricks", "nameEn": "Chiseled Tuff Bricks", "nameRu": "Резные туфовые кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 28] },
-        { "id": "polished_tuff", "nameEn": "Polished Tuff", "nameRu": "Полированный туф", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 29] },
-        { "id": "tuff_bricks", "nameEn": "Tuff Bricks", "nameRu": "Туфовые кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 29] }
+        { "id": "tuff", "nameEn": "Tuff", "nameRu": "Туф", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 29] },
+        { "id": "gray_terracotta", "nameEn": "Gray Terracotta", "nameRu": "Серая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 29] },
+        { "id": "polished_tuff_slab", "nameEn": "Polished Tuff Slab", "nameRu": "Плита из полированного туфа", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 29], "nbtProps": { "type": "bottom" } },
+        { "id": "tuff_brick_slab", "nameEn": "Tuff Brick Slab", "nameRu": "Плита из туфового кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 30], "nbtProps": { "type": "bottom" } },
+        { "id": "tuff_slab", "nameEn": "Tuff Slab", "nameRu": "Туфовая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 30], "nbtProps": { "type": "bottom" } },
+        { "id": "cherry_wood", "nameEn": "Cherry Wood", "nameRu": "Вишнёвая древесина", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 30] },
+        { "id": "chiseled_tuff", "nameEn": "Chiseled Tuff", "nameRu": "Резной туф", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 30] },
+        { "id": "chiseled_tuff_bricks", "nameEn": "Chiseled Tuff Bricks", "nameRu": "Резные туфовые кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 30] },
+        { "id": "polished_tuff", "nameEn": "Polished Tuff", "nameRu": "Полированный туф", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 30] },
+        { "id": "tuff_bricks", "nameEn": "Tuff Bricks", "nameRu": "Туфовые кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 30] },
+        { "id": "cherry_log_horizontal", "mcId": "cherry_log", "nameEn": "Cherry Log (Horizontal)", "nameRu": "Вишнёвое бревно (гориз.)", "supportBlockMandatory": false, "flammable": true, "atlas": [7, 30], "nbtProps": { "axis": "x" } }
       ]
     },
     {
@@ -1026,17 +1048,19 @@
         "light": [135, 107, 98]
       },
       "blocks": [
-        { "id": "exposed_copper", "nameEn": "Exposed Copper", "nameRu": "Потемневший медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 29] },
-        { "id": "light_gray_terracotta", "nameEn": "Light Gray Terracotta", "nameRu": "Светло-серая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 29] },
-        { "id": "exposed_cut_copper_slab", "nameEn": "Exposed Cut Copper Slab", "nameRu": "Потемневшая резная медная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 29], "nbtProps": { "type": "bottom" } },
-        { "id": "mud_brick_slab", "nameEn": "Mud Brick Slab", "nameRu": "Саманная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 29], "nbtProps": { "type": "bottom" } },
-        { "id": "waxed_exposed_cut_copper_slab", "nameEn": "Waxed Exposed Cut Copper Slab", "nameRu": "Вощёная потемневшая резная медная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 29], "nbtProps": { "type": "bottom" } },
-        { "id": "exposed_chiseled_copper", "nameEn": "Exposed Chiseled Copper", "nameRu": "Потемневший точёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 29] },
-        { "id": "exposed_cut_copper", "nameEn": "Exposed Cut Copper", "nameRu": "Потемневший резной медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 29] },
-        { "id": "mud_bricks", "nameEn": "Mud Bricks", "nameRu": "Саманные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 29] },
-        { "id": "waxed_exposed_chiseled_copper", "nameEn": "Waxed Exposed Chiseled Copper", "nameRu": "Вощёный потемневший точёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 29] },
-        { "id": "waxed_exposed_copper", "nameEn": "Waxed Exposed Copper", "nameRu": "Вощёный потемневший медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 29] },
-        { "id": "waxed_exposed_cut_copper", "nameEn": "Waxed Exposed Cut Copper", "nameRu": "Вощёный потемневший резной медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 29] }
+        { "id": "exposed_copper", "nameEn": "Exposed Copper", "nameRu": "Потемневший медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 30] },
+        { "id": "light_gray_terracotta", "nameEn": "Light Gray Terracotta", "nameRu": "Светло-серая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 30] },
+        { "id": "exposed_cut_copper_slab", "nameEn": "Exposed Cut Copper Slab", "nameRu": "Потемневшая резная медная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 30], "nbtProps": { "type": "bottom" } },
+        { "id": "mud_brick_slab", "nameEn": "Mud Brick Slab", "nameRu": "Саманная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 30], "nbtProps": { "type": "bottom" } },
+        { "id": "waxed_exposed_cut_copper_slab", "nameEn": "Waxed Exposed Cut Copper Slab", "nameRu": "Вощёная потемневшая резная медная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 30], "nbtProps": { "type": "bottom" } },
+        { "id": "exposed_chiseled_copper", "nameEn": "Exposed Chiseled Copper", "nameRu": "Потемневший точёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 30] },
+        { "id": "exposed_copper_bulb", "nameEn": "Exposed Copper Bulb", "nameRu": "Потемневшая медная лампа", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 30] },
+        { "id": "exposed_cut_copper", "nameEn": "Exposed Cut Copper", "nameRu": "Потемневший резной медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 30] },
+        { "id": "mud_bricks", "nameEn": "Mud Bricks", "nameRu": "Саманные кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 31] },
+        { "id": "waxed_exposed_chiseled_copper", "nameEn": "Waxed Exposed Chiseled Copper", "nameRu": "Вощёный потемневший точёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 31] },
+        { "id": "waxed_exposed_copper", "nameEn": "Waxed Exposed Copper", "nameRu": "Вощёный потемневший медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 31] },
+        { "id": "waxed_exposed_copper_bulb", "nameEn": "Waxed Exposed Copper Bulb", "nameRu": "Вощёная потемневшая медная лампа", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 31] },
+        { "id": "waxed_exposed_cut_copper", "nameEn": "Waxed Exposed Cut Copper", "nameRu": "Вощёный потемневший резной медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 31] }
       ]
     },
     {
@@ -1050,8 +1074,8 @@
         "light": [87, 92, 92]
       },
       "blocks": [
-        { "id": "cyan_terracotta", "nameEn": "Cyan Terracotta", "nameRu": "Бирюзовая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 29] },
-        { "id": "mud", "nameEn": "Mud", "nameRu": "Грязь", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 29] }
+        { "id": "cyan_terracotta", "nameEn": "Cyan Terracotta", "nameRu": "Бирюзовая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 31] },
+        { "id": "mud", "nameEn": "Mud", "nameRu": "Грязь", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 31] }
       ]
     },
     {
@@ -1065,7 +1089,7 @@
         "light": [122, 73, 88]
       },
       "blocks": [
-        { "id": "purple_terracotta", "nameEn": "Purple Terracotta", "nameRu": "Фиолетовая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 29] }
+        { "id": "purple_terracotta", "nameEn": "Purple Terracotta", "nameRu": "Фиолетовая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 31] }
       ]
     },
     {
@@ -1079,7 +1103,7 @@
         "light": [76, 62, 92]
       },
       "blocks": [
-        { "id": "blue_terracotta", "nameEn": "Blue Terracotta", "nameRu": "Синяя керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 30] }
+        { "id": "blue_terracotta", "nameEn": "Blue Terracotta", "nameRu": "Синяя керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 31] }
       ]
     },
     {
@@ -1093,8 +1117,9 @@
         "light": [76, 50, 35]
       },
       "blocks": [
-        { "id": "brown_terracotta", "nameEn": "Brown Terracotta", "nameRu": "Коричневая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 30] },
-        { "id": "dripstone_block", "nameEn": "Dripstone Block", "nameRu": "Натёчный камень", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 30] }
+        { "id": "brown_terracotta", "nameEn": "Brown Terracotta", "nameRu": "Коричневая керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 31] },
+        { "id": "dripstone_block", "nameEn": "Dripstone Block", "nameRu": "Натёчный камень", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 31] },
+        { "id": "pointed_dripstone", "nameEn": "Pointed Dripstone", "nameRu": "Капельник", "supportBlockMandatory": true, "flammable": false, "atlas": [11, 31], "nbtProps": { "vertical_direction": "up", "thickness": "tip" } }
       ]
     },
     {
@@ -1108,7 +1133,7 @@
         "light": [76, 82, 42]
       },
       "blocks": [
-        { "id": "green_terracotta", "nameEn": "Green Terracotta", "nameRu": "Зелёная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 30] }
+        { "id": "green_terracotta", "nameEn": "Green Terracotta", "nameRu": "Зелёная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 31] }
       ]
     },
     {
@@ -1122,7 +1147,7 @@
         "light": [142, 60, 46]
       },
       "blocks": [
-        { "id": "red_terracotta", "nameEn": "Red Terracotta", "nameRu": "Красная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 30] }
+        { "id": "red_terracotta", "nameEn": "Red Terracotta", "nameRu": "Красная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 31] }
       ]
     },
     {
@@ -1136,7 +1161,7 @@
         "light": [37, 22, 16]
       },
       "blocks": [
-        { "id": "black_terracotta", "nameEn": "Black Terracotta", "nameRu": "Чёрная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 30] }
+        { "id": "black_terracotta", "nameEn": "Black Terracotta", "nameRu": "Чёрная керамика", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 31] }
       ]
     },
     {
@@ -1150,7 +1175,7 @@
         "light": [189, 48, 49]
       },
       "blocks": [
-        { "id": "crimson_nylium", "nameEn": "Crimson Nylium", "nameRu": "Багровый нилий", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 30] }
+        { "id": "crimson_nylium", "nameEn": "Crimson Nylium", "nameRu": "Багровый нилий", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 31] }
       ]
     },
     {
@@ -1164,9 +1189,11 @@
         "light": [148, 63, 97]
       },
       "blocks": [
-        { "id": "crimson_planks", "nameEn": "Crimson Planks", "nameRu": "Багровые доски", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 30] },
-        { "id": "crimson_slab", "nameEn": "Crimson Slab", "nameRu": "Багровая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 30], "nbtProps": { "type": "bottom" } },
-        { "id": "crimson_pressure_plate", "nameEn": "Crimson Pressure Plate", "nameRu": "Багровая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [9, 30] }
+        { "id": "crimson_planks", "nameEn": "Crimson Planks", "nameRu": "Багровые доски", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 32] },
+        { "id": "crimson_slab", "nameEn": "Crimson Slab", "nameRu": "Багровая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 32], "nbtProps": { "type": "bottom" } },
+        { "id": "crimson_stem", "nameEn": "Crimson Stem", "nameRu": "Багровая ножка", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 32] },
+        { "id": "stripped_crimson_stem", "nameEn": "Stripped Crimson Stem", "nameRu": "Очищенная багровая ножка", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 32] },
+        { "id": "crimson_pressure_plate", "nameEn": "Crimson Pressure Plate", "nameRu": "Багровая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [4, 32] }
       ]
     },
     {
@@ -1180,8 +1207,8 @@
         "light": [92, 25, 29]
       },
       "blocks": [
-        { "id": "crimson_hyphae", "nameEn": "Crimson Hyphae", "nameRu": "Багровые гифы", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 30] },
-        { "id": "stripped_crimson_hyphae", "nameEn": "Stripped Crimson Hyphae", "nameRu": "Очищенные багровые гифы", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 30] }
+        { "id": "crimson_hyphae", "nameEn": "Crimson Hyphae", "nameRu": "Багровые гифы", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 32] },
+        { "id": "stripped_crimson_hyphae", "nameEn": "Stripped Crimson Hyphae", "nameRu": "Очищенные багровые гифы", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 32] }
       ]
     },
     {
@@ -1195,15 +1222,17 @@
         "light": [22, 126, 134]
       },
       "blocks": [
-        { "id": "oxidized_copper", "nameEn": "Oxidized Copper", "nameRu": "Окисленный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 30] },
-        { "id": "warped_nylium", "nameEn": "Warped Nylium", "nameRu": "Искажённый нилий", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 30] },
-        { "id": "oxidized_cut_copper_slab", "nameEn": "Oxidized Cut Copper Slab", "nameRu": "Окисленная резная медная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 30], "nbtProps": { "type": "bottom" } },
-        { "id": "waxed_oxidized_cut_copper_slab", "nameEn": "Waxed Oxidized Cut Copper Slab", "nameRu": "Вощёная окисленная резная медная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 30], "nbtProps": { "type": "bottom" } },
-        { "id": "oxidized_chiseled_copper", "nameEn": "Oxidized Chiseled Copper", "nameRu": "Окисленный точёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 31] },
-        { "id": "oxidized_cut_copper", "nameEn": "Oxidized Cut Copper", "nameRu": "Окисленный резной медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 31] },
-        { "id": "waxed_oxidized_chiseled_copper", "nameEn": "Waxed Oxidized Chiseled Copper", "nameRu": "Вощёный окисленный точёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 31] },
-        { "id": "waxed_oxidized_copper", "nameEn": "Waxed Oxidized Copper", "nameRu": "Вощёный окисленный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 31] },
-        { "id": "waxed_oxidized_cut_copper", "nameEn": "Waxed Oxidized Cut Copper", "nameRu": "Вощёный окисленный резной медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 31] }
+        { "id": "oxidized_copper", "nameEn": "Oxidized Copper", "nameRu": "Окисленный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 32] },
+        { "id": "warped_nylium", "nameEn": "Warped Nylium", "nameRu": "Искажённый нилий", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 32] },
+        { "id": "oxidized_cut_copper_slab", "nameEn": "Oxidized Cut Copper Slab", "nameRu": "Окисленная резная медная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 32], "nbtProps": { "type": "bottom" } },
+        { "id": "waxed_oxidized_cut_copper_slab", "nameEn": "Waxed Oxidized Cut Copper Slab", "nameRu": "Вощёная окисленная резная медная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 32], "nbtProps": { "type": "bottom" } },
+        { "id": "oxidized_chiseled_copper", "nameEn": "Oxidized Chiseled Copper", "nameRu": "Окисленный точёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 32] },
+        { "id": "oxidized_copper_bulb", "nameEn": "Oxidized Copper Bulb", "nameRu": "Окисленная медная лампа", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 32] },
+        { "id": "oxidized_cut_copper", "nameEn": "Oxidized Cut Copper", "nameRu": "Окисленный резной медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 32] },
+        { "id": "waxed_oxidized_chiseled_copper", "nameEn": "Waxed Oxidized Chiseled Copper", "nameRu": "Вощёный окисленный точёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 32] },
+        { "id": "waxed_oxidized_copper", "nameEn": "Waxed Oxidized Copper", "nameRu": "Вощёный окисленный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 32] },
+        { "id": "waxed_oxidized_copper_bulb", "nameEn": "Waxed Oxidized Copper Bulb", "nameRu": "Вощёная окисленная медная лампа", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 33] },
+        { "id": "waxed_oxidized_cut_copper", "nameEn": "Waxed Oxidized Cut Copper", "nameRu": "Вощёный окисленный резной медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 33] }
       ]
     },
     {
@@ -1217,18 +1246,22 @@
         "light": [58, 142, 140]
       },
       "blocks": [
-        { "id": "weathered_copper", "nameEn": "Weathered Copper", "nameRu": "Состаренный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 31] },
-        { "id": "warped_planks", "nameEn": "Warped Planks", "nameRu": "Искажённые доски", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 31] },
-        { "id": "warped_slab", "nameEn": "Warped Slab", "nameRu": "Искажённая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 31], "nbtProps": { "type": "bottom" } },
-        { "id": "waxed_weathered_cut_copper_slab", "nameEn": "Waxed Weathered Cut Copper Slab", "nameRu": "Вощёная состаренная резная медная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 31], "nbtProps": { "type": "bottom" } },
-        { "id": "weathered_cut_copper_slab", "nameEn": "Weathered Cut Copper Slab", "nameRu": "Состаренная резная медная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 31], "nbtProps": { "type": "bottom" } },
-        { "id": "chiseled_soulshale", "nameEn": "Chiseled Soulshale", "nameRu": "Резной сланец душ", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 31] },
-        { "id": "weathered_chiseled_copper", "nameEn": "Weathered Chiseled Copper", "nameRu": "Состаренный точёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 31] },
-        { "id": "weathered_cut_copper", "nameEn": "Weathered Cut Copper", "nameRu": "Состаренный резной медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 31] },
-        { "id": "warped_pressure_plate", "nameEn": "Warped Pressure Plate", "nameRu": "Искажённая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [13, 31] },
-        { "id": "waxed_weathered_chiseled_copper", "nameEn": "Waxed Weathered Chiseled Copper", "nameRu": "Вощёный состаренный точёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 31] },
-        { "id": "waxed_weathered_copper", "nameEn": "Waxed Weathered Copper", "nameRu": "Вощёный состаренный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 31] },
-        { "id": "waxed_weathered_cut_copper", "nameEn": "Waxed Weathered Cut Copper", "nameRu": "Вощёный состаренный резной медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 32] }
+        { "id": "weathered_copper", "nameEn": "Weathered Copper", "nameRu": "Состаренный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 33] },
+        { "id": "warped_planks", "nameEn": "Warped Planks", "nameRu": "Искажённые доски", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 33] },
+        { "id": "warped_slab", "nameEn": "Warped Slab", "nameRu": "Искажённая плита", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 33], "nbtProps": { "type": "bottom" } },
+        { "id": "waxed_weathered_cut_copper_slab", "nameEn": "Waxed Weathered Cut Copper Slab", "nameRu": "Вощёная состаренная резная медная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 33], "nbtProps": { "type": "bottom" } },
+        { "id": "weathered_cut_copper_slab", "nameEn": "Weathered Cut Copper Slab", "nameRu": "Состаренная резная медная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 33], "nbtProps": { "type": "bottom" } },
+        { "id": "stripped_warped_stem", "nameEn": "Stripped Warped Stem", "nameRu": "Очищенная искажённая ножка", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 33] },
+        { "id": "warped_stem", "nameEn": "Warped Stem", "nameRu": "Искажённая ножка", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 33] },
+        { "id": "chiseled_soulshale", "nameEn": "Chiseled Soulshale", "nameRu": "Резной сланец душ", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 33] },
+        { "id": "weathered_chiseled_copper", "nameEn": "Weathered Chiseled Copper", "nameRu": "Состаренный точёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 33] },
+        { "id": "weathered_copper_bulb", "nameEn": "Weathered Copper Bulb", "nameRu": "Состаренная медная лампа", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 33] },
+        { "id": "weathered_cut_copper", "nameEn": "Weathered Cut Copper", "nameRu": "Состаренный резной медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 33] },
+        { "id": "warped_pressure_plate", "nameEn": "Warped Pressure Plate", "nameRu": "Искажённая нажимная пластина", "supportBlockMandatory": true, "flammable": false, "atlas": [13, 33] },
+        { "id": "waxed_weathered_chiseled_copper", "nameEn": "Waxed Weathered Chiseled Copper", "nameRu": "Вощёный состаренный точёный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 33] },
+        { "id": "waxed_weathered_copper", "nameEn": "Waxed Weathered Copper", "nameRu": "Вощёный состаренный медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 33] },
+        { "id": "waxed_weathered_copper_bulb", "nameEn": "Waxed Weathered Copper Bulb", "nameRu": "Вощёная состаренная медная лампа", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 34] },
+        { "id": "waxed_weathered_cut_copper", "nameEn": "Waxed Weathered Cut Copper", "nameRu": "Вощёный состаренный резной медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 34] }
       ]
     },
     {
@@ -1242,8 +1275,8 @@
         "light": [86, 44, 62]
       },
       "blocks": [
-        { "id": "stripped_warped_hyphae", "nameEn": "Stripped Warped Hyphae", "nameRu": "Очищенные искажённые гифы", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 32] },
-        { "id": "warped_hyphae", "nameEn": "Warped Hyphae", "nameRu": "Искажённые гифы", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 32] }
+        { "id": "stripped_warped_hyphae", "nameEn": "Stripped Warped Hyphae", "nameRu": "Очищенные искажённые гифы", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 34] },
+        { "id": "warped_hyphae", "nameEn": "Warped Hyphae", "nameRu": "Искажённые гифы", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 34] }
       ]
     },
     {
@@ -1257,7 +1290,7 @@
         "light": [20, 180, 133]
       },
       "blocks": [
-        { "id": "warped_wart_block", "nameEn": "Warped Wart Block", "nameRu": "Блок искажённого нароста", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 32] }
+        { "id": "warped_wart_block", "nameEn": "Warped Wart Block", "nameRu": "Блок искажённого нароста", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 34] }
       ]
     },
     {
@@ -1271,26 +1304,26 @@
         "light": [100, 100, 100]
       },
       "blocks": [
-        { "id": "deepslate", "nameEn": "Deepslate", "nameRu": "Глубинный сланец", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 32] },
-        { "id": "cobbled_deepslate_slab", "nameEn": "Cobbled Deepslate Slab", "nameRu": "Плита из колотого глубинного сланца", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 32], "nbtProps": { "type": "bottom" } },
-        { "id": "deepslate_brick_slab", "nameEn": "Deepslate Brick Slab", "nameRu": "Плита из глубинносланцевого кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 32], "nbtProps": { "type": "bottom" } },
-        { "id": "deepslate_tile_slab", "nameEn": "Deepslate Tile Slab", "nameRu": "Плита из глубинносланцевого плитняка", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 32], "nbtProps": { "type": "bottom" } },
-        { "id": "polished_deepslate_slab", "nameEn": "Polished Deepslate Slab", "nameRu": "Плита из полированного глубинного сланца", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 32], "nbtProps": { "type": "bottom" } },
-        { "id": "chiseled_deepslate", "nameEn": "Chiseled Deepslate", "nameRu": "Резной глубинный сланец", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 32] },
-        { "id": "cobbled_deepslate", "nameEn": "Cobbled Deepslate", "nameRu": "Колотый глубинный сланец", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 32] },
-        { "id": "cracked_deepslate_bricks", "nameEn": "Cracked Deepslate Bricks", "nameRu": "Потрескавшиеся глубинносланцевые кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 32] },
-        { "id": "cracked_deepslate_tiles", "nameEn": "Cracked Deepslate Tiles", "nameRu": "Потрескавшийся глубинносланцевый плитняк", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 32] },
-        { "id": "deepslate_bricks", "nameEn": "Deepslate Bricks", "nameRu": "Глубинносланцевые кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 32] },
-        { "id": "deepslate_tiles", "nameEn": "Deepslate Tiles", "nameRu": "Глубинносланцевый плитняк", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 32] },
-        { "id": "polished_deepslate", "nameEn": "Polished Deepslate", "nameRu": "Полированный глубинный сланец", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 32] },
-        { "id": "deepslate_coal_ore", "nameEn": "Deepslate Coal Ore", "nameRu": "Глубинносланцевая угольная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 33] },
-        { "id": "deepslate_copper_ore", "nameEn": "Deepslate Copper Ore", "nameRu": "Глубинносланцевая медная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 33] },
-        { "id": "deepslate_diamond_ore", "nameEn": "Deepslate Diamond Ore", "nameRu": "Глубинносланцевая алмазная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 33] },
-        { "id": "deepslate_emerald_ore", "nameEn": "Deepslate Emerald Ore", "nameRu": "Глубинносланцевая изумрудная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 33] },
-        { "id": "deepslate_gold_ore", "nameEn": "Deepslate Gold Ore", "nameRu": "Глубинносланцевая золотая руда", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 33] },
-        { "id": "deepslate_iron_ore", "nameEn": "Deepslate Iron Ore", "nameRu": "Глубинносланцевая железная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 33] },
-        { "id": "deepslate_lapis_ore", "nameEn": "Deepslate Lapis Lazuli Ore", "nameRu": "Глубинносланцевая лазуритовая руда", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 33] },
-        { "id": "deepslate_redstone_ore", "nameEn": "Deepslate Redstone Ore", "nameRu": "Глубинносланцевая редстоуновая руда", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 33] }
+        { "id": "deepslate", "nameEn": "Deepslate", "nameRu": "Глубинный сланец", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 34] },
+        { "id": "cobbled_deepslate_slab", "nameEn": "Cobbled Deepslate Slab", "nameRu": "Плита из колотого глубинного сланца", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 34], "nbtProps": { "type": "bottom" } },
+        { "id": "deepslate_brick_slab", "nameEn": "Deepslate Brick Slab", "nameRu": "Плита из глубинносланцевого кирпича", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 34], "nbtProps": { "type": "bottom" } },
+        { "id": "deepslate_tile_slab", "nameEn": "Deepslate Tile Slab", "nameRu": "Плита из глубинносланцевого плитняка", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 34], "nbtProps": { "type": "bottom" } },
+        { "id": "polished_deepslate_slab", "nameEn": "Polished Deepslate Slab", "nameRu": "Плита из полированного глубинного сланца", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 34], "nbtProps": { "type": "bottom" } },
+        { "id": "chiseled_deepslate", "nameEn": "Chiseled Deepslate", "nameRu": "Резной глубинный сланец", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 34] },
+        { "id": "cobbled_deepslate", "nameEn": "Cobbled Deepslate", "nameRu": "Колотый глубинный сланец", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 34] },
+        { "id": "cracked_deepslate_bricks", "nameEn": "Cracked Deepslate Bricks", "nameRu": "Потрескавшиеся глубинносланцевые кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 34] },
+        { "id": "cracked_deepslate_tiles", "nameEn": "Cracked Deepslate Tiles", "nameRu": "Потрескавшийся глубинносланцевый плитняк", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 34] },
+        { "id": "deepslate_bricks", "nameEn": "Deepslate Bricks", "nameRu": "Глубинносланцевые кирпичи", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 34] },
+        { "id": "deepslate_tiles", "nameEn": "Deepslate Tiles", "nameRu": "Глубинносланцевый плитняк", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 34] },
+        { "id": "polished_deepslate", "nameEn": "Polished Deepslate", "nameRu": "Полированный глубинный сланец", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 35] },
+        { "id": "deepslate_coal_ore", "nameEn": "Deepslate Coal Ore", "nameRu": "Глубинносланцевая угольная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [1, 35] },
+        { "id": "deepslate_copper_ore", "nameEn": "Deepslate Copper Ore", "nameRu": "Глубинносланцевая медная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 35] },
+        { "id": "deepslate_diamond_ore", "nameEn": "Deepslate Diamond Ore", "nameRu": "Глубинносланцевая алмазная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 35] },
+        { "id": "deepslate_emerald_ore", "nameEn": "Deepslate Emerald Ore", "nameRu": "Глубинносланцевая изумрудная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 35] },
+        { "id": "deepslate_gold_ore", "nameEn": "Deepslate Gold Ore", "nameRu": "Глубинносланцевая золотая руда", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 35] },
+        { "id": "deepslate_iron_ore", "nameEn": "Deepslate Iron Ore", "nameRu": "Глубинносланцевая железная руда", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 35] },
+        { "id": "deepslate_lapis_ore", "nameEn": "Deepslate Lapis Lazuli Ore", "nameRu": "Глубинносланцевая лазуритовая руда", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 35] },
+        { "id": "deepslate_redstone_ore", "nameEn": "Deepslate Redstone Ore", "nameRu": "Глубинносланцевая редстоуновая руда", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 35] }
       ]
     },
     {
@@ -1304,7 +1337,7 @@
         "light": [216, 175, 147]
       },
       "blocks": [
-        { "id": "raw_iron_block", "nameEn": "Block of Raw Iron", "nameRu": "Блок рудного железа", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 33] }
+        { "id": "raw_iron_block", "nameEn": "Block of Raw Iron", "nameRu": "Блок рудного железа", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 35] }
       ]
     },
     {
@@ -1318,7 +1351,8 @@
         "light": [127, 167, 150]
       },
       "blocks": [
-        { "id": "verdant_froglight", "nameEn": "Verdant Froglight", "nameRu": "Малахитовая квампа", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 33] }
+        { "id": "verdant_froglight", "nameEn": "Verdant Froglight", "nameRu": "Малахитовая квампа", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 35] },
+        { "id": "glow_lichen", "nameEn": "Glow Lichen", "nameRu": "Светящийся лишайник", "supportBlockMandatory": true, "flammable": true, "atlas": [11, 35], "nbtProps": { "down": "true" } }
       ]
     }
   ]

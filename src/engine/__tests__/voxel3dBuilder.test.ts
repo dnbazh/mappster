@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { BLOCK_BY_ID, PALETTE_DATA } from '../../data/paletteLoader';
-import type { BuiltRegion } from '../../export/staircasing';
+import {
+  BLOCK_BY_ID,
+  PALETTE_DATA,
+  buildDefaultSelectedBlocks,
+} from '../../data/paletteLoader';
+import { buildMapartRegions, type BuiltRegion } from '../../export/staircasing';
+import type { RenderSettings } from '../../types/mapart';
 import {
   buildChunkMeshData,
   buildVoxelWorldFromRegion,
@@ -224,6 +229,71 @@ describe('voxel3dBuilder', () => {
       // Empty world
       const emptyWorld = new VoxelWorldIndex(0, 0, 0);
       expect(intersectVoxelRay(emptyWorld, [0, 0, 0], [1, 0, 0], 100)).toBeNull();
+    });
+
+    it('preserves horizontal log paletteId and bark atlas coords from buildMapartRegions into 3D world and raycast hits', () => {
+      const settings: RenderSettings = {
+        versionId: '26.4.1',
+        mapSizeX: 1,
+        mapSizeY: 1,
+        crop: { mode: 'FIT', zoom: 1, offsetX: 0, offsetY: 0 },
+        backgroundFill: { kind: 'transparent' },
+        showGridOverlay: false,
+        showChunkGrid: false,
+        staircaseMode: 'OFF',
+        moreStaircaseOptions: false,
+        includeNoobline: false,
+        whereSupportBlocks: 'NONE',
+        supportBlockId: 'cobblestone',
+        betterColour: true,
+        ditherMethod: 'None',
+        preprocessingEnabled: false,
+        brightness: 100,
+        contrast: 100,
+        saturation: 100,
+        red: 100,
+        green: 100,
+        blue: 100,
+        backgroundBlendMode: 'OFF',
+      };
+
+      const selectedBlocks: Record<number, string | null> = {
+        ...buildDefaultSelectedBlocks(),
+        7: 'bamboo_block_horizontal',
+        14: 'birch_log_horizontal',
+      };
+
+      const [region] = buildMapartRegions({
+        width: 2,
+        height: 1,
+        colorGroupIds: new Int16Array([7, 14]),
+        tones: new Uint8Array([1, 1]),
+        selectedBlocks,
+        colorGroups: PALETTE_DATA.colorGroups,
+        settings,
+        mode: 'unified_single',
+      });
+
+      const world = buildVoxelWorldFromRegion(region);
+      const bambooHorizMeta = BLOCK_BY_ID.get('bamboo_block_horizontal')!.block;
+      const bambooVertMeta = BLOCK_BY_ID.get('bamboo_block')!.block;
+      const birchHorizMeta = BLOCK_BY_ID.get('birch_log_horizontal')!.block;
+      const birchVertMeta = BLOCK_BY_ID.get('birch_log')!.block;
+
+      const bambooVoxel = world.getBlock(0, 0, 0);
+      expect(bambooVoxel).not.toBeNull();
+      expect(bambooVoxel?.blockId).toBe('bamboo_block');
+      expect(bambooVoxel?.paletteId).toBe('bamboo_block_horizontal');
+      expect([bambooVoxel?.atlasCol, bambooVoxel?.atlasRow]).toEqual(bambooHorizMeta.atlas);
+      expect([bambooVoxel?.atlasCol, bambooVoxel?.atlasRow]).not.toEqual(bambooVertMeta.atlas);
+
+      const birchHit = intersectVoxelRay(world, [1.5, 5.0, 0.5], [0, -1, 0], 20);
+      expect(birchHit).not.toBeNull();
+      expect(birchHit?.blockId).toBe('birch_log');
+      expect(birchHit?.paletteId).toBe('birch_log_horizontal');
+      const birchVoxel = world.getBlock(1, 0, 0);
+      expect([birchVoxel?.atlasCol, birchVoxel?.atlasRow]).toEqual(birchHorizMeta.atlas);
+      expect([birchVoxel?.atlasCol, birchVoxel?.atlasRow]).not.toEqual(birchVertMeta.atlas);
     });
   });
 });

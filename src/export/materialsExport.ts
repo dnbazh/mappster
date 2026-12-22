@@ -112,10 +112,11 @@ export function buildMaterialEntries(
       group.blocks[0];
 
     const displayName = locale === 'ru' ? block.nameRu : block.nameEn;
+    const mcBlockId = block.mcId ?? block.id;
 
     entries.push({
       key: `group:${colorGroupId}:${block.id}`,
-      blockId: block.id,
+      blockId: mcBlockId,
       nameEn: block.nameEn,
       nameRu: block.nameRu,
       displayName,
@@ -138,15 +139,16 @@ export function buildMaterialEntries(
   if (supportCount > 0) {
     const cleanSupportId = normalizeSupportBlockId(supportBlockId);
     const supportInfo = BLOCK_BY_ID.get(cleanSupportId);
-    const nameEn = supportInfo?.block.nameEn ?? cleanSupportId;
-    const nameRu = supportInfo?.block.nameRu ?? cleanSupportId;
+    const resolvedSupportId = supportInfo?.block.mcId ?? cleanSupportId;
+    const nameEn = supportInfo?.block.nameEn ?? resolvedSupportId;
+    const nameRu = supportInfo?.block.nameRu ?? resolvedSupportId;
     const baseName = locale === 'ru' ? nameRu : nameEn;
     const displayName =
       locale === 'ru' ? `${baseName} (подложка)` : `${baseName} (support)`;
 
     entries.push({
-      key: `support:${cleanSupportId}`,
-      blockId: cleanSupportId,
+      key: `support:${resolvedSupportId}`,
+      blockId: resolvedSupportId,
       nameEn,
       nameRu,
       displayName,

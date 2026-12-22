@@ -20,6 +20,32 @@ public class ExtractMcPalette {
     static final int TILE_SIZE = 16;
     static final int ATLAS_COLS = 16;
 
+    // Blocks explicitly kept even if matched by broad suffix filters
+    static final Set<String> EXACT_ALLOWED = new HashSet<>(Arrays.asList(
+        "iron_trapdoor", "white_candle"
+    ));
+
+    // Non-solid / special blocks explicitly allowed for mapart parity with Rebane
+    static final Set<String> EXACT_ALLOWED_NON_SOLID = new HashSet<>(Arrays.asList(
+        "white_candle", "iron_trapdoor", "brewing_stand", "beacon",
+        "sculk_shrieker", "pointed_dripstone", "glow_lichen"
+    ));
+
+    // Special blocks marked supportBlockMandatory=true (Rebane parity)
+    static final Set<String> EXACT_MANDATORY_SUPPORT = new HashSet<>(Arrays.asList(
+        "white_candle", "glow_lichen", "pointed_dripstone",
+        "iron_trapdoor", "brewing_stand", "beacon"
+    ));
+
+    // Preferred textures for non-full-cube blocks so picker icons stay crisp and readable
+    static final Map<String, String> TEXTURE_PATH_OVERRIDES = new HashMap<>();
+    static {
+        TEXTURE_PATH_OVERRIDES.put("white_candle", "assets/minecraft/textures/item/white_candle.png");
+        TEXTURE_PATH_OVERRIDES.put("brewing_stand", "assets/minecraft/textures/item/brewing_stand.png");
+        TEXTURE_PATH_OVERRIDES.put("pointed_dripstone", "assets/minecraft/textures/block/pointed_dripstone_up_tip.png");
+        TEXTURE_PATH_OVERRIDES.put("beacon", "assets/minecraft/textures/block/beacon.png");
+    }
+
     // Blocks that cannot or should not be used in survival maparts
     static final Set<String> EXACT_EXCLUDED = new HashSet<>(Arrays.asList(
         "air", "cave_air", "void_air", "barrier", "light", "bedrock",
@@ -31,15 +57,15 @@ public class ExtractMcPalette {
         "water", "lava", "reinforced_deepslate", "budding_amethyst",
         "petrified_oak_slab", "frosted_ice", "dragon_egg", "heavy_core",
         "frogspawn", "cake", "lever", "tripwire", "tripwire_hook",
-        "redstone_wire", "repeater", "comparator", "bell", "brewing_stand",
+        "redstone_wire", "repeater", "comparator", "bell",
         "cauldron", "water_cauldron", "lava_cauldron", "powder_snow_cauldron",
         "hopper", "enchanting_table", "ender_chest", "chest", "trapped_chest",
         "anvil", "chipped_anvil", "damaged_anvil", "grindstone", "lectern",
-        "stonecutter", "beacon", "conduit", "end_rod", "lightning_rod",
+        "stonecutter", "conduit", "end_rod", "lightning_rod",
         "flower_pot", "campfire", "soul_campfire", "turtle_egg", "sniffer_egg",
-        "sea_pickle", "scaffolding", "ladder", "pointed_dripstone",
+        "sea_pickle", "scaffolding", "ladder",
         "amethyst_cluster", "decorated_pot", "rail", "powered_rail",
-        "detector_rail", "activator_rail", "vine", "glow_lichen", "sculk_vein",
+        "detector_rail", "activator_rail", "vine", "sculk_vein",
         "resin_clump", "lily_pad", "short_grass", "tall_grass", "seagrass",
         "tall_seagrass", "kelp", "kelp_plant", "bamboo", "bamboo_sapling",
         "sugar_cane", "cactus", "wheat", "carrots", "potatoes", "beetroots",
@@ -49,7 +75,7 @@ public class ExtractMcPalette {
         "small_dripleaf", "pink_petals", "wildflowers", "leaf_litter",
         "firefly_bush", "cactus_flower", "open_eyeblossom", "closed_eyeblossom",
         "pale_hanging_moss", "sculk_sensor", "calibrated_sculk_sensor",
-        "sculk_shrieker", "farmland", "dirt_path", "powder_snow",
+        "farmland", "dirt_path", "powder_snow",
         "fern", "large_fern", "dead_bush", "sweet_berry_bush", "wither_rose",
         "dandelion", "poppy", "blue_orchid", "allium", "azure_bluet",
         "red_tulip", "orange_tulip", "white_tulip", "pink_tulip",
@@ -58,10 +84,12 @@ public class ExtractMcPalette {
         "pitcher_plant", "pitcher_crop", "azalea", "flowering_azalea",
         "short_dry_grass", "tall_dry_grass", "bush", "dragon_head",
         "dragon_wall_head", "piglin_head", "piglin_wall_head",
-        "creaking_heart", "dried_ghast", "test_block", "test_instance_block",
+        "dried_ghast", "test_block", "test_instance_block",
         "copper_chest", "exposed_copper_chest", "weathered_copper_chest",
         "oxidized_copper_chest", "waxed_copper_chest", "waxed_exposed_copper_chest",
-        "waxed_weathered_copper_chest", "waxed_oxidized_copper_chest"
+        "waxed_weathered_copper_chest", "waxed_oxidized_copper_chest",
+        "melon_stem", "pumpkin_stem", "big_dripleaf_stem",
+        "lantern", "soul_lantern"
     ));
 
     static final String[] EXCLUDED_PREFIXES = {
@@ -71,11 +99,11 @@ public class ExtractMcPalette {
 
     static final String[] EXCLUDED_SUFFIXES = {
         "_door", "_trapdoor", "_bed", "_banner", "_sign", "_head", "_skull",
-        "_candle", "_candle_cake", "_sapling", "_stem", "_crop", "_torch",
-        "_lantern", "_button", "_fence", "_fence_gate", "_stairs", "_wall",
+        "_candle", "_candle_cake", "_sapling", "_crop", "_torch",
+        "_copper_lantern", "_button", "_fence", "_fence_gate", "_stairs", "_wall",
         "_pane", "_bars", "_chain", "_coral", "_coral_fan", "_amethyst_bud",
         "_shulker_box", "_shelf", "_copper_golem_statue", "_golem_statue",
-        "_grate", "_bulb", "_bars", "_chain", "_lantern"
+        "_grate"
     };
 
     // Blocks that definitely need a tint applied to their grayscale top texture
@@ -93,6 +121,7 @@ public class ExtractMcPalette {
     }
 
     static boolean isExcluded(String id) {
+        if (EXACT_ALLOWED.contains(id)) return false;
         if (EXACT_EXCLUDED.contains(id)) return true;
         if (id.contains("shulker_box")) return true;
         if (id.contains("wall_torch") || id.contains("wall_sign") || id.contains("wall_banner") || id.contains("wall_head") || id.contains("wall_skull")) return true;
@@ -128,6 +157,8 @@ public class ExtractMcPalette {
         if (id.endsWith("_log") || id.endsWith("_wood") || id.endsWith("_stem") || id.endsWith("_hyphae")) return 45;
         if (id.endsWith("_leaves")) return 50;
         if (id.endsWith("_pressure_plate")) return 55;
+        if (EXACT_ALLOWED_NON_SOLID.contains(id)) return 55;
+        if (id.endsWith("_horizontal")) return 52;
         if (id.endsWith("_glazed_terracotta")) return 60;
         if (id.endsWith("_ore") || id.contains("_ore")) return 80;
         if (id.startsWith("waxed_")) return 70;
@@ -136,12 +167,14 @@ public class ExtractMcPalette {
 
     static class BlockEntry {
         String id;
+        String mcId; // optional: set when palette id differs from Minecraft block id (e.g. horizontal logs)
         String nameEn;
         String nameRu;
         int mapColorId;
         boolean supportBlockMandatory;
         boolean flammable;
         Map<String, String> nbtArgs = new LinkedHashMap<>();
+        String textureOverride;
         int atlasX;
         int atlasY;
         int priority;
@@ -278,6 +311,20 @@ public class ExtractMcPalette {
         }
 
         Method defaultMapColorMethod = blockClass.getMethod("defaultMapColor");
+        Class<?> rotatedPillarClass = Class.forName("net.minecraft.world.level.block.RotatedPillarBlock");
+        Object pillarAxisProp = rotatedPillarClass.getField("AXIS").get(null);
+        Class<?> directionAxisClass = Class.forName("net.minecraft.core.Direction$Axis");
+        Object axisX = Enum.valueOf((Class<Enum>) directionAxisClass, "X");
+        Class<?> propertyClass = Class.forName("net.minecraft.world.level.block.state.properties.Property");
+        Class<?> blockStateBaseClass = Class.forName("net.minecraft.world.level.block.state.BlockBehaviour$BlockStateBase");
+        Class<?> blockGetterClass = Class.forName("net.minecraft.world.level.BlockGetter");
+        Class<?> emptyBlockGetterClass = Class.forName("net.minecraft.world.level.EmptyBlockGetter");
+        Object emptyBlockGetter = Enum.valueOf((Class<Enum>) emptyBlockGetterClass, "INSTANCE");
+        Class<?> blockPosClass = Class.forName("net.minecraft.core.BlockPos");
+        Object zeroBlockPos = blockPosClass.getField("ZERO").get(null);
+        Method stateGetMapColorMethod = blockStateBaseClass.getMethod("getMapColor", blockGetterClass, blockPosClass);
+        Method stateSetValueMethod = Class.forName("net.minecraft.world.level.block.state.StateHolder")
+            .getMethod("setValue", propertyClass, Comparable.class);
 
         List<BlockEntry> allIncludedBlocks = new ArrayList<>();
         int skippedCount = 0;
@@ -323,7 +370,8 @@ public class ExtractMcPalette {
             boolean explicitlyAllowedNonSolid = isCarpet || isPressurePlate || isSnowLayer || isLeaves
                 || id.endsWith("_slab") || id.equals("cobweb") || id.equals("ice") || id.equals("slime_block")
                 || id.equals("honey_block") || id.equals("tinted_glass") || id.equals("spawner")
-                || id.endsWith("_glass") || id.equals("mangrove_roots");
+                || id.endsWith("_glass") || id.equals("mangrove_roots")
+                || EXACT_ALLOWED_NON_SOLID.contains(id);
 
             if (!isCollisionFull && !explicitlyAllowedNonSolid) {
                 skippedCount++;
@@ -342,18 +390,52 @@ public class ExtractMcPalette {
             entry.mapColorId = mcId;
             entry.nameEn = enLang.getOrDefault("block.minecraft." + id, prettifyId(id));
             entry.nameRu = ruLang.getOrDefault("block.minecraft." + id, entry.nameEn);
-            entry.supportBlockMandatory = isFalling || isCarpet || isPressurePlate || isSnowLayer;
+            entry.supportBlockMandatory = isFalling || isCarpet || isPressurePlate || isSnowLayer
+                || EXACT_MANDATORY_SUPPORT.contains(id);
             entry.flammable = flammable;
             entry.priority = blockPriority(id);
+            entry.textureOverride = TEXTURE_PATH_OVERRIDES.get(id);
             if (isLeaves) {
                 entry.nbtArgs.put("persistent", "true");
             }
             if (id.endsWith("_slab")) {
                 entry.nbtArgs.put("type", "bottom");
             }
+            if (id.equals("iron_trapdoor")) {
+                entry.nbtArgs.put("half", "bottom");
+            } else if (id.equals("glow_lichen")) {
+                entry.nbtArgs.put("down", "true");
+            } else if (id.equals("pointed_dripstone")) {
+                entry.nbtArgs.put("vertical_direction", "up");
+                entry.nbtArgs.put("thickness", "tip");
+            }
 
             groups.get(mcId).blocks.add(entry);
             allIncludedBlocks.add(entry);
+
+            // Check horizontal (axis=x) variant for logs and bamboo_block whose bark exposes a different MapColor
+            if (rotatedPillarClass.isInstance(blockObj) && (id.endsWith("_log") || id.equals("bamboo_block"))) {
+                try {
+                    Object horizState = stateSetValueMethod.invoke(stateObj, pillarAxisProp, axisX);
+                    Object horizMapColorObj = stateGetMapColorMethod.invoke(horizState, emptyBlockGetter, zeroBlockPos);
+                    int horizMcId = idField.getInt(horizMapColorObj);
+                    if (horizMcId > 0 && horizMcId != mcId && groups.containsKey(horizMcId)) {
+                        BlockEntry horizEntry = new BlockEntry();
+                        horizEntry.id = id + "_horizontal";
+                        horizEntry.mcId = id;
+                        horizEntry.mapColorId = horizMcId;
+                        horizEntry.nameEn = entry.nameEn + " (Horizontal)";
+                        horizEntry.nameRu = entry.nameRu + " (гориз.)";
+                        horizEntry.supportBlockMandatory = false;
+                        horizEntry.flammable = flammable;
+                        horizEntry.priority = blockPriority(horizEntry.id);
+                        horizEntry.nbtArgs.put("axis", "x");
+                        horizEntry.textureOverride = "assets/minecraft/textures/block/" + id + ".png";
+                        groups.get(horizMcId).blocks.add(horizEntry);
+                        allIncludedBlocks.add(horizEntry);
+                    }
+                } catch (Exception ignored) {}
+            }
         }
 
         // Remove color groups that ended up empty (e.g. WATER if only water block uses it)
@@ -382,7 +464,7 @@ public class ExtractMcPalette {
                 b.atlasY = row;
 
                 ColorGroupInfo group = groups.get(b.mapColorId);
-                BufferedImage tile = resolveBlockTexture(jarZip, modelCache, b.id, group.normal);
+                BufferedImage tile = resolveBlockTexture(jarZip, modelCache, b.mcId != null ? b.mcId : b.id, b.textureOverride, group.normal);
                 g2d.drawImage(tile, col * TILE_SIZE, row * TILE_SIZE, TILE_SIZE, TILE_SIZE, null);
                 idx++;
             }
@@ -423,8 +505,11 @@ public class ExtractMcPalette {
             sb.append("      \"blocks\": [\n");
             for (int i = 0; i < g.blocks.size(); i++) {
                 BlockEntry b = g.blocks.get(i);
-                sb.append("        { \"id\": \"").append(escapeJson(b.id))
-                  .append("\", \"nameEn\": \"").append(escapeJson(b.nameEn))
+                sb.append("        { \"id\": \"").append(escapeJson(b.id)).append("\"");
+                if (b.mcId != null) {
+                    sb.append(", \"mcId\": \"").append(escapeJson(b.mcId)).append("\"");
+                }
+                sb.append(", \"nameEn\": \"").append(escapeJson(b.nameEn))
                   .append("\", \"nameRu\": \"").append(escapeJson(b.nameRu))
                   .append("\", \"supportBlockMandatory\": ").append(b.supportBlockMandatory)
                   .append(", \"flammable\": ").append(b.flammable)
@@ -469,10 +554,13 @@ public class ExtractMcPalette {
         return new int[] { r, g, b };
     }
 
-    static BufferedImage resolveBlockTexture(ZipFile jarZip, Map<String, String> modelCache, String blockId, int[] fallbackRgb) {
-        String texRef = resolveTopTextureFromModel(jarZip, modelCache, "minecraft:block/" + blockId, 0);
+    static BufferedImage resolveBlockTexture(ZipFile jarZip, Map<String, String> modelCache, String blockId, String textureOverride, int[] fallbackRgb) {
+        String texRef = textureOverride == null
+            ? resolveTopTextureFromModel(jarZip, modelCache, "minecraft:block/" + blockId, 0)
+            : null;
         // Fallback guesses if model didn't resolve cleanly
         List<String> candidates = new ArrayList<>();
+        if (textureOverride != null) candidates.add(textureOverride);
         if (texRef != null) candidates.add(normalizeTexPath(texRef));
         candidates.add("assets/minecraft/textures/block/" + blockId + "_top.png");
         candidates.add("assets/minecraft/textures/block/" + blockId + ".png");

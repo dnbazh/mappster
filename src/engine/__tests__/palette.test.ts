@@ -9,6 +9,7 @@ import {
   PALETTE_DATA,
   buildDefaultSelectedBlocks,
   buildRememberedBlocks,
+  getMinecraftBlockId,
 } from '../../data/paletteLoader';
 
 describe('Palette data & loader integrity', () => {
@@ -97,9 +98,97 @@ describe('Palette data & loader integrity', () => {
     expect(ALL_SUPPORT_BLOCK_CANDIDATES.length).toBeGreaterThan(20);
     for (const candidate of ALL_SUPPORT_BLOCK_CANDIDATES) {
       expect(candidate.supportBlockMandatory).toBe(false);
+      expect(candidate.mcId).toBeUndefined();
+      expect(candidate.id).not.toBe('sculk_shrieker');
       expect(candidate.id.endsWith('_slab')).toBe(false);
       expect(candidate.id.endsWith('_leaves')).toBe(false);
     }
+  });
+
+  it('includes all 34 audited Rebane & MC 26.4.1 block analogs with valid metadata and preserved defaults', () => {
+    const expectedAddedByGroup: Record<number, string[]> = {
+      3: ['mushroom_stem', 'white_candle'],
+      6: ['iron_trapdoor', 'brewing_stand'],
+      7: ['bamboo_block_horizontal'],
+      11: ['acacia_log_horizontal', 'pale_oak_log_horizontal'],
+      14: ['sea_lantern', 'birch_log_horizontal'],
+      15: ['jack_o_lantern', 'copper_bulb', 'waxed_copper_bulb', 'creaking_heart'],
+      26: ['spruce_log_horizontal'],
+      29: ['sculk_shrieker'],
+      31: ['beacon'],
+      34: [
+        'oak_log_horizontal',
+        'jungle_log_horizontal',
+        'mangrove_log_horizontal',
+        'poplar_log_horizontal',
+      ],
+      42: ['stripped_cherry_log_horizontal'],
+      43: ['cherry_log_horizontal'],
+      44: ['exposed_copper_bulb', 'waxed_exposed_copper_bulb'],
+      48: ['pointed_dripstone'],
+      53: ['crimson_stem', 'stripped_crimson_stem'],
+      55: ['oxidized_copper_bulb', 'waxed_oxidized_copper_bulb'],
+      56: [
+        'warped_stem',
+        'stripped_warped_stem',
+        'weathered_copper_bulb',
+        'waxed_weathered_copper_bulb',
+      ],
+      61: ['glow_lichen'],
+    };
+
+    for (const [rawGroupId, expectedIds] of Object.entries(expectedAddedByGroup)) {
+      const groupId = Number(rawGroupId);
+      const group = COLOR_GROUP_BY_ID.get(groupId);
+      expect(group).toBeDefined();
+      const groupBlockIds = new Set(group!.blocks.map((b) => b.id));
+      for (const id of expectedIds) {
+        expect(groupBlockIds.has(id)).toBe(true);
+      }
+    }
+
+    // Preserved default blocks[0] in every expanded group
+    expect(COLOR_GROUP_BY_ID.get(3)?.blocks[0].id).toBe('cobweb');
+    expect(COLOR_GROUP_BY_ID.get(6)?.blocks[0].id).toBe('iron_block');
+    expect(COLOR_GROUP_BY_ID.get(7)?.blocks[0].id).toBe('acacia_leaves');
+    expect(COLOR_GROUP_BY_ID.get(11)?.blocks[0].id).toBe('cobblestone');
+    expect(COLOR_GROUP_BY_ID.get(14)?.blocks[0].id).toBe('quartz_block');
+    expect(COLOR_GROUP_BY_ID.get(31)?.blocks[0].id).toBe('diamond_block');
+    expect(COLOR_GROUP_BY_ID.get(34)?.blocks[0].id).toBe('spruce_planks');
+    expect(COLOR_GROUP_BY_ID.get(42)?.blocks[0].id).toBe('pink_terracotta');
+    expect(COLOR_GROUP_BY_ID.get(48)?.blocks[0].id).toBe('brown_terracotta');
+    expect(COLOR_GROUP_BY_ID.get(53)?.blocks[0].id).toBe('crimson_planks');
+    expect(COLOR_GROUP_BY_ID.get(56)?.blocks[0].id).toBe('weathered_copper');
+    expect(COLOR_GROUP_BY_ID.get(61)?.blocks[0].id).toBe('verdant_froglight');
+
+    // Rebane supportBlockMandatory & NBT props parity
+    const whiteCandle = BLOCK_BY_ID.get('white_candle')!.block;
+    expect(whiteCandle.supportBlockMandatory).toBe(true);
+    expect(BLOCK_BY_ID.get('mushroom_stem')!.block.supportBlockMandatory).toBe(false);
+
+    const ironTrapdoor = BLOCK_BY_ID.get('iron_trapdoor')!.block;
+    expect(ironTrapdoor.supportBlockMandatory).toBe(true);
+    expect(ironTrapdoor.nbtProps).toEqual({ half: 'bottom' });
+
+    expect(BLOCK_BY_ID.get('brewing_stand')!.block.supportBlockMandatory).toBe(true);
+    expect(BLOCK_BY_ID.get('beacon')!.block.supportBlockMandatory).toBe(true);
+    expect(BLOCK_BY_ID.get('sculk_shrieker')!.block.supportBlockMandatory).toBe(false);
+
+    const glowLichen = BLOCK_BY_ID.get('glow_lichen')!.block;
+    expect(glowLichen.supportBlockMandatory).toBe(true);
+    expect(glowLichen.nbtProps).toEqual({ down: 'true' });
+
+    const dripstone = BLOCK_BY_ID.get('pointed_dripstone')!.block;
+    expect(dripstone.supportBlockMandatory).toBe(true);
+    expect(dripstone.nbtProps).toEqual({ vertical_direction: 'up', thickness: 'tip' });
+
+    // Horizontal logs use unique palette id + base mcId + axis=x
+    const oakHoriz = BLOCK_BY_ID.get('oak_log_horizontal')!.block;
+    expect(oakHoriz.mcId).toBe('oak_log');
+    expect(getMinecraftBlockId(oakHoriz)).toBe('oak_log');
+    expect(oakHoriz.nbtProps).toEqual({ axis: 'x' });
+    expect(oakHoriz.supportBlockMandatory).toBe(false);
+    expect(getMinecraftBlockId(BLOCK_BY_ID.get('cobweb')!.block)).toBe('cobweb');
   });
 
   it('defaults all 16 wool color groups to wool blocks instead of carpets', () => {

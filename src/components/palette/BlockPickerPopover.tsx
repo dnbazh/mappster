@@ -61,7 +61,8 @@ export const BlockPickerPopover: React.FC<BlockPickerPopoverProps> = ({
       (b) =>
         b.nameEn.toLowerCase().includes(q) ||
         b.nameRu.toLowerCase().includes(q) ||
-        b.id.toLowerCase().includes(q),
+        b.id.toLowerCase().includes(q) ||
+        (b.mcId ? b.mcId.toLowerCase().includes(q) : false),
     );
   }, [group.blocks, query]);
 
@@ -233,7 +234,9 @@ export const BlockPickerPopover: React.FC<BlockPickerPopoverProps> = ({
                   <div className="text-sm font-medium truncate">{blockName}</div>
                   <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
                     <span className="text-xs font-mono text-[var(--text-muted)] truncate">
-                      {block.id}
+                      {block.mcId
+                        ? `${block.mcId}${block.nbtProps?.axis ? ` [axis=${block.nbtProps.axis}]` : ''}`
+                        : block.id}
                     </span>
                     {block.supportBlockMandatory && (
                       <span

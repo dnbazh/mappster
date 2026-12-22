@@ -105,6 +105,60 @@ describe('materialsExport', () => {
       expect(entries[0].isSupport).toBe(false);
       expect(entries[0].blockId).toBe(group1.blocks[0].id);
     });
+
+    it('resolves horizontal log variants to real Minecraft mcId while keeping distinct keys and localized names', () => {
+      const selected: Record<number, string | null> = {
+        ...defaultSelected,
+        13: 'oak_log',
+        34: 'oak_log_horizontal',
+      };
+      const counts: MaterialCounts = {
+        byColorGroup: {
+          13: 200,
+          34: 120,
+        },
+        supportBlocks: 0,
+        totalBlocks: 320,
+        emptyPixels: 0,
+      };
+
+      const entriesRu = buildMaterialEntries({
+        materialCounts: counts,
+        selectedBlocks: selected,
+        rememberedBlocks: defaultRemembered,
+        supportBlockId: 'cobblestone',
+        locale: 'ru',
+      });
+      expect(entriesRu).toHaveLength(2);
+      const horizRu = entriesRu.find((e) => e.colorGroupId === 34)!;
+      expect(horizRu.key).toBe('group:34:oak_log_horizontal');
+      expect(horizRu.blockId).toBe('oak_log');
+      expect(horizRu.displayName).toContain('(гориз.)');
+
+      const mdRu = formatMaterialsMarkdown({
+        entries: entriesRu,
+        title: 'Logs',
+        mapSizeX: 1,
+        mapSizeY: 1,
+        totalBlocks: 320,
+        locale: 'ru',
+      });
+      expect(mdRu).toContain('`minecraft:oak_log`');
+      expect(mdRu).not.toContain('minecraft:oak_log_horizontal');
+
+      const csvEn = formatMaterialsCsv({
+        entries: buildMaterialEntries({
+          materialCounts: counts,
+          selectedBlocks: selected,
+          rememberedBlocks: defaultRemembered,
+          supportBlockId: 'cobblestone',
+          locale: 'en',
+        }),
+        locale: 'en',
+      });
+      expect(csvEn).toContain('Oak Log (Horizontal),minecraft:oak_log,120');
+      expect(csvEn).not.toContain('oak_log_horizontal');
+    });
   });
 
   describe('formatShulkerBreakdown', () => {

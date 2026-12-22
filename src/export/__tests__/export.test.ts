@@ -801,4 +801,116 @@ describe('zipPacker & exportManager: all 4 export combinations', () => {
       resetExportWorkerAvailability();
     }
   });
+
+  it('exports horizontal logs with base mcId + axis=x and special Rebane blocks with NBT props and mandatory support', () => {
+    const customSelected: Record<number, string | null> = {
+      ...buildDefaultSelectedBlocks(),
+      3: 'white_candle', // supportBlockMandatory: true
+      6: 'iron_trapdoor', // supportBlockMandatory: true, half=bottom
+      34: 'oak_log_horizontal', // mcId: oak_log, axis=x, supportBlockMandatory: false
+      48: 'pointed_dripstone', // supportBlockMandatory: true, vertical_direction=up, thickness=tip
+      61: 'glow_lichen', // supportBlockMandatory: true, down=true
+    };
+
+    const width = 5;
+    const height = 1;
+    const colorGroupIds = new Int16Array([3, 6, 34, 48, 61]);
+    const tones = new Uint8Array([1, 1, 1, 1, 1]);
+    const rgba = new Uint8ClampedArray(width * height * 4).fill(255);
+
+    const [region] = buildMapartRegions({
+      width,
+      height,
+      colorGroupIds,
+      tones,
+      selectedBlocks: customSelected,
+      colorGroups: PALETTE_DATA.colorGroups,
+      settings: makeSettings({
+        staircaseMode: 'OFF',
+        whereSupportBlocks: 'IMPORTANT',
+        supportBlockId: 'cobblestone',
+      }),
+      mode: 'unified_single',
+    });
+
+    // Horizontal log must use real Minecraft block ID 'oak_log', never 'oak_log_horizontal'
+    const oakHorizPlaced = region.blocks.find((b) => b.x === 2 && b.z === 1 && b.y === 1);
+    expect(oakHorizPlaced).toBeDefined();
+    expect(oakHorizPlaced?.blockId).toBe('oak_log');
+    expect(oakHorizPlaced?.nbtProps).toEqual({ axis: 'x' });
+    // Horizontal oak log does not require mandatory support beneath it in IMPORTANT mode
+    expect(region.blocks.find((b) => b.x === 2 && b.z === 1 && b.y === 0)).toBeUndefined();
+
+    // white_candle, iron_trapdoor, pointed_dripstone, glow_lichen must each get mandatory cobblestone support at y=0
+    for (const x of [0, 1, 3, 4]) {
+      const support = region.blocks.find((b) => b.x === x && b.z === 1 && b.y === 0);
+      expect(support?.blockId).toBe('cobblestone');
+    }
+
+    // Verify Structure .nbt palette entries
+    const nbtDecoded = readGzippedNbt(encodeStructureNbt(region, VERSION_26_4_1, 'Tester'));
+    const nbtPaletteTag = nbtDecoded.value.palette;
+    expect(nbtPaletteTag.type).toBe(TagType.List);
+    if (nbtPaletteTag.type === TagType.List && nbtPaletteTag.value.elementType === TagType.Compound) {
+      const pal = nbtPaletteTag.value.items;
+      expect(
+        pal.some((p) => p.Name.type === TagType.String && p.Name.value === 'minecraft:oak_log_horizontal'),
+      ).toBe(false);
+      const oakEntry = pal.find(
+        (p) => p.Name.type === TagType.String && p.Name.value === 'minecraft:oak_log',
+      );
+      expect(oakEntry?.Properties).toEqual(nbtCompound({ axis: nbtString('x') }));
+
+      const trapdoorEntry = pal.find(
+        (p) => p.Name.type === TagType.String && p.Name.value === 'minecraft:iron_trapdoor',
+      );
+      expect(trapdoorEntry?.Properties).toEqual(nbtCompound({ half: nbtString('bottom') }));
+
+      const lichenEntry = pal.find(
+        (p) => p.Name.type === TagType.String && p.Name.value === 'minecraft:glow_lichen',
+      );
+      expect(lichenEntry?.Properties).toEqual(nbtCompound({ down: nbtString('true') }));
+
+      const dripEntry = pal.find(
+        (p) => p.Name.type === TagType.String && p.Name.value === 'minecraft:pointed_dripstone',
+      );
+      expect(dripEntry?.Properties).toEqual(
+        nbtCompound({ vertical_direction: nbtString('up'), thickness: nbtString('tip') }),
+      );
+    }
+
+    // Verify Litematica v7 .litematic palette entries
+    const litematicDecoded = readGzippedNbt(
+      encodeLitematic({
+        regions: [region],
+        version: VERSION_26_4_1,
+        name: 'Analogs Test',
+        author: 'Tester',
+        description: '',
+        previewImageData: generateLitematicPreviewData(rgba, width, height),
+      }),
+    );
+    const regionsTag = litematicDecoded.value.Regions;
+    expect(regionsTag.type).toBe(TagType.Compound);
+    if (regionsTag.type === TagType.Compound) {
+      const mapartRegion = regionsTag.value.Mapart;
+      expect(mapartRegion.type).toBe(TagType.Compound);
+      if (mapartRegion.type === TagType.Compound) {
+        const palTag = mapartRegion.value.BlockStatePalette;
+        expect(palTag.type).toBe(TagType.List);
+        if (palTag.type === TagType.List && palTag.value.elementType === TagType.Compound) {
+          const pal = palTag.value.items;
+          expect(
+            pal.some(
+              (p) => p.Name.type === TagType.String && p.Name.value === 'minecraft:oak_log_horizontal',
+            ),
+          ).toBe(false);
+          const oakEntry = pal.find(
+            (p) => p.Name.type === TagType.String && p.Name.value === 'minecraft:oak_log',
+          );
+          expect(oakEntry?.Properties).toEqual(nbtCompound({ axis: nbtString('x') }));
+        }
+      }
+    }
+  });
 });

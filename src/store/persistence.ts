@@ -346,7 +346,9 @@ export function sanitizeSettings(raw: unknown, defaults: RenderSettings): Render
       : defaults.whereSupportBlocks;
 
   const supportBlockId =
-    typeof raw.supportBlockId === 'string' && BLOCK_BY_ID.has(raw.supportBlockId)
+    typeof raw.supportBlockId === 'string' &&
+    BLOCK_BY_ID.has(raw.supportBlockId) &&
+    !BLOCK_BY_ID.get(raw.supportBlockId)?.block.mcId
       ? raw.supportBlockId
       : defaults.supportBlockId;
 

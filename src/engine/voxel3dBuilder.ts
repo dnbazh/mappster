@@ -11,6 +11,7 @@ export interface VoxelBlockEntry {
   y: number;
   z: number;
   blockId: string;
+  paletteId?: string;
   atlasCol: number;
   atlasRow: number;
 }
@@ -47,6 +48,7 @@ export interface VoxelRaycastHit {
   y: number;
   z: number;
   blockId: string;
+  paletteId?: string;
   normal: [number, number, number];
   distance: number;
 }
@@ -200,6 +202,7 @@ export class VoxelWorldIndex {
     blockId: string,
     atlasCol?: number,
     atlasRow?: number,
+    paletteId?: string,
   ): void {
     const ix = Math.floor(x);
     const iy = Math.floor(y);
@@ -231,7 +234,7 @@ export class VoxelWorldIndex {
     let col = atlasCol;
     let row = atlasRow;
     if (col === undefined || row === undefined) {
-      const resolved = resolveAtlasCoords(blockId);
+      const resolved = resolveAtlasCoords(paletteId ?? blockId);
       col = resolved[0];
       row = resolved[1];
     }
@@ -241,6 +244,7 @@ export class VoxelWorldIndex {
       y: iy,
       z: iz,
       blockId,
+      ...(paletteId ? { paletteId } : {}),
       atlasCol: col,
       atlasRow: row,
     };
@@ -316,8 +320,8 @@ export function buildVoxelWorldFromRegion(region: BuiltRegion): VoxelWorldIndex 
 
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
-    const [col, row] = resolveAtlasCoords(b.blockId);
-    world.setBlock(b.x, b.y, b.z, b.blockId, col, row);
+    const [col, row] = resolveAtlasCoords(b.paletteId ?? b.blockId);
+    world.setBlock(b.x, b.y, b.z, b.blockId, col, row, b.paletteId);
   }
 
   return world;
@@ -609,6 +613,7 @@ export function intersectVoxelRay(
         y: hit.y,
         z: hit.z,
         blockId: hit.blockId,
+        ...(hit.paletteId ? { paletteId: hit.paletteId } : {}),
         normal: [
           steppedAxis === 0 ? -stepX : 0,
           steppedAxis === 1 ? -stepY : 0,
