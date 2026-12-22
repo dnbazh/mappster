@@ -446,7 +446,7 @@ export function createDefaultSettings(): RenderSettings {
     supportBlockId: 'cobblestone',
     includeNoobline: true,
     betterColour: true,
-    ditherMethod: 'FloydSteinberg',
+    ditherMethod: 'None',
     preprocessingEnabled: false,
     brightness: 100,
     contrast: 100,
@@ -454,7 +454,7 @@ export function createDefaultSettings(): RenderSettings {
     red: 100,
     green: 100,
     blue: 100,
-    backgroundBlendMode: 'DITHERED',
+    backgroundBlendMode: 'OFF',
   };
 }
 
