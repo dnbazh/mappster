@@ -22,7 +22,7 @@ export const NewTabWelcome: React.FC<NewTabWelcomeProps> = ({
         <div className="flex flex-col items-center gap-3.5">
           <div className="relative">
             <div className="absolute -inset-2 rounded-3xl bg-gradient-to-br from-indigo-500/20 via-cyan-400/15 to-transparent blur-md pointer-events-none" />
-            <MappsterLogo size={56} className="relative" />
+            <MappsterLogo size={96} className="relative" />
           </div>
           <div className="space-y-1.5">
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)]">
