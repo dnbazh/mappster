@@ -150,8 +150,8 @@
         "light": [255, 255, 255]
       },
       "blocks": [
-        { "id": "white_carpet", "nameEn": "White Carpet", "nameRu": "Белый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [13, 2] },
         { "id": "white_wool", "nameEn": "White Wool", "nameRu": "Белая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [14, 2] },
+        { "id": "white_carpet", "nameEn": "White Carpet", "nameRu": "Белый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [13, 2] },
         { "id": "snow_block", "nameEn": "Snow Block", "nameRu": "Блок снега", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 2] },
         { "id": "white_concrete", "nameEn": "White Concrete", "nameRu": "Белый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 3] },
         { "id": "white_concrete_powder", "nameEn": "White Concrete Powder", "nameRu": "Белый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [1, 3] },
@@ -331,8 +331,8 @@
         "light": [216, 127, 51]
       },
       "blocks": [
-        { "id": "orange_carpet", "nameEn": "Orange Carpet", "nameRu": "Оранжевый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [4, 9] },
         { "id": "orange_wool", "nameEn": "Orange Wool", "nameRu": "Оранжевая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 9] },
+        { "id": "orange_carpet", "nameEn": "Orange Carpet", "nameRu": "Оранжевый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [4, 9] },
         { "id": "copper_block", "nameEn": "Block of Copper", "nameRu": "Медный блок", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 9] },
         { "id": "orange_concrete", "nameEn": "Orange Concrete", "nameRu": "Оранжевый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 9] },
         { "id": "terracotta", "nameEn": "Terracotta", "nameRu": "Терракота", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 9] },
@@ -381,8 +381,8 @@
         "light": [178, 76, 216]
       },
       "blocks": [
-        { "id": "magenta_carpet", "nameEn": "Magenta Carpet", "nameRu": "Пурпурный ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [9, 11] },
         { "id": "magenta_wool", "nameEn": "Magenta Wool", "nameRu": "Пурпурная шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [10, 11] },
+        { "id": "magenta_carpet", "nameEn": "Magenta Carpet", "nameRu": "Пурпурный ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [9, 11] },
         { "id": "magenta_concrete", "nameEn": "Magenta Concrete", "nameRu": "Пурпурный бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 11] },
         { "id": "magenta_concrete_powder", "nameEn": "Magenta Concrete Powder", "nameRu": "Пурпурный сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [12, 11] },
         { "id": "magenta_concrete_slab", "nameEn": "Magenta Concrete Slab", "nameRu": "Пурпурная бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 11], "nbtProps": { "type": "bottom" } },
@@ -405,8 +405,8 @@
         "light": [102, 153, 216]
       },
       "blocks": [
-        { "id": "light_blue_carpet", "nameEn": "Light Blue Carpet", "nameRu": "Голубой ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [4, 12] },
         { "id": "light_blue_wool", "nameEn": "Light Blue Wool", "nameRu": "Голубая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [5, 12] },
+        { "id": "light_blue_carpet", "nameEn": "Light Blue Carpet", "nameRu": "Голубой ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [4, 12] },
         { "id": "light_blue_concrete", "nameEn": "Light Blue Concrete", "nameRu": "Голубой бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [6, 12] },
         { "id": "light_blue_concrete_powder", "nameEn": "Light Blue Concrete Powder", "nameRu": "Голубой сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [7, 12] },
         { "id": "light_blue_concrete_slab", "nameEn": "Light Blue Concrete Slab", "nameRu": "Голубая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [8, 12], "nbtProps": { "type": "bottom" } },
@@ -426,8 +426,8 @@
         "light": [229, 229, 51]
       },
       "blocks": [
-        { "id": "yellow_carpet", "nameEn": "Yellow Carpet", "nameRu": "Жёлтый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [12, 12] },
         { "id": "yellow_wool", "nameEn": "Yellow Wool", "nameRu": "Жёлтая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 12] },
+        { "id": "yellow_carpet", "nameEn": "Yellow Carpet", "nameRu": "Жёлтый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [12, 12] },
         { "id": "yellow_concrete", "nameEn": "Yellow Concrete", "nameRu": "Жёлтый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 12] },
         { "id": "bamboo_planks", "nameEn": "Bamboo Planks", "nameRu": "Бамбуковые доски", "supportBlockMandatory": false, "flammable": true, "atlas": [15, 12] },
         { "id": "yellow_concrete_powder", "nameEn": "Yellow Concrete Powder", "nameRu": "Жёлтый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [0, 13] },
@@ -467,8 +467,8 @@
         "light": [127, 204, 25]
       },
       "blocks": [
-        { "id": "lime_carpet", "nameEn": "Lime Carpet", "nameRu": "Лаймовый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [8, 14] },
         { "id": "lime_wool", "nameEn": "Lime Wool", "nameRu": "Лаймовая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [9, 14] },
+        { "id": "lime_carpet", "nameEn": "Lime Carpet", "nameRu": "Лаймовый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [8, 14] },
         { "id": "lime_concrete", "nameEn": "Lime Concrete", "nameRu": "Лаймовый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [10, 14] },
         { "id": "lime_concrete_powder", "nameEn": "Lime Concrete Powder", "nameRu": "Лаймовый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [11, 14] },
         { "id": "lime_concrete_slab", "nameEn": "Lime Concrete Slab", "nameRu": "Лаймовая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [12, 14], "nbtProps": { "type": "bottom" } },
@@ -489,8 +489,8 @@
         "light": [242, 127, 165]
       },
       "blocks": [
-        { "id": "pink_carpet", "nameEn": "Pink Carpet", "nameRu": "Розовый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [1, 15] },
         { "id": "pink_wool", "nameEn": "Pink Wool", "nameRu": "Розовая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [2, 15] },
+        { "id": "pink_carpet", "nameEn": "Pink Carpet", "nameRu": "Розовый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [1, 15] },
         { "id": "pink_concrete", "nameEn": "Pink Concrete", "nameRu": "Розовый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [3, 15] },
         { "id": "pink_concrete_powder", "nameEn": "Pink Concrete Powder", "nameRu": "Розовый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [4, 15] },
         { "id": "pink_concrete_slab", "nameEn": "Pink Concrete Slab", "nameRu": "Розовая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 15], "nbtProps": { "type": "bottom" } },
@@ -513,8 +513,8 @@
         "light": [76, 76, 76]
       },
       "blocks": [
-        { "id": "gray_carpet", "nameEn": "Gray Carpet", "nameRu": "Серый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [12, 15] },
         { "id": "gray_wool", "nameEn": "Gray Wool", "nameRu": "Серая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 15] },
+        { "id": "gray_carpet", "nameEn": "Gray Carpet", "nameRu": "Серый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [12, 15] },
         { "id": "gray_concrete", "nameEn": "Gray Concrete", "nameRu": "Серый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 15] },
         { "id": "gray_concrete_powder", "nameEn": "Gray Concrete Powder", "nameRu": "Серый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [15, 15] },
         { "id": "gray_concrete_slab", "nameEn": "Gray Concrete Slab", "nameRu": "Серая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [0, 16], "nbtProps": { "type": "bottom" } },
@@ -541,9 +541,9 @@
         "light": [153, 153, 153]
       },
       "blocks": [
+        { "id": "light_gray_wool", "nameEn": "Light Gray Wool", "nameRu": "Светло-серая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 16] },
         { "id": "light_gray_carpet", "nameEn": "Light Gray Carpet", "nameRu": "Светло-серый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [11, 16] },
         { "id": "pale_moss_carpet", "nameEn": "Pale Moss Carpet", "nameRu": "Бледный моховой ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [12, 16] },
-        { "id": "light_gray_wool", "nameEn": "Light Gray Wool", "nameRu": "Светло-серая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [13, 16] },
         { "id": "pale_moss_block", "nameEn": "Pale Moss Block", "nameRu": "Блок бледного мха", "supportBlockMandatory": false, "flammable": true, "atlas": [14, 16] },
         { "id": "light_gray_concrete", "nameEn": "Light Gray Concrete", "nameRu": "Светло-серый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 16] },
         { "id": "poplar_planks", "nameEn": "Poplar Planks", "nameRu": "Тополевые доски", "supportBlockMandatory": false, "flammable": true, "atlas": [0, 17] },
@@ -570,8 +570,8 @@
         "light": [76, 127, 153]
       },
       "blocks": [
-        { "id": "cyan_carpet", "nameEn": "Cyan Carpet", "nameRu": "Бирюзовый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [11, 17] },
         { "id": "cyan_wool", "nameEn": "Cyan Wool", "nameRu": "Бирюзовая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 17] },
+        { "id": "cyan_carpet", "nameEn": "Cyan Carpet", "nameRu": "Бирюзовый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [11, 17] },
         { "id": "prismarine", "nameEn": "Prismarine", "nameRu": "Призмарин", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 17] },
         { "id": "cyan_concrete", "nameEn": "Cyan Concrete", "nameRu": "Бирюзовый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [14, 17] },
         { "id": "cyan_concrete_powder", "nameEn": "Cyan Concrete Powder", "nameRu": "Бирюзовый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [15, 17] },
@@ -593,8 +593,8 @@
         "light": [127, 63, 178]
       },
       "blocks": [
-        { "id": "purple_carpet", "nameEn": "Purple Carpet", "nameRu": "Фиолетовый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [5, 18] },
         { "id": "purple_wool", "nameEn": "Purple Wool", "nameRu": "Фиолетовая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 18] },
+        { "id": "purple_carpet", "nameEn": "Purple Carpet", "nameRu": "Фиолетовый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [5, 18] },
         { "id": "purple_concrete", "nameEn": "Purple Concrete", "nameRu": "Фиолетовый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 18] },
         { "id": "purple_concrete_powder", "nameEn": "Purple Concrete Powder", "nameRu": "Фиолетовый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [8, 18] },
         { "id": "purple_concrete_slab", "nameEn": "Purple Concrete Slab", "nameRu": "Фиолетовая бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [9, 18], "nbtProps": { "type": "bottom" } },
@@ -617,8 +617,8 @@
         "light": [51, 76, 178]
       },
       "blocks": [
-        { "id": "blue_carpet", "nameEn": "Blue Carpet", "nameRu": "Синий ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [0, 19] },
         { "id": "blue_wool", "nameEn": "Blue Wool", "nameRu": "Синяя шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [1, 19] },
+        { "id": "blue_carpet", "nameEn": "Blue Carpet", "nameRu": "Синий ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [0, 19] },
         { "id": "blue_concrete", "nameEn": "Blue Concrete", "nameRu": "Синий бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [2, 19] },
         { "id": "blue_concrete_powder", "nameEn": "Blue Concrete Powder", "nameRu": "Синий сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [3, 19] },
         { "id": "blue_concrete_slab", "nameEn": "Blue Concrete Slab", "nameRu": "Синяя бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 19], "nbtProps": { "type": "bottom" } },
@@ -639,8 +639,8 @@
         "light": [102, 76, 51]
       },
       "blocks": [
-        { "id": "brown_carpet", "nameEn": "Brown Carpet", "nameRu": "Коричневый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [9, 19] },
         { "id": "brown_wool", "nameEn": "Brown Wool", "nameRu": "Коричневая шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [10, 19] },
+        { "id": "brown_carpet", "nameEn": "Brown Carpet", "nameRu": "Коричневый ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [9, 19] },
         { "id": "brown_concrete", "nameEn": "Brown Concrete", "nameRu": "Коричневый бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [11, 19] },
         { "id": "dark_oak_planks", "nameEn": "Dark Oak Planks", "nameRu": "Доски из тёмного дуба", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 19] },
         { "id": "brown_concrete_powder", "nameEn": "Brown Concrete Powder", "nameRu": "Коричневый сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [13, 19] },
@@ -669,9 +669,9 @@
         "light": [102, 127, 51]
       },
       "blocks": [
+        { "id": "green_wool", "nameEn": "Green Wool", "nameRu": "Зелёная шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 20] },
         { "id": "green_carpet", "nameEn": "Green Carpet", "nameRu": "Зелёный ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [10, 20] },
         { "id": "moss_carpet", "nameEn": "Moss Carpet", "nameRu": "Моховой ковёр", "supportBlockMandatory": true, "flammable": false, "atlas": [11, 20] },
-        { "id": "green_wool", "nameEn": "Green Wool", "nameRu": "Зелёная шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [12, 20] },
         { "id": "green_concrete", "nameEn": "Green Concrete", "nameRu": "Зелёный бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [13, 20] },
         { "id": "green_concrete_powder", "nameEn": "Green Concrete Powder", "nameRu": "Зелёный сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [14, 20] },
         { "id": "green_concrete_slab", "nameEn": "Green Concrete Slab", "nameRu": "Зелёная бетонная плита", "supportBlockMandatory": false, "flammable": false, "atlas": [15, 20], "nbtProps": { "type": "bottom" } },
@@ -693,8 +693,8 @@
         "light": [153, 51, 51]
       },
       "blocks": [
-        { "id": "red_carpet", "nameEn": "Red Carpet", "nameRu": "Красный ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [5, 21] },
         { "id": "red_wool", "nameEn": "Red Wool", "nameRu": "Красная шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [6, 21] },
+        { "id": "red_carpet", "nameEn": "Red Carpet", "nameRu": "Красный ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [5, 21] },
         { "id": "red_concrete", "nameEn": "Red Concrete", "nameRu": "Красный бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [7, 21] },
         { "id": "mangrove_planks", "nameEn": "Mangrove Planks", "nameRu": "Мангровые доски", "supportBlockMandatory": false, "flammable": true, "atlas": [8, 21] },
         { "id": "red_concrete_powder", "nameEn": "Red Concrete Powder", "nameRu": "Красный сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [9, 21] },
@@ -735,8 +735,8 @@
         "light": [25, 25, 25]
       },
       "blocks": [
-        { "id": "black_carpet", "nameEn": "Black Carpet", "nameRu": "Чёрный ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [2, 23] },
         { "id": "black_wool", "nameEn": "Black Wool", "nameRu": "Чёрная шерсть", "supportBlockMandatory": false, "flammable": true, "atlas": [3, 23] },
+        { "id": "black_carpet", "nameEn": "Black Carpet", "nameRu": "Чёрный ковёр", "supportBlockMandatory": true, "flammable": true, "atlas": [2, 23] },
         { "id": "obsidian", "nameEn": "Obsidian", "nameRu": "Обсидиан", "supportBlockMandatory": false, "flammable": false, "atlas": [4, 23] },
         { "id": "black_concrete", "nameEn": "Black Concrete", "nameRu": "Чёрный бетон", "supportBlockMandatory": false, "flammable": false, "atlas": [5, 23] },
         { "id": "black_concrete_powder", "nameEn": "Black Concrete Powder", "nameRu": "Чёрный сухой бетон", "supportBlockMandatory": true, "flammable": false, "atlas": [6, 23] },

@@ -102,6 +102,26 @@ describe('Palette data & loader integrity', () => {
     }
   });
 
+  it('defaults all 16 wool color groups to wool blocks instead of carpets', () => {
+    const defaults = buildDefaultSelectedBlocks();
+    const remembered = buildRememberedBlocks();
+    const woolGroups = PALETTE_DATA.colorGroups.filter((g) =>
+      g.blocks.some((b) => b.id.endsWith('_wool')),
+    );
+    expect(woolGroups).toHaveLength(16);
+    for (const group of woolGroups) {
+      expect(group.blocks[0].id.endsWith('_wool')).toBe(true);
+      expect(defaults[group.id]?.endsWith('_wool')).toBe(true);
+      expect(remembered[group.id]?.endsWith('_wool')).toBe(true);
+    }
+
+    const everythingPreset = BUILTIN_PRESETS.find((p) => p.id === 'everything');
+    expect(everythingPreset).toBeDefined();
+    for (const group of woolGroups) {
+      expect(everythingPreset?.blocks[group.id]?.endsWith('_wool')).toBe(true);
+    }
+  });
+
   it('provides valid Minecraft version metadata including 26.4.1 and 26.3', () => {
     expect(MC_VERSIONS.length).toBeGreaterThanOrEqual(2);
     expect(DEFAULT_VERSION.id).toBe('26.4.1');

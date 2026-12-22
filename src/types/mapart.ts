@@ -134,6 +134,71 @@ export interface SelectionRect {
   height: number;
 }
 
+export type SelectionMode = 'replace' | 'add' | 'subtract';
+
+export interface SelectionMask {
+  canvasWidth: number;
+  canvasHeight: number;
+  bounds: SelectionRect;
+  /** Full-canvas bitmask of length canvasWidth * canvasHeight (1 = selected, 0 = unselected), indexed by y * canvasWidth + x */
+  mask: Uint8Array;
+  pixelCount: number;
+  isRectangular: boolean;
+}
+
+export interface DraftSelectionState {
+  rect: SelectionRect;
+  mode: SelectionMode;
+}
+
+export type LayerKind = 'auto' | 'paint';
+
+export interface MapartLayer {
+  id: string;
+  name: string;
+  customName?: boolean;
+  defaultNameIndex?: number;
+  kind: LayerKind;
+  visible: boolean;
+  pixels: ReadonlyMap<number, PixelOverride>;
+}
+
+export type RightSidebarTab = 'settings' | 'layers';
+
+export interface PersistedLayerRecord {
+  id: string;
+  name: string;
+  customName?: boolean;
+  defaultNameIndex?: number;
+  kind: LayerKind;
+  visible: boolean;
+  pixels: Array<[number, PixelOverride]>;
+}
+
+export interface LayerSnapshot {
+  id: string;
+  name: string;
+  customName?: boolean;
+  defaultNameIndex?: number;
+  kind: LayerKind;
+  visible: boolean;
+  pixels: ReadonlyMap<number, PixelOverride>;
+}
+
+export type HistoryEntry =
+  | {
+      kind: 'pixels';
+      layerId: string;
+      deltas: PixelDelta[];
+    }
+  | {
+      kind: 'layers';
+      prevLayers: LayerSnapshot[];
+      nextLayers: LayerSnapshot[];
+      prevActiveLayerId: string;
+      nextActiveLayerId: string;
+    };
+
 export interface ClipboardPatch {
   width: number;
   height: number;
@@ -141,7 +206,27 @@ export interface ClipboardPatch {
   pixels: Array<{ colorGroupId: number; tone: ToneKey } | null>;
 }
 
-export type CanvasTool = 'pencil' | 'eraser' | 'select' | 'eyedropper' | 'hand';
+export type CanvasTool = 'pencil' | 'eraser' | 'fill' | 'select' | 'eyedropper' | 'hand';
+
+export type FillMode = 'contiguous' | 'global';
+
+export type TabMode = 'new' | 'canvas';
+
+export interface TabViewport {
+  zoom: number;
+  panX: number;
+  panY: number;
+}
+
+export interface FloatingToolbarPos {
+  x: number;
+  y: number;
+}
+
+export interface FloatingToolbarLayout {
+  main: FloatingToolbarPos | null;
+  context: FloatingToolbarPos | null;
+}
 
 export type PaletteSortField = 'color' | 'block' | 'count';
 export type SortDirection = 'asc' | 'desc';

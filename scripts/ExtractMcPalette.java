@@ -108,8 +108,8 @@ public class ExtractMcPalette {
 
     static int blockPriority(String id) {
         // Lower score = shown earlier / default representative block
-        if (id.endsWith("_carpet") || id.equals("moss_carpet") || id.equals("pale_moss_carpet")) return 10;
-        if (id.endsWith("_wool")) return 15;
+        if (id.endsWith("_wool")) return 10;
+        if (id.endsWith("_carpet") || id.equals("moss_carpet") || id.equals("pale_moss_carpet")) return 15;
         if (id.endsWith("_concrete")) return 20;
         if (id.endsWith("_terracotta") && !id.endsWith("_glazed_terracotta")) return 25;
         if (id.equals("terracotta")) return 24;

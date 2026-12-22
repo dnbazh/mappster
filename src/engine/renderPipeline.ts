@@ -3,18 +3,35 @@ import {
   TONE_KEY_TO_INDEX,
   type BackgroundFillConfig,
   type ColorGroup,
+  type MapartLayer,
   type MaterialCounts,
   type PixelOverride,
   type RenderSettings,
   type StaircaseMode,
   type ToneKey,
 } from '../types/mapart';
-import type { RenderPipelineApplyInput, RenderPipelineApplyOutput } from '../types/workers';
+import type {
+  CompositeLayersInput,
+  RenderPipelineApplyInput,
+  RenderPipelineApplyOutput,
+} from '../types/workers';
 import { resolveEffectiveTone } from './colorSpace';
 
 const TONE_DARK = 0;
 const TONE_NORMAL = 1;
 const TONE_LIGHT = 2;
+
+function clampOptionalTone(tone: ToneKey, staircaseMode?: StaircaseMode): ToneKey {
+  return staircaseMode !== undefined ? resolveEffectiveTone(tone, staircaseMode) : tone;
+}
+
+function getClampedToneIndices(staircaseMode: StaircaseMode): readonly [number, number, number] {
+  return [
+    TONE_KEY_TO_INDEX[resolveEffectiveTone('dark', staircaseMode)],
+    TONE_KEY_TO_INDEX[resolveEffectiveTone('normal', staircaseMode)],
+    TONE_KEY_TO_INDEX[resolveEffectiveTone('light', staircaseMode)],
+  ];
+}
 
 /**
  * Resolve the effective color group & tone for a single pixel index,
@@ -334,6 +351,386 @@ export function applyOverridesAndResolve(
     rgba[outIdx + 2] = rgb[2];
     rgba[outIdx + 3] = 255;
     byColorGroup[resolvedGroupId] = (byColorGroup[resolvedGroupId] ?? 0) + 1;
+    filledBlocks += 1;
+  }
+
+  const supportBlocks = computeSupportBlockCounts(
+    width,
+    height,
+    colorGroupIds,
+    tones,
+    selectedBlocks,
+    colorGroups,
+    settings,
+  );
+
+  const counts: MaterialCounts = {
+    byColorGroup,
+    supportBlocks,
+    totalBlocks: filledBlocks + supportBlocks,
+    emptyPixels,
+  };
+
+  return { colorGroupIds, tones, rgba, counts };
+}
+
+/**
+ * Strict single-layer pixel lookup (NO `backgroundFill` fallback).
+ * - `'paint'` layer: returns `{ colorGroupId, tone }` if painted at `index`, else `null`.
+ * - `'auto'` layer: returns painted override, `null` for `{ kind: 'empty' }` holes, or the
+ *   auto-rendered pixel when `autoColorGroupIds[index] >= 0`, else `null`.
+ */
+export function resolveLayerPixelAt(
+  layer: MapartLayer,
+  index: number,
+  autoColorGroupIds: Int16Array,
+  autoTones: Uint8Array,
+  staircaseMode?: StaircaseMode,
+): { colorGroupId: number; tone: ToneKey } | null {
+  if (!Number.isInteger(index) || index < 0) {
+    return null;
+  }
+
+  const override = layer.pixels.get(index);
+  if (layer.kind === 'paint') {
+    if (override !== undefined && override.kind === 'paint') {
+      return {
+        colorGroupId: override.colorGroupId,
+        tone: clampOptionalTone(override.tone, staircaseMode),
+      };
+    }
+    return null;
+  }
+
+  // layer.kind === 'auto'
+  if (override !== undefined) {
+    if (override.kind === 'paint') {
+      return {
+        colorGroupId: override.colorGroupId,
+        tone: clampOptionalTone(override.tone, staircaseMode),
+      };
+    }
+    return null;
+  }
+
+  if (index >= autoColorGroupIds.length) {
+    return null;
+  }
+  const autoGroupId = autoColorGroupIds[index];
+  if (autoGroupId < 0) {
+    return null;
+  }
+
+  const toneIndex = index < autoTones.length ? autoTones[index] : TONE_NORMAL;
+  const rawTone: ToneKey = TONE_INDEX_TO_KEY[toneIndex] ?? 'normal';
+  return {
+    colorGroupId: autoGroupId,
+    tone: clampOptionalTone(rawTone, staircaseMode),
+  };
+}
+
+/**
+ * Build single-layer resolved buffers (`colorGroupIds` where `-1` = transparent, and clamped `tones`).
+ * Uses fast sparse Map iteration (`O(layer.pixels.size)`) for `'paint'` layers.
+ */
+export function resolveLayerBuffers(
+  layer: MapartLayer,
+  width: number,
+  height: number,
+  autoColorGroupIds: Int16Array,
+  autoTones: Uint8Array,
+  staircaseMode: StaircaseMode,
+): { colorGroupIds: Int16Array; tones: Uint8Array } {
+  const totalPixels = Math.max(0, Math.floor(width) * Math.floor(height));
+  const colorGroupIds = new Int16Array(totalPixels);
+  const tones = new Uint8Array(totalPixels);
+  colorGroupIds.fill(-1);
+  tones.fill(TONE_NORMAL);
+
+  if (totalPixels === 0) {
+    return { colorGroupIds, tones };
+  }
+
+  const clampedToneByIdx = getClampedToneIndices(staircaseMode);
+
+  if (layer.kind === 'paint') {
+    for (const [idx, override] of layer.pixels) {
+      if (idx < 0 || idx >= totalPixels || override.kind !== 'paint') {
+        continue;
+      }
+      colorGroupIds[idx] = override.colorGroupId;
+      tones[idx] = clampedToneByIdx[TONE_KEY_TO_INDEX[override.tone]];
+    }
+    return { colorGroupIds, tones };
+  }
+
+  // layer.kind === 'auto'
+  const autoLen = Math.min(totalPixels, autoColorGroupIds.length);
+  const autoTonesLen = autoTones.length;
+  for (let i = 0; i < autoLen; i++) {
+    const autoId = autoColorGroupIds[i];
+    if (autoId >= 0) {
+      colorGroupIds[i] = autoId;
+      const rawToneIdx = i < autoTonesLen ? autoTones[i] : TONE_NORMAL;
+      tones[i] = rawToneIdx <= 2 ? clampedToneByIdx[rawToneIdx] : clampedToneByIdx[TONE_NORMAL];
+    }
+  }
+
+  if (layer.pixels.size > 0) {
+    for (const [idx, override] of layer.pixels) {
+      if (idx < 0 || idx >= totalPixels) {
+        continue;
+      }
+      if (override.kind === 'paint') {
+        colorGroupIds[idx] = override.colorGroupId;
+        tones[idx] = clampedToneByIdx[TONE_KEY_TO_INDEX[override.tone]];
+      } else {
+        colorGroupIds[idx] = -1;
+        tones[idx] = TONE_NORMAL;
+      }
+    }
+  }
+
+  return { colorGroupIds, tones };
+}
+
+/**
+ * Top-to-bottom single-pixel composite lookup over visible layers, excluding `excludeLayerId`,
+ * falling back to `backgroundFill`. Used for live Eraser underlay preview without allocations.
+ */
+export function resolveCompositePixelExcludingLayer(
+  index: number,
+  layers: readonly MapartLayer[],
+  excludeLayerId: string,
+  autoColorGroupIds: Int16Array,
+  autoTones: Uint8Array,
+  backgroundFill: BackgroundFillConfig,
+  staircaseMode?: StaircaseMode,
+): { colorGroupId: number; tone: ToneKey } | null {
+  if (!Number.isInteger(index) || index < 0) {
+    return null;
+  }
+  if (autoColorGroupIds.length > 0 && index >= autoColorGroupIds.length) {
+    return null;
+  }
+
+  for (let i = layers.length - 1; i >= 0; i--) {
+    const layer = layers[i];
+    if (!layer.visible || layer.id === excludeLayerId) {
+      continue;
+    }
+    const px = resolveLayerPixelAt(layer, index, autoColorGroupIds, autoTones, staircaseMode);
+    if (px !== null) {
+      return px;
+    }
+  }
+
+  if (backgroundFill.kind === 'palette') {
+    return {
+      colorGroupId: backgroundFill.colorGroupId,
+      tone: clampOptionalTone(backgroundFill.tone, staircaseMode),
+    };
+  }
+  return null;
+}
+
+/**
+ * Composite a bottom-to-top stack of layers (`layers[0]` bottom -> `layers[n-1]` top)
+ * with `backgroundFill`, producing final resolved arrays, RGBA preview, and exact `MaterialCounts`.
+ *
+ * - Hidden layers (`!layer.visible`) are skipped entirely.
+ * - `'paint'` layers iterate sparsely (`O(layer.pixels.size)`), never scanning `totalPixels`.
+ * - Transparent pixels on an `'auto'` layer (`{ kind: 'empty' }` holes or `autoColorGroupIds[i] < 0`)
+ *   never overwrite already-composited pixels from lower layers.
+ */
+export function compositeLayersAndResolve(
+  input: CompositeLayersInput,
+): RenderPipelineApplyOutput {
+  const {
+    width,
+    height,
+    autoColorGroupIds,
+    autoTones,
+    layers,
+    backgroundFill,
+    selectedBlocks,
+    colorGroups,
+    settings,
+  } = input;
+
+  const totalPixels = Math.max(0, width * height);
+  const colorGroupIds = new Int16Array(totalPixels);
+  const tones = new Uint8Array(totalPixels);
+  const rgba = new Uint8ClampedArray(totalPixels * 4);
+  colorGroupIds.fill(-1);
+  tones.fill(TONE_NORMAL);
+
+  const groupById = new Map<number, ColorGroup>();
+  for (let i = 0; i < colorGroups.length; i++) {
+    groupById.set(colorGroups[i].id, colorGroups[i]);
+  }
+
+  const staircaseMode = settings.staircaseMode;
+  const clampedToneByIdx = getClampedToneIndices(staircaseMode);
+  const autoLen = Math.min(totalPixels, autoColorGroupIds.length);
+  const autoTonesLen = autoTones.length;
+
+  let hasVisibleLayerBelow = false;
+
+  for (let l = 0; l < layers.length; l++) {
+    const layer = layers[l];
+    if (!layer.visible) {
+      continue;
+    }
+
+    if (layer.kind === 'paint') {
+      for (const [idx, override] of layer.pixels) {
+        if (idx < 0 || idx >= totalPixels || override.kind !== 'paint') {
+          continue;
+        }
+        colorGroupIds[idx] = override.colorGroupId;
+        tones[idx] = clampedToneByIdx[TONE_KEY_TO_INDEX[override.tone]];
+      }
+      if (layer.pixels.size > 0) {
+        hasVisibleLayerBelow = true;
+      }
+    } else {
+      // layer.kind === 'auto'
+      const hasOverrides = layer.pixels.size > 0;
+
+      if (!hasVisibleLayerBelow) {
+        // Fast path when no visible pixels exist underneath: no per-pixel Map lookup
+        for (let i = 0; i < autoLen; i++) {
+          const autoId = autoColorGroupIds[i];
+          if (autoId >= 0) {
+            colorGroupIds[i] = autoId;
+            const rawToneIdx = i < autoTonesLen ? autoTones[i] : TONE_NORMAL;
+            tones[i] =
+              rawToneIdx <= 2 ? clampedToneByIdx[rawToneIdx] : clampedToneByIdx[TONE_NORMAL];
+          }
+        }
+        if (hasOverrides) {
+          for (const [idx, override] of layer.pixels) {
+            if (idx < 0 || idx >= totalPixels) {
+              continue;
+            }
+            if (override.kind === 'paint') {
+              colorGroupIds[idx] = override.colorGroupId;
+              tones[idx] = clampedToneByIdx[TONE_KEY_TO_INDEX[override.tone]];
+            } else {
+              colorGroupIds[idx] = -1;
+              tones[idx] = TONE_NORMAL;
+            }
+          }
+        }
+      } else if (!hasOverrides) {
+        // Visible layer below, no overrides on auto layer: only write opaque auto pixels
+        for (let i = 0; i < autoLen; i++) {
+          const autoId = autoColorGroupIds[i];
+          if (autoId >= 0) {
+            colorGroupIds[i] = autoId;
+            const rawToneIdx = i < autoTonesLen ? autoTones[i] : TONE_NORMAL;
+            tones[i] =
+              rawToneIdx <= 2 ? clampedToneByIdx[rawToneIdx] : clampedToneByIdx[TONE_NORMAL];
+          }
+        }
+      } else {
+        // Visible layer below AND overrides on auto layer: preserve lower pixels through empty holes & autoId < 0
+        for (let i = 0; i < autoLen; i++) {
+          const override = layer.pixels.get(i);
+          if (override !== undefined) {
+            if (override.kind === 'paint') {
+              colorGroupIds[i] = override.colorGroupId;
+              tones[i] = clampedToneByIdx[TONE_KEY_TO_INDEX[override.tone]];
+            }
+            continue;
+          }
+
+          const autoId = autoColorGroupIds[i];
+          if (autoId >= 0) {
+            colorGroupIds[i] = autoId;
+            const rawToneIdx = i < autoTonesLen ? autoTones[i] : TONE_NORMAL;
+            tones[i] =
+              rawToneIdx <= 2 ? clampedToneByIdx[rawToneIdx] : clampedToneByIdx[TONE_NORMAL];
+          }
+        }
+
+        if (autoLen < totalPixels) {
+          for (const [idx, override] of layer.pixels) {
+            if (idx >= autoLen && idx < totalPixels && override.kind === 'paint') {
+              colorGroupIds[idx] = override.colorGroupId;
+              tones[idx] = clampedToneByIdx[TONE_KEY_TO_INDEX[override.tone]];
+            }
+          }
+        }
+      }
+
+      hasVisibleLayerBelow = true;
+    }
+  }
+
+  const paletteBgGroup =
+    backgroundFill.kind === 'palette' ? groupById.get(backgroundFill.colorGroupId) : undefined;
+  const paletteBgGroupId =
+    paletteBgGroup !== undefined && backgroundFill.kind === 'palette'
+      ? backgroundFill.colorGroupId
+      : -1;
+  const paletteBgToneKey: ToneKey =
+    backgroundFill.kind === 'palette'
+      ? resolveEffectiveTone(backgroundFill.tone, staircaseMode)
+      : 'normal';
+  const paletteBgToneIdx = TONE_KEY_TO_INDEX[paletteBgToneKey];
+  const paletteBgRgb = paletteBgGroup ? paletteBgGroup.tones[paletteBgToneKey] : null;
+
+  const byColorGroup: Record<number, number> = {};
+  let filledBlocks = 0;
+  let emptyPixels = 0;
+
+  for (let i = 0; i < totalPixels; i++) {
+    const outIdx = i * 4;
+    const gid = colorGroupIds[i];
+
+    if (gid < 0) {
+      if (paletteBgGroup !== undefined && paletteBgRgb !== null) {
+        colorGroupIds[i] = paletteBgGroupId;
+        tones[i] = paletteBgToneIdx;
+        rgba[outIdx] = paletteBgRgb[0];
+        rgba[outIdx + 1] = paletteBgRgb[1];
+        rgba[outIdx + 2] = paletteBgRgb[2];
+        rgba[outIdx + 3] = 255;
+        byColorGroup[paletteBgGroupId] = (byColorGroup[paletteBgGroupId] ?? 0) + 1;
+        filledBlocks += 1;
+      } else {
+        colorGroupIds[i] = -1;
+        tones[i] = TONE_NORMAL;
+        rgba[outIdx] = 0;
+        rgba[outIdx + 1] = 0;
+        rgba[outIdx + 2] = 0;
+        rgba[outIdx + 3] = 0;
+        emptyPixels += 1;
+      }
+      continue;
+    }
+
+    const group = groupById.get(gid);
+    if (group === undefined) {
+      colorGroupIds[i] = -1;
+      tones[i] = TONE_NORMAL;
+      rgba[outIdx] = 0;
+      rgba[outIdx + 1] = 0;
+      rgba[outIdx + 2] = 0;
+      rgba[outIdx + 3] = 0;
+      emptyPixels += 1;
+      continue;
+    }
+
+    const toneKey: ToneKey = TONE_INDEX_TO_KEY[tones[i]] ?? 'normal';
+    const rgb = group.tones[toneKey];
+    rgba[outIdx] = rgb[0];
+    rgba[outIdx + 1] = rgb[1];
+    rgba[outIdx + 2] = rgb[2];
+    rgba[outIdx + 3] = 255;
+    byColorGroup[gid] = (byColorGroup[gid] ?? 0) + 1;
     filledBlocks += 1;
   }
 

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { HelpCircle } from 'lucide-react';
-import { isStartupModalVisible, useMapartStore } from '../../store/useMapartStore';
+import { useMapartStore } from '../../store/useMapartStore';
 
 interface InfoTooltipProps {
   content: React.ReactNode;
@@ -30,15 +30,21 @@ export const InfoTooltip: React.FC<InfoTooltipProps> = ({
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const tooltipRef = useRef<HTMLDivElement | null>(null);
   const blockedByShellModal = useMapartStore(
-    (s) => !s.projectHydrated || s.replaceConfirmModalOpen || isStartupModalVisible(s),
+    (s) => !s.projectHydrated || s.replaceConfirmModalOpen,
+  );
+  const overlayModalOpen = useMapartStore(
+    (s) => s.cropperModalOpen || s.exportModalOpen || s.materialsModalOpen,
   );
 
   useEffect(() => {
-    if (blockedByShellModal || (open && triggerRef.current?.closest('[inert]'))) {
+    if (!open) return;
+    const isInert = Boolean(triggerRef.current?.closest('[inert]'));
+    const insideDialog = Boolean(triggerRef.current?.closest('[role="dialog"]'));
+    if (blockedByShellModal || isInert || (overlayModalOpen && !insideDialog)) {
       setOpen(false);
       setPinned(false);
     }
-  }, [blockedByShellModal, open]);
+  }, [blockedByShellModal, overlayModalOpen, open]);
 
   const updatePosition = useCallback(() => {
     const trigger = triggerRef.current;

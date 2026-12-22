@@ -1,18 +1,19 @@
 import React, { useEffect } from 'react';
-import { AlertTriangle, Upload, X } from 'lucide-react';
+import { AlertTriangle, FilePlus2, RefreshCw, Upload, X } from 'lucide-react';
 import { useTranslation } from '../../i18n/useTranslation';
 import { formatCountNumber } from '../palette/formatCounts';
+import { useBackdropClose } from './useBackdropClose';
 
-export type PendingImageReplace =
-  | { kind: 'picker' }
-  | { kind: 'drop'; file: File };
+export type PendingImageReplace = { kind: 'picker' } | { kind: 'drop'; file: File };
 
-interface ConfirmReplaceImageModalProps {
+export interface ConfirmReplaceImageModalProps {
   pending: PendingImageReplace | null;
   hasCurrentImage: boolean;
   currentImageName: string | null;
   overridesCount: number;
-  onConfirm: () => void;
+  layersCount?: number;
+  onOpenInNewTab: () => void;
+  onReplaceCurrent: () => void;
   onCancel: () => void;
 }
 
@@ -21,10 +22,13 @@ export const ConfirmReplaceImageModal: React.FC<ConfirmReplaceImageModalProps> =
   hasCurrentImage,
   currentImageName,
   overridesCount,
-  onConfirm,
+  layersCount = 1,
+  onOpenInNewTab,
+  onReplaceCurrent,
   onCancel,
 }) => {
   const { locale, t } = useTranslation();
+  const backdropClose = useBackdropClose(onCancel);
 
   useEffect(() => {
     if (!pending) return;
@@ -50,27 +54,23 @@ export const ConfirmReplaceImageModal: React.FC<ConfirmReplaceImageModalProps> =
           count: formattedOverrides,
         })
       : t('replaceImage.descWithImage', { name: safeImageName })
-    : t('replaceImage.descWithEditsOnly', { count: formattedOverrides });
-
-  const confirmLabel =
-    pending.kind === 'picker'
-      ? t('replaceImage.confirmPick')
-      : hasCurrentImage
-        ? t('replaceImage.confirmDrop')
-        : t('replaceImage.confirmLoad');
+    : overridesCount === 0 && layersCount > 1
+      ? t('replaceImage.descWithLayersOnly', {
+          layers: formatCountNumber(layersCount, locale),
+        })
+      : t('replaceImage.descWithEditsOnly', { count: formattedOverrides });
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="replace-image-modal-title"
-      onPointerDown={(e) => e.stopPropagation()}
-      onClick={onCancel}
+      {...backdropClose}
       className="fixed inset-0 z-[55] flex items-center justify-center p-4 bg-black/65 backdrop-blur-xs select-none"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-[var(--bg-panel)] text-[var(--text-primary)] rounded-3xl border border-[var(--border-subtle)] shadow-2xl overflow-hidden"
+        className="w-full max-w-lg bg-[var(--bg-panel)] text-[var(--text-primary)] rounded-3xl border border-[var(--border-subtle)] shadow-2xl overflow-hidden"
       >
         {/* Header */}
         <div className="flex items-center justify-between gap-3 px-5 sm:px-6 h-16 border-b border-[var(--border-subtle)]">
@@ -112,22 +112,30 @@ export const ConfirmReplaceImageModal: React.FC<ConfirmReplaceImageModalProps> =
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-2.5 px-5 sm:px-6 py-3.5 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60">
+        <div className="flex flex-wrap items-center justify-end gap-2 px-5 sm:px-6 py-3.5 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60">
           <button
             type="button"
             onClick={onCancel}
-            className="h-11 px-5 rounded-xl text-sm font-medium bg-[var(--bg-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+            className="h-11 px-4 rounded-xl text-sm font-medium bg-[var(--bg-subtle)] hover:bg-[var(--bg-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
           >
             {t('common.cancel')}
           </button>
           <button
             type="button"
-            autoFocus
-            onClick={onConfirm}
-            className="h-11 px-5 inline-flex items-center gap-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/25 transition-colors cursor-pointer"
+            onClick={onReplaceCurrent}
+            className="h-11 px-4 inline-flex items-center gap-2 rounded-xl text-sm font-semibold bg-amber-500/12 hover:bg-amber-500/20 border border-amber-500/35 text-amber-700 dark:text-amber-300 transition-colors cursor-pointer"
           >
-            <Upload className="h-4 w-4 shrink-0" />
-            <span>{confirmLabel}</span>
+            <RefreshCw className="h-4 w-4 shrink-0" />
+            <span>{t('replaceImage.replaceCurrent')}</span>
+          </button>
+          <button
+            type="button"
+            autoFocus
+            onClick={onOpenInNewTab}
+            className="h-11 px-4 inline-flex items-center gap-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-500/25 transition-colors cursor-pointer"
+          >
+            <FilePlus2 className="h-4 w-4 shrink-0" />
+            <span>{t('replaceImage.openInNewTab')}</span>
           </button>
         </div>
       </div>

@@ -41,6 +41,20 @@ export interface BuildMapartRegionsParams {
   segmentY?: number;
 }
 
+export interface MapartHeightmap {
+  width: number;
+  height: number;
+  /** Length = width * height; -1 for empty pixels, >= 0 for visible map blocks */
+  heights: Int16Array;
+  /** Minimum Y among visible map blocks (0 when empty) */
+  minY: number;
+  /** Maximum Y across ALL schematic blocks including supports & noobline (0 when empty) */
+  maxY: number;
+  /** True schematic Y-height: maxY + 1 when hasBlocks, 0 when empty */
+  totalHeight: number;
+  hasBlocks: boolean;
+}
+
 const SEGMENT_SIZE = 128;
 
 interface RunNode {
@@ -637,4 +651,147 @@ export function buildMapartRegions(params: BuildMapartRegionsParams): BuiltRegio
   }
 
   return regions;
+}
+
+/**
+ * Computes the exact 3D heightmap for a mapart canvas using the identical staircasing
+ * and support-block placement logic as `buildMapartRegions(..., mode: 'unified_single')`.
+ *
+ * Guarantees `totalHeight === buildMapartRegions(..., mode: 'unified_single')[0].sizeY`
+ * whenever at least one map block exists, and `totalHeight === 0` on an empty canvas.
+ */
+export function computeHeightmap(
+  params: Omit<BuildMapartRegionsParams, 'mode' | 'segmentX' | 'segmentY'>,
+): MapartHeightmap {
+  const {
+    width,
+    height,
+    colorGroupIds,
+    tones,
+    selectedBlocks,
+    colorGroups,
+    settings,
+  } = params;
+
+  if (width <= 0 || height <= 0) {
+    return {
+      width: Math.max(0, width),
+      height: Math.max(0, height),
+      heights: new Int16Array(0),
+      minY: 0,
+      maxY: 0,
+      totalHeight: 0,
+      hasBlocks: false,
+    };
+  }
+
+  const totalPixels = width * height;
+  const heights = new Int16Array(totalPixels).fill(-1);
+  const hasVisible = new Uint8Array(totalPixels);
+
+  const blockLookup = buildBlockLookup(colorGroups, selectedBlocks);
+  const supportBlockId = normalizeBlockId(settings.supportBlockId, 'cobblestone');
+  const supportBlockProps = findSupportBlockProps(supportBlockId, colorGroups);
+  const staircaseMode = settings.staircaseMode;
+  const whereSupportBlocks = settings.whereSupportBlocks;
+
+  let hasBlocks = false;
+  let rawAllMinY = Number.POSITIVE_INFINITY;
+  let rawAllMaxY = Number.NEGATIVE_INFINITY;
+  let rawVisibleMinY = Number.POSITIVE_INFINITY;
+
+  for (let x = 0; x < width; x++) {
+    let row = 0;
+    while (row < height) {
+      const idx = row * width + x;
+      const groupId = colorGroupIds[idx];
+      if (groupId < 0 || !blockLookup.has(groupId)) {
+        row++;
+        continue;
+      }
+
+      const rStart = row;
+      while (row < height) {
+        const curGroupId = colorGroupIds[row * width + x];
+        if (curGroupId < 0 || !blockLookup.has(curGroupId)) {
+          break;
+        }
+        row++;
+      }
+      const rEnd = row - 1;
+
+      const runEntries = buildRunEntries(
+        x,
+        rStart,
+        rEnd,
+        width,
+        colorGroupIds,
+        tones,
+        blockLookup,
+        staircaseMode,
+        whereSupportBlocks,
+        supportBlockId,
+        supportBlockProps,
+      );
+
+      for (let i = 0; i < runEntries.length; i++) {
+        const entry = runEntries[i];
+        hasBlocks = true;
+        if (entry.y < rawAllMinY) rawAllMinY = entry.y;
+        if (entry.y > rawAllMaxY) rawAllMaxY = entry.y;
+
+        if (!entry.isSupport && !entry.isNoobline) {
+          const pixelIdx = (entry.z - 1) * width + entry.x;
+          heights[pixelIdx] = entry.y;
+          hasVisible[pixelIdx] = 1;
+          if (entry.y < rawVisibleMinY) rawVisibleMinY = entry.y;
+        }
+      }
+    }
+  }
+
+  if (!hasBlocks) {
+    return {
+      width,
+      height,
+      heights,
+      minY: 0,
+      maxY: 0,
+      totalHeight: 0,
+      hasBlocks: false,
+    };
+  }
+
+  const isGlobalPlane =
+    staircaseMode === 'OFF' ||
+    staircaseMode === 'FULL_DARK' ||
+    staircaseMode === 'FULL_LIGHT';
+  const shift =
+    isGlobalPlane && rawAllMinY !== 0 && rawAllMinY !== Number.POSITIVE_INFINITY
+      ? -rawAllMinY
+      : 0;
+
+  if (shift !== 0) {
+    for (let i = 0; i < totalPixels; i++) {
+      if (hasVisible[i] === 1) {
+        heights[i] += shift;
+      }
+    }
+  }
+
+  const maxY = Math.max(0, rawAllMaxY + shift);
+  const minY =
+    rawVisibleMinY !== Number.POSITIVE_INFINITY
+      ? Math.max(0, rawVisibleMinY + shift)
+      : 0;
+
+  return {
+    width,
+    height,
+    heights,
+    minY,
+    maxY,
+    totalHeight: maxY + 1,
+    hasBlocks: true,
+  };
 }

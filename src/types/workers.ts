@@ -2,6 +2,7 @@ import type {
   BackgroundFillConfig,
   ColorGroup,
   ExportOptions,
+  MapartLayer,
   MaterialCounts,
   McVersionInfo,
   PixelOverride,
@@ -117,6 +118,18 @@ export interface RenderPipelineApplyInput {
   autoColorGroupIds: Int16Array;
   autoTones: Uint8Array;
   overrides: ReadonlyMap<number, PixelOverride>;
+  backgroundFill: BackgroundFillConfig;
+  selectedBlocks: Record<number, string | null>;
+  colorGroups: ColorGroup[];
+  settings: RenderSettings;
+}
+
+export interface CompositeLayersInput {
+  width: number;
+  height: number;
+  autoColorGroupIds: Int16Array;
+  autoTones: Uint8Array;
+  layers: readonly MapartLayer[];
   backgroundFill: BackgroundFillConfig;
   selectedBlocks: Record<number, string | null>;
   colorGroups: ColorGroup[];

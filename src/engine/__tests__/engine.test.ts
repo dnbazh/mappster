@@ -3,6 +3,7 @@ import { PALETTE_DATA, buildDefaultSelectedBlocks } from '../../data/paletteLoad
 import {
   TONE_KEY_TO_INDEX,
   type ColorGroup,
+  type MapartLayer,
   type PixelOverride,
   type RenderSettings,
 } from '../../types/mapart';
@@ -16,8 +17,12 @@ import { DITHER_METHOD_LIST, ditherImageToMap } from '../dithering';
 import { computeCropRect, preprocessSourceToTarget } from '../preprocessing';
 import {
   applyOverridesAndResolve,
+  compositeLayersAndResolve,
   computeSupportBlockCounts,
+  resolveCompositePixelExcludingLayer,
   resolveEffectivePixel,
+  resolveLayerBuffers,
+  resolveLayerPixelAt,
 } from '../renderPipeline';
 import { RenderWorkerManager } from '../workerManager';
 
@@ -1206,6 +1211,332 @@ describe('renderPipeline (overrides, backgroundFill, and rebane support block co
         makeBaseSettings({ staircaseMode: 'OFF', whereSupportBlocks: 'ALL_OPTIMIZED' }),
       ),
     ).toBe(1);
+  });
+
+  it('achieves bit-for-bit equivalence between compositeLayersAndResolve and applyOverridesAndResolve', () => {
+    const width = 4;
+    const height = 4;
+    const autoIds = new Int16Array([
+      -1, 1, 2, 4,
+      1, 2, -1, 5,
+      2, 4, 5, 1,
+      -1, 1, 2, 4,
+    ]);
+    const autoTones = new Uint8Array([
+      1, 0, 1, 2,
+      2, 1, 0, 2,
+      0, 1, 2, 0,
+      1, 2, 0, 1,
+    ]);
+    const overrides = new Map<number, PixelOverride>([
+      [1, { kind: 'empty' }], // erased auto pixel
+      [3, { kind: 'paint', colorGroupId: 5, tone: 'dark' }], // painted over auto
+      [6, { kind: 'paint', colorGroupId: 4, tone: 'light' }], // painted over transparent auto
+      [14, { kind: 'paint', colorGroupId: 9999, tone: 'normal' }], // unknown groupId edge case
+    ]);
+    const autoLayer: MapartLayer = {
+      id: 'layer-auto',
+      name: 'Base',
+      kind: 'auto',
+      visible: true,
+      pixels: overrides,
+    };
+
+    for (const backgroundFill of [
+      { kind: 'transparent' as const },
+      { kind: 'palette' as const, colorGroupId: 5, tone: 'light' as const },
+    ]) {
+      for (const staircaseMode of ['CLASSIC', 'OFF', 'FULL_DARK'] as const) {
+        const settings = makeBaseSettings({
+          backgroundFill,
+          staircaseMode,
+          whereSupportBlocks: 'ALL_OPTIMIZED',
+        });
+
+        const legacy = applyOverridesAndResolve({
+          width,
+          height,
+          autoColorGroupIds: autoIds,
+          autoTones,
+          overrides,
+          backgroundFill,
+          selectedBlocks,
+          colorGroups,
+          settings,
+        });
+
+        const composited = compositeLayersAndResolve({
+          width,
+          height,
+          autoColorGroupIds: autoIds,
+          autoTones,
+          layers: [autoLayer],
+          backgroundFill,
+          selectedBlocks,
+          colorGroups,
+          settings,
+        });
+
+        expect(composited.colorGroupIds).toEqual(legacy.colorGroupIds);
+        expect(composited.tones).toEqual(legacy.tones);
+        expect(composited.rgba).toEqual(legacy.rgba);
+        expect(composited.counts).toEqual(legacy.counts);
+      }
+    }
+  });
+
+  it('composites multi-layer stacks bottom-to-top, excludes hidden layers, and lets lower layers show through auto holes', () => {
+    const width = 4;
+    const height = 2;
+    const autoIds = new Int16Array([
+      -1, 1, 1, 1,
+      1, 1, -1, 1,
+    ]);
+    const autoTones = new Uint8Array([
+      1, 0, 1, 2,
+      1, 1, 1, 0,
+    ]);
+
+    const bottomPaint: MapartLayer = {
+      id: 'bottom-paint',
+      name: 'Underlay',
+      kind: 'paint',
+      visible: true,
+      pixels: new Map<number, PixelOverride>([
+        [0, { kind: 'paint', colorGroupId: 4, tone: 'light' }], // under auto -1 -> visible!
+        [1, { kind: 'paint', colorGroupId: 4, tone: 'dark' }], // covered by opaque auto -> hidden!
+        [2, { kind: 'paint', colorGroupId: 5, tone: 'light' }], // under auto { kind: 'empty' } hole -> visible!
+        [3, { kind: 'paint', colorGroupId: 2, tone: 'normal' }], // covered by auto paint -> hidden!
+      ]),
+    };
+
+    const autoLayer: MapartLayer = {
+      id: 'auto',
+      name: 'Auto',
+      kind: 'auto',
+      visible: true,
+      pixels: new Map<number, PixelOverride>([
+        [2, { kind: 'empty' }], // hole MUST let bottomPaint (group 5, light) show through!
+        [3, { kind: 'paint', colorGroupId: 2, tone: 'dark' }], // painted on auto covers bottomPaint
+        [5, { kind: 'empty' }], // hole with nothing below -> falls through to backgroundFill
+      ]),
+    };
+
+    const hiddenTop: MapartLayer = {
+      id: 'hidden-top',
+      name: 'Hidden',
+      kind: 'paint',
+      visible: false,
+      pixels: new Map<number, PixelOverride>([
+        [0, { kind: 'paint', colorGroupId: 2, tone: 'normal' }],
+        [7, { kind: 'paint', colorGroupId: 2, tone: 'normal' }],
+      ]),
+    };
+
+    const topPaint: MapartLayer = {
+      id: 'top-paint',
+      name: 'Overlay',
+      kind: 'paint',
+      visible: true,
+      pixels: new Map<number, PixelOverride>([
+        [4, { kind: 'paint', colorGroupId: 4, tone: 'normal' }], // covers auto
+        [6, { kind: 'empty' }], // stray empty entry on paint layer must not overwrite lower layers
+      ]),
+    };
+
+    const settings = makeBaseSettings({
+      staircaseMode: 'CLASSIC',
+      whereSupportBlocks: 'NONE',
+      backgroundFill: { kind: 'transparent' },
+    });
+
+    const result = compositeLayersAndResolve({
+      width,
+      height,
+      autoColorGroupIds: autoIds,
+      autoTones,
+      layers: [bottomPaint, autoLayer, hiddenTop, topPaint],
+      backgroundFill: { kind: 'transparent' },
+      selectedBlocks,
+      colorGroups,
+      settings,
+    });
+
+    // Pixel 0: bottomPaint (4, light) shows through auto -1; hiddenTop ignored
+    expect(result.colorGroupIds[0]).toBe(4);
+    expect(result.tones[0]).toBe(TONE_KEY_TO_INDEX.light);
+    // Pixel 1: opaque auto (1, dark) covers bottomPaint
+    expect(result.colorGroupIds[1]).toBe(1);
+    expect(result.tones[1]).toBe(TONE_KEY_TO_INDEX.dark);
+    // Pixel 2: bottomPaint (5, light) shows through auto { kind: 'empty' } hole
+    expect(result.colorGroupIds[2]).toBe(5);
+    expect(result.tones[2]).toBe(TONE_KEY_TO_INDEX.light);
+    // Pixel 3: auto paint override (2, dark) covers bottomPaint
+    expect(result.colorGroupIds[3]).toBe(2);
+    expect(result.tones[3]).toBe(TONE_KEY_TO_INDEX.dark);
+    // Pixel 4: topPaint (4, normal) covers auto
+    expect(result.colorGroupIds[4]).toBe(4);
+    expect(result.tones[4]).toBe(TONE_KEY_TO_INDEX.normal);
+    // Pixel 5: auto hole with nothing below -> empty (-1, alpha 0)
+    expect(result.colorGroupIds[5]).toBe(-1);
+    expect(result.rgba[5 * 4 + 3]).toBe(0);
+    // Pixel 6: auto -1 with nothing below -> empty (-1, alpha 0)
+    expect(result.colorGroupIds[6]).toBe(-1);
+    expect(result.rgba[6 * 4 + 3]).toBe(0);
+    // Pixel 7: auto (1, dark); hiddenTop excluded
+    expect(result.colorGroupIds[7]).toBe(1);
+    expect(result.tones[7]).toBe(TONE_KEY_TO_INDEX.dark);
+
+    // MaterialCounts reflect visible composited pixels only (hiddenTop excluded)
+    expect(result.counts.emptyPixels).toBe(2);
+    expect(result.counts.byColorGroup[1]).toBe(2); // idx 1, 7
+    expect(result.counts.byColorGroup[2]).toBe(1); // idx 3
+    expect(result.counts.byColorGroup[4]).toBe(2); // idx 0, 4
+    expect(result.counts.byColorGroup[5]).toBe(1); // idx 2
+
+    // Palette backgroundFill fills remaining transparent pixels (idx 5 and 6)
+    const paletteBg = { kind: 'palette' as const, colorGroupId: 5, tone: 'dark' as const };
+    const withBg = compositeLayersAndResolve({
+      width,
+      height,
+      autoColorGroupIds: autoIds,
+      autoTones,
+      layers: [bottomPaint, autoLayer, hiddenTop, topPaint],
+      backgroundFill: paletteBg,
+      selectedBlocks,
+      colorGroups,
+      settings: makeBaseSettings({ backgroundFill: paletteBg, whereSupportBlocks: 'NONE' }),
+    });
+    expect(withBg.counts.emptyPixels).toBe(0);
+    expect(withBg.colorGroupIds[5]).toBe(5);
+    expect(withBg.tones[5]).toBe(TONE_KEY_TO_INDEX.dark);
+    expect(withBg.colorGroupIds[6]).toBe(5);
+    expect(withBg.counts.byColorGroup[5]).toBe(3);
+
+    // All layers hidden -> only backgroundFill remains
+    const allHidden = compositeLayersAndResolve({
+      width,
+      height,
+      autoColorGroupIds: autoIds,
+      autoTones,
+      layers: [{ ...autoLayer, visible: false }, { ...bottomPaint, visible: false }],
+      backgroundFill: { kind: 'transparent' },
+      selectedBlocks,
+      colorGroups,
+      settings,
+    });
+    expect(allHidden.counts.emptyPixels).toBe(8);
+    expect(allHidden.counts.totalBlocks).toBe(0);
+  });
+
+  it('supports single-layer lookups, sparse layer buffers, and excluding-layer composite preview', () => {
+    const width = 2;
+    const height = 2;
+    const autoIds = new Int16Array([1, -1, 2, 1]);
+    const autoTones = new Uint8Array([0, 1, 2, 1]);
+
+    const autoLayer: MapartLayer = {
+      id: 'auto',
+      name: 'Auto',
+      kind: 'auto',
+      visible: true,
+      pixels: new Map<number, PixelOverride>([
+        [0, { kind: 'empty' }],
+        [1, { kind: 'paint', colorGroupId: 4, tone: 'light' }],
+      ]),
+    };
+
+    const paintLayer: MapartLayer = {
+      id: 'paint-1',
+      name: 'Paint 1',
+      kind: 'paint',
+      visible: true,
+      pixels: new Map<number, PixelOverride>([
+        [0, { kind: 'paint', colorGroupId: 5, tone: 'dark' }],
+        [2, { kind: 'paint', colorGroupId: 4, tone: 'light' }],
+        [3, { kind: 'empty' }],
+      ]),
+    };
+
+    const hiddenLayer: MapartLayer = {
+      id: 'paint-hidden',
+      name: 'Hidden',
+      kind: 'paint',
+      visible: false,
+      pixels: new Map<number, PixelOverride>([
+        [0, { kind: 'paint', colorGroupId: 2, tone: 'normal' }],
+      ]),
+    };
+
+    // resolveLayerPixelAt: strict single-layer lookup (no backgroundFill)
+    expect(resolveLayerPixelAt(autoLayer, 0, autoIds, autoTones)).toBeNull(); // erased hole
+    expect(resolveLayerPixelAt(autoLayer, 1, autoIds, autoTones)).toEqual({
+      colorGroupId: 4,
+      tone: 'light',
+    });
+    expect(resolveLayerPixelAt(autoLayer, 1, autoIds, autoTones, 'OFF')).toEqual({
+      colorGroupId: 4,
+      tone: 'normal',
+    });
+    expect(resolveLayerPixelAt(autoLayer, 2, autoIds, autoTones)).toEqual({
+      colorGroupId: 2,
+      tone: 'light',
+    });
+    expect(resolveLayerPixelAt(autoLayer, -1, autoIds, autoTones)).toBeNull();
+    expect(resolveLayerPixelAt(autoLayer, 4, autoIds, autoTones)).toBeNull();
+
+    expect(resolveLayerPixelAt(paintLayer, 0, autoIds, autoTones)).toEqual({
+      colorGroupId: 5,
+      tone: 'dark',
+    });
+    expect(resolveLayerPixelAt(paintLayer, 0, autoIds, autoTones, 'FULL_LIGHT')).toEqual({
+      colorGroupId: 5,
+      tone: 'light',
+    });
+    expect(resolveLayerPixelAt(paintLayer, 1, autoIds, autoTones)).toBeNull();
+    expect(resolveLayerPixelAt(paintLayer, 3, autoIds, autoTones)).toBeNull();
+
+    // resolveLayerBuffers: sparse paint & auto layers with staircase clamping
+    const paintBuf = resolveLayerBuffers(paintLayer, width, height, autoIds, autoTones, 'OFF');
+    expect(Array.from(paintBuf.colorGroupIds)).toEqual([5, -1, 4, -1]);
+    expect(Array.from(paintBuf.tones)).toEqual([1, 1, 1, 1]);
+
+    const autoBuf = resolveLayerBuffers(autoLayer, width, height, autoIds, autoTones, 'CLASSIC');
+    expect(Array.from(autoBuf.colorGroupIds)).toEqual([-1, 4, 2, 1]);
+    expect(Array.from(autoBuf.tones)).toEqual([1, 2, 2, 1]);
+
+    // resolveCompositePixelExcludingLayer: live eraser underlay preview
+    const stack = [autoLayer, paintLayer, hiddenLayer];
+    const paletteBg = { kind: 'palette' as const, colorGroupId: 5, tone: 'light' as const };
+
+    // Excluding paintLayer at idx 2 reveals autoLayer underneath (2, light)
+    expect(
+      resolveCompositePixelExcludingLayer(2, stack, 'paint-1', autoIds, autoTones, {
+        kind: 'transparent',
+      }),
+    ).toEqual({ colorGroupId: 2, tone: 'light' });
+
+    // Excluding paintLayer at idx 0: autoLayer has hole, hiddenLayer skipped -> falls back to backgroundFill
+    expect(
+      resolveCompositePixelExcludingLayer(0, stack, 'paint-1', autoIds, autoTones, {
+        kind: 'transparent',
+      }),
+    ).toBeNull();
+    expect(
+      resolveCompositePixelExcludingLayer(0, stack, 'paint-1', autoIds, autoTones, paletteBg, 'OFF'),
+    ).toEqual({ colorGroupId: 5, tone: 'normal' });
+
+    // Excluding autoLayer at idx 2 still sees visible paintLayer ABOVE it
+    expect(
+      resolveCompositePixelExcludingLayer(2, stack, 'auto', autoIds, autoTones, {
+        kind: 'transparent',
+      }),
+    ).toEqual({ colorGroupId: 4, tone: 'light' });
+
+    // Out-of-bounds returns null even with palette backgroundFill
+    expect(
+      resolveCompositePixelExcludingLayer(99, stack, 'paint-1', autoIds, autoTones, paletteBg),
+    ).toBeNull();
   });
 });
 

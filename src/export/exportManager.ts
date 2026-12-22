@@ -128,6 +128,18 @@ function buildElectronFileFilters(
   if (lower.endsWith('.zip')) {
     return [{ name: 'ZIP Archive', extensions: ['zip'] }];
   }
+  if (lower.endsWith('.png')) {
+    return [{ name: 'PNG Image', extensions: ['png'] }];
+  }
+  if (lower.endsWith('.md')) {
+    return [{ name: 'Markdown Table', extensions: ['md'] }];
+  }
+  if (lower.endsWith('.csv')) {
+    return [{ name: 'CSV Table', extensions: ['csv'] }];
+  }
+  if (lower.endsWith('.mappster')) {
+    return [{ name: 'Mappster Project', extensions: ['mappster'] }];
+  }
   return undefined;
 }
 

@@ -2,6 +2,7 @@
   "name": "mappster",
   "version": "1.0.0",
   "private": true,
+  "license": "GPL-3.0-only",
   "description": "Modern adaptive PWA & Desktop studio for creating Minecraft 26.3-26.4.1 map arts with native Litematica v7 and Structure NBT export",
   "type": "module",
   "main": "dist-electron/main.cjs",
@@ -24,6 +25,7 @@
     "pako": "^2.1.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "three": "^0.188.0",
     "zustand": "^5.0.4"
   },
   "devDependencies": {
@@ -32,6 +34,7 @@
     "@types/pako": "^2.0.3",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
+    "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^4.5.0",
     "electron": "^36.3.1",
     "electron-builder": "^26.0.12",

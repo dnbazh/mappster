@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { isStartupModalVisible, useMapartStore } from '../../store/useMapartStore';
-import { BRUSH_SIZES } from './useCanvasGestures';
+import { useMapartStore } from '../../store/useMapartStore';
+import { BRUSH_SIZES, isAltEyedropperActive } from './useCanvasGestures';
 
 function isEditableTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
@@ -17,20 +17,24 @@ interface UseKeyboardShortcutsOptions {
 export function useKeyboardShortcuts({ onFitToView }: UseKeyboardShortcutsOptions) {
   const [spaceHeld, setSpaceHeld] = useState(false);
   const [altHeld, setAltHeld] = useState(false);
+  const [shiftHeld, setShiftHeld] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const state = useMapartStore.getState();
 
-      // Disable canvas hotkeys before hydration, when a modal/mobile drawer is open, or while typing
+      // Disable canvas hotkeys before hydration, on welcome tab, when a modal/mobile drawer is open, or while typing
       if (
         !state.projectHydrated ||
-        isStartupModalVisible(state) ||
+        state.activeTabMode === 'new' ||
         state.replaceConfirmModalOpen ||
         state.cropperModalOpen ||
         state.exportModalOpen ||
+        state.materialsModalOpen ||
+        state.preview3dModalOpen ||
         state.mobilePanel !== 'none' ||
-        isEditableTarget(e.target)
+        isEditableTarget(e.target) ||
+        (typeof document !== 'undefined' && Boolean(document.querySelector('[aria-modal="true"]')))
       ) {
         return;
       }
@@ -43,8 +47,21 @@ export function useKeyboardShortcuts({ onFitToView }: UseKeyboardShortcutsOption
         return;
       }
 
-      if (e.key === 'Alt') {
+      const isAltKey = e.key === 'Alt' || e.code === 'AltLeft' || e.code === 'AltRight';
+      const isShiftKey = e.key === 'Shift' || e.code === 'ShiftLeft' || e.code === 'ShiftRight';
+
+      if (isAltKey) {
+        if (isAltEyedropperActive(state.activeTool, true)) {
+          e.preventDefault();
+        }
         setAltHeld(true);
+        if (e.shiftKey) setShiftHeld(true);
+        return;
+      }
+
+      if (isShiftKey) {
+        setShiftHeld(true);
+        if (e.altKey) setAltHeld(true);
         return;
       }
 
@@ -106,6 +123,10 @@ export function useKeyboardShortcuts({ onFitToView }: UseKeyboardShortcutsOption
           e.preventDefault();
           state.setActiveTool('eraser');
           return;
+        case 'KeyG':
+          e.preventDefault();
+          state.setActiveTool('fill');
+          return;
         case 'KeyM':
           e.preventDefault();
           state.setActiveTool('select');
@@ -147,6 +168,9 @@ export function useKeyboardShortcuts({ onFitToView }: UseKeyboardShortcutsOption
           } else if (state.selection) {
             e.preventDefault();
             state.setSelection(null);
+          } else if (state.highlightedColorGroupId !== null) {
+            e.preventDefault();
+            state.setHighlightedColorGroup(null);
           }
           return;
         case 'Enter':
@@ -161,17 +185,24 @@ export function useKeyboardShortcuts({ onFitToView }: UseKeyboardShortcutsOption
     };
 
     const handleKeyUp = (e: KeyboardEvent) => {
+      const isAltKey = e.key === 'Alt' || e.code === 'AltLeft' || e.code === 'AltRight';
+      const isShiftKey = e.key === 'Shift' || e.code === 'ShiftLeft' || e.code === 'ShiftRight';
+
       if (e.code === 'Space') {
         setSpaceHeld(false);
       }
-      if (e.key === 'Alt') {
+      if (isAltKey || !e.altKey) {
         setAltHeld(false);
+      }
+      if (isShiftKey || !e.shiftKey) {
+        setShiftHeld(false);
       }
     };
 
     const handleBlur = () => {
       setSpaceHeld(false);
       setAltHeld(false);
+      setShiftHeld(false);
     };
 
     window.addEventListener('keydown', handleKeyDown);
@@ -184,5 +215,5 @@ export function useKeyboardShortcuts({ onFitToView }: UseKeyboardShortcutsOption
     };
   }, [onFitToView]);
 
-  return { spaceHeld, altHeld };
+  return { spaceHeld, altHeld, shiftHeld };
 }

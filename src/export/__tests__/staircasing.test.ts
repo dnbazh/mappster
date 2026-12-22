@@ -10,7 +10,11 @@ import type {
   StaircaseMode,
   SupportBlockMode,
 } from '../../types/mapart';
-import { buildMapartRegions, type PlacedBlock } from '../staircasing';
+import {
+  buildMapartRegions,
+  computeHeightmap,
+  type PlacedBlock,
+} from '../staircasing';
 
 function makeSettings(overrides: Partial<RenderSettings> = {}): RenderSettings {
   return {
@@ -700,5 +704,141 @@ describe('staircasing: all 5 modes & 4 support modes', () => {
         ).toBe(region.blocks.length);
       }
     }
+  });
+
+  it('computeHeightmap matches buildMapartRegions(unified_single).sizeY and visible block Y across all 20 staircase × support modes', () => {
+    const width = 5;
+    const height = 12;
+    const colorGroupIds = new Int16Array(width * height).fill(-1);
+    const tones = new Uint8Array(width * height).fill(1);
+
+    // Col 0: full column alternating solid & sand with varied tones
+    for (let r = 0; r < height; r++) {
+      colorGroupIds[r * width + 0] = r % 3 === 0 ? sandGroupId : solidGroupId;
+      tones[r * width + 0] = ((r * 2 + 1) % 3) as 0 | 1 | 2;
+    }
+    // Col 1: starts at row 0, air gap in middle, second run below
+    for (const r of [0, 1, 2, 6, 7, 8, 9]) {
+      colorGroupIds[r * width + 1] = r === 7 ? sandGroupId : solidGroupId;
+      tones[r * width + 1] = (r % 3) as 0 | 1 | 2;
+    }
+    // Col 2: starts after air gap (no noobline)
+    for (const r of [3, 4, 5]) {
+      colorGroupIds[r * width + 2] = sandGroupId;
+      tones[r * width + 2] = r === 4 ? 2 : 0;
+    }
+    // Col 3: completely empty
+    // Col 4: continuous upward light staircase
+    for (let r = 0; r < height; r++) {
+      colorGroupIds[r * width + 4] = solidGroupId;
+      tones[r * width + 4] = 2;
+    }
+
+    const staircaseModes: StaircaseMode[] = [
+      'OFF',
+      'CLASSIC',
+      'VALLEY',
+      'FULL_DARK',
+      'FULL_LIGHT',
+    ];
+    const supportModes: SupportBlockMode[] = [
+      'NONE',
+      'IMPORTANT',
+      'ALL_OPTIMIZED',
+      'ALL_DOUBLE_OPTIMIZED',
+    ];
+
+    for (const staircaseMode of staircaseModes) {
+      for (const whereSupportBlocks of supportModes) {
+        const settings = makeSettings({
+          staircaseMode,
+          whereSupportBlocks,
+          supportBlockId: 'cobblestone',
+        });
+
+        const [region] = buildMapartRegions({
+          width,
+          height,
+          colorGroupIds,
+          tones,
+          selectedBlocks: defaultSelected,
+          colorGroups,
+          settings,
+          mode: 'unified_single',
+        });
+
+        const hm = computeHeightmap({
+          width,
+          height,
+          colorGroupIds,
+          tones,
+          selectedBlocks: defaultSelected,
+          colorGroups,
+          settings,
+        });
+
+        expect(hm.width).toBe(width);
+        expect(hm.height).toBe(height);
+        expect(hm.hasBlocks).toBe(true);
+        expect(
+          hm.totalHeight,
+          `totalHeight mismatch for ${staircaseMode} × ${whereSupportBlocks}`,
+        ).toBe(region.sizeY);
+        expect(hm.maxY + 1).toBe(hm.totalHeight);
+        expect(hm.minY).toBeGreaterThanOrEqual(0);
+        expect(hm.minY).toBeLessThanOrEqual(hm.maxY);
+
+        // Verify every pixel's height equals the top block at (x, z = row + 1) or -1 for empty
+        const topByXZ = getTopBlockYByXZ(region.blocks);
+        for (let r = 0; r < height; r++) {
+          for (let x = 0; x < width; x++) {
+            const idx = r * width + x;
+            const topBlock = topByXZ.get(`${x},${r + 1}`);
+            if (colorGroupIds[idx] < 0) {
+              expect(hm.heights[idx]).toBe(-1);
+              expect(topBlock).toBeUndefined();
+            } else {
+              expect(topBlock).toBeDefined();
+              expect(
+                hm.heights[idx],
+                `Pixel (${x},${r}) Y mismatch for ${staircaseMode} × ${whereSupportBlocks}`,
+              ).toBe(topBlock!.y);
+            }
+          }
+        }
+      }
+    }
+  });
+
+  it('computeHeightmap handles empty canvases and zero dimensions cleanly', () => {
+    const empty = computeHeightmap({
+      width: 6,
+      height: 6,
+      colorGroupIds: new Int16Array(36).fill(-1),
+      tones: new Uint8Array(36),
+      selectedBlocks: defaultSelected,
+      colorGroups,
+      settings: makeSettings({ staircaseMode: 'VALLEY', whereSupportBlocks: 'ALL_OPTIMIZED' }),
+    });
+
+    expect(empty.hasBlocks).toBe(false);
+    expect(empty.totalHeight).toBe(0);
+    expect(empty.minY).toBe(0);
+    expect(empty.maxY).toBe(0);
+    expect(empty.heights).toHaveLength(36);
+    expect(Array.from(empty.heights).every((h) => h === -1)).toBe(true);
+
+    const zero = computeHeightmap({
+      width: 0,
+      height: 8,
+      colorGroupIds: new Int16Array(0),
+      tones: new Uint8Array(0),
+      selectedBlocks: defaultSelected,
+      colorGroups,
+      settings: makeSettings(),
+    });
+    expect(zero.hasBlocks).toBe(false);
+    expect(zero.totalHeight).toBe(0);
+    expect(zero.heights).toHaveLength(0);
   });
 });

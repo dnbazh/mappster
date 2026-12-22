@@ -1,5 +1,11 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
+  AlertTriangle,
+  ArrowUpDown,
+  Blocks,
+  Box,
+  Check,
   ChevronDown,
   Crop,
   Grid2x2,
@@ -9,15 +15,22 @@ import {
   Search,
   SlidersHorizontal,
   Sparkles,
+  X,
 } from 'lucide-react';
 import {
   ALL_SUPPORT_BLOCK_CANDIDATES,
   BLOCK_BY_ID,
   COLOR_GROUP_BY_ID,
+  PALETTE_DATA,
 } from '../../data/paletteLoader';
 import { DITHER_METHOD_LIST } from '../../engine/dithering';
+import { computeHeightmap } from '../../export/staircasing';
 import { useTranslation } from '../../i18n/useTranslation';
-import { useMapartStore } from '../../store/useMapartStore';
+import {
+  buildEffectiveBlocks,
+  createDefaultSettings,
+  useMapartStore,
+} from '../../store/useMapartStore';
 import type {
   BackgroundBlendMode,
   SettingsSectionId,
@@ -25,7 +38,8 @@ import type {
   SupportBlockMode,
 } from '../../types/mapart';
 import { BlockSprite } from '../common/BlockSprite';
-import { rgbToCss } from '../palette/formatCounts';
+import { NumberStepperInput } from '../common/NumberStepperInput';
+import { formatCountNumber, rgbToCss } from '../palette/formatCounts';
 import { InfoTooltip } from './InfoTooltip';
 import {
   BackgroundBlendDiagram,
@@ -170,14 +184,30 @@ const CollapsibleIsland: React.FC<CollapsibleIslandProps> = ({
         </div>
       </div>
 
-      {!collapsed && (
-        <div className="px-3.5 pb-3.5 pt-1 space-y-3 border-t border-[var(--border-subtle)]/60">
-          {children}
+      <div
+        className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+          collapsed ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr] opacity-100'
+        }`}
+      >
+        <div className="overflow-hidden min-h-0" inert={collapsed || undefined}>
+          <div className="px-3.5 pb-3.5 pt-1 space-y-3 border-t border-[var(--border-subtle)]/60">
+            {children}
+          </div>
         </div>
-      )}
+      </div>
     </section>
   );
 };
+
+interface SupportPopupCoords {
+  left: number;
+  width: number;
+  top?: number;
+  bottom?: number;
+  maxHeight: number;
+}
+
+const WORLD_HEIGHT_LIMIT = 384;
 
 export const SettingsSidebar: React.FC = () => {
   const { locale, t } = useTranslation();
@@ -186,15 +216,181 @@ export const SettingsSidebar: React.FC = () => {
   const sourceImage = useMapartStore((s) => s.sourceImage);
   const selectedBlocks = useMapartStore((s) => s.selectedBlocks);
   const rememberedBlocks = useMapartStore((s) => s.rememberedBlocks);
+  const resolvedColorGroupIds = useMapartStore((s) => s.resolvedColorGroupIds);
+  const resolvedTones = useMapartStore((s) => s.resolvedTones);
   const collapsedSections = useMapartStore((s) => s.collapsedSettingsSections);
   const updateSettings = useMapartStore((s) => s.updateSettings);
   const setCropperModalOpen = useMapartStore((s) => s.setCropperModalOpen);
+  const setPreview3dModalOpen = useMapartStore((s) => s.setPreview3dModalOpen);
   const toggleSettingsSection = useMapartStore((s) => s.toggleSettingsSection);
+  const modalOpen = useMapartStore(
+    (s) =>
+      s.cropperModalOpen ||
+      s.exportModalOpen ||
+      s.materialsModalOpen ||
+      s.replaceConfirmModalOpen ||
+      s.preview3dModalOpen,
+  );
 
   const [supportSearchOpen, setSupportSearchOpen] = useState(false);
   const [supportQuery, setSupportQuery] = useState('');
+  const [supportPopupCoords, setSupportPopupCoords] = useState<SupportPopupCoords | null>(null);
+
+  const supportTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const supportPopupRef = useRef<HTMLDivElement | null>(null);
+  const supportSearchInputRef = useRef<HTMLInputElement | null>(null);
 
   const selectedSupportBlock = BLOCK_BY_ID.get(settings.supportBlockId)?.block ?? null;
+
+  // Close support dropdown when any modal opens or the Support section collapses
+  useEffect(() => {
+    if (modalOpen || collapsedSections.support) {
+      setSupportSearchOpen(false);
+    }
+  }, [modalOpen, collapsedSections.support]);
+
+  // Position and reclamp floating Support Block dropdown portal on open / resize / scroll
+  useLayoutEffect(() => {
+    if (!supportSearchOpen) {
+      setSupportPopupCoords(null);
+      return;
+    }
+
+    const updatePosition = () => {
+      const trigger = supportTriggerRef.current;
+      if (!trigger) return;
+      const rect = trigger.getBoundingClientRect();
+      if (rect.width === 0 && rect.height === 0) {
+        setSupportSearchOpen(false);
+        return;
+      }
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const margin = 12;
+      const gap = 6;
+      const width = Math.min(rect.width, vw - margin * 2);
+      const left = Math.max(margin, Math.min(rect.left, vw - width - margin));
+      const spaceBelow = vh - rect.bottom - margin - gap;
+      const spaceAbove = rect.top - margin - gap;
+      const openAbove = spaceBelow < 280 && spaceAbove > spaceBelow;
+      const maxHeight = Math.max(160, Math.min(340, openAbove ? spaceAbove : spaceBelow));
+
+      if (openAbove) {
+        setSupportPopupCoords({
+          left,
+          width,
+          bottom: Math.max(margin, vh - rect.top + gap),
+          maxHeight,
+        });
+      } else {
+        setSupportPopupCoords({
+          left,
+          width,
+          top: Math.max(margin, rect.bottom + gap),
+          maxHeight,
+        });
+      }
+    };
+
+    const handleScroll = (e: Event) => {
+      if (e.target instanceof Node && supportPopupRef.current?.contains(e.target)) {
+        return;
+      }
+      updatePosition();
+    };
+
+    updatePosition();
+    window.addEventListener('resize', updatePosition);
+    window.addEventListener('scroll', handleScroll, true);
+    return () => {
+      window.removeEventListener('resize', updatePosition);
+      window.removeEventListener('scroll', handleScroll, true);
+    };
+  }, [supportSearchOpen]);
+
+  // Autofocus search input when support popup opens
+  useEffect(() => {
+    if (!supportSearchOpen) return;
+    const rafId = window.requestAnimationFrame(() => {
+      supportSearchInputRef.current?.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [supportSearchOpen]);
+
+  // Close support popup on outside click or Escape (capture phase prevents leaking to canvas/drawer)
+  useEffect(() => {
+    if (!supportSearchOpen) return;
+    const handleOutside = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (
+        supportPopupRef.current?.contains(target) ||
+        supportTriggerRef.current?.contains(target)
+      ) {
+        return;
+      }
+      setSupportSearchOpen(false);
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        setSupportSearchOpen(false);
+      }
+    };
+    window.addEventListener('pointerdown', handleOutside);
+    window.addEventListener('keydown', handleKey, true);
+    return () => {
+      window.removeEventListener('pointerdown', handleOutside);
+      window.removeEventListener('keydown', handleKey, true);
+    };
+  }, [supportSearchOpen]);
+
+  // Compute 3D build height (max Y span) for the Staircase section indicator
+  const mapWidth = settings.mapSizeX * 128;
+  const mapHeight = settings.mapSizeY * 128;
+  const staircaseMode = settings.staircaseMode;
+  const whereSupportBlocks = settings.whereSupportBlocks;
+
+  const heightmap = useMemo(() => {
+    if (collapsedSections.staircase || resolvedColorGroupIds.length < mapWidth * mapHeight) {
+      return {
+        width: 0,
+        height: 0,
+        heights: new Int16Array(0),
+        minY: 0,
+        maxY: 0,
+        totalHeight: 0,
+        hasBlocks: false,
+      };
+    }
+    const effectiveBlocks = buildEffectiveBlocks(selectedBlocks, rememberedBlocks);
+    return computeHeightmap({
+      width: mapWidth,
+      height: mapHeight,
+      colorGroupIds: resolvedColorGroupIds,
+      tones: resolvedTones,
+      selectedBlocks: effectiveBlocks,
+      colorGroups: PALETTE_DATA.colorGroups,
+      settings: {
+        ...createDefaultSettings(),
+        staircaseMode,
+        whereSupportBlocks,
+      },
+    });
+  }, [
+    collapsedSections.staircase,
+    mapWidth,
+    mapHeight,
+    resolvedColorGroupIds,
+    resolvedTones,
+    selectedBlocks,
+    rememberedBlocks,
+    staircaseMode,
+    whereSupportBlocks,
+  ]);
+
+  const exceedsHeightLimit = heightmap.totalHeight > WORLD_HEIGHT_LIMIT;
 
   const filteredSupportCandidates = useMemo(() => {
     const q = supportQuery.trim().toLowerCase();
@@ -292,19 +488,16 @@ export const SettingsSidebar: React.FC = () => {
             )}
             <span>{item.label}</span>
           </span>
-          <div className="flex items-center gap-1 shrink-0">
-            <input
-              type="number"
-              min={0}
-              max={200}
-              value={item.val}
-              disabled={!settings.preprocessingEnabled}
-              aria-label={item.label}
-              onChange={(e) => setSliderValue(item.key, clampChannelPercent(e.target.value))}
-              className="w-14 h-7 px-1.5 text-center font-mono tabular-nums text-xs rounded-md bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-indigo-500/70"
-            />
-            <span className="text-xs text-[var(--text-muted)]">%</span>
-          </div>
+          <NumberStepperInput
+            size="sm"
+            min={0}
+            max={200}
+            value={item.val}
+            suffix="%"
+            disabled={!settings.preprocessingEnabled}
+            ariaLabel={item.label}
+            onChange={(val) => setSliderValue(item.key, val)}
+          />
         </div>
         <input
           type="range"
@@ -513,66 +706,126 @@ export const SettingsSidebar: React.FC = () => {
             {t(`settings.staircase.${settings.staircaseMode}.desc`)}
           </div>
 
-          {/* More Staircasing Options toggle */}
-          <div className="flex items-center justify-between pt-0.5">
-            <span className="text-[13px] text-[var(--text-secondary)]">
-              {t('settings.staircase.moreOptions')}
-            </span>
-            <ToggleSwitch
-              checked={settings.moreStaircaseOptions}
-              onChange={(moreStaircaseOptions) => updateSettings({ moreStaircaseOptions })}
-              ariaLabel={t('settings.staircase.moreOptions')}
-            />
+          {/* 3D Build Height (max Y) Indicator */}
+          <div
+            className={`rounded-xl border px-3 py-2 space-y-1.5 transition-colors ${
+              exceedsHeightLimit
+                ? 'bg-amber-500/12 border-amber-500/45 text-amber-700 dark:text-amber-300'
+                : 'bg-[var(--bg-subtle)]/60 border-[var(--border-subtle)] text-[var(--text-secondary)]'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2 text-xs">
+              <span className="inline-flex items-center gap-1.5 font-medium min-w-0">
+                {exceedsHeightLimit ? (
+                  <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-500 dark:text-amber-400" />
+                ) : (
+                  <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-indigo-500 dark:text-indigo-400" />
+                )}
+                <span className="truncate font-mono font-semibold tabular-nums">
+                  {t('settings.staircase.maxHeight', {
+                    height: formatCountNumber(heightmap.totalHeight, locale),
+                  })}
+                </span>
+              </span>
+              {heightmap.hasBlocks && (
+                <span className="text-[11px] font-mono tabular-nums opacity-75 shrink-0">
+                  {exceedsHeightLimit ? `> ${WORLD_HEIGHT_LIMIT}` : `≤ ${WORLD_HEIGHT_LIMIT}`}
+                </span>
+              )}
+            </div>
+            {exceedsHeightLimit && (
+              <p className="text-[11px] leading-snug font-medium text-amber-700 dark:text-amber-300">
+                {t('settings.staircase.heightLimitWarning')}
+              </p>
+            )}
           </div>
 
-          {settings.moreStaircaseOptions && (
-            <div className="grid grid-cols-2 gap-2 pt-0.5">
-              {EXTRA_STAIRCASE_MODES.map((mode) => {
-                const active = settings.staircaseMode === mode;
-                return (
-                  <div
-                    key={mode}
-                    onClick={() => updateSettings({ staircaseMode: mode })}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        updateSettings({ staircaseMode: mode });
-                      }
-                    }}
-                    className={`relative rounded-xl px-2.5 pt-2.5 pb-2 border cursor-pointer transition-all flex flex-col items-center justify-between text-center gap-1.5 ${
-                      active
-                        ? 'bg-indigo-500/12 border-indigo-500/60 ring-1 ring-indigo-500/30'
-                        : 'bg-[var(--bg-subtle)]/60 border-[var(--border-subtle)] hover:bg-[var(--bg-hover)]'
-                    }`}
-                  >
-                    <span
-                      className="absolute top-1.5 right-1.5 inline-flex"
-                      onClick={(e) => e.stopPropagation()}
-                      onKeyDown={(e) => e.stopPropagation()}
-                    >
-                      <InfoTooltip
-                        size={14}
-                        title={t(`settings.staircase.${mode}`)}
-                        content={t(`settings.staircase.${mode}.tooltip`)}
-                      />
-                    </span>
-                    <span className="text-xs font-semibold leading-tight px-4 min-h-[28px] flex items-center justify-center">
-                      {t(`settings.staircase.${mode}`)}
-                    </span>
-                    <StaircaseDiagram mode={mode} className="mx-auto" />
-                  </div>
-                );
-              })}
+          {/* 3D Relief Preview Button */}
+          <button
+            type="button"
+            disabled={!heightmap.hasBlocks}
+            title={t('settings.staircase.open3dPreviewTooltip')}
+            onClick={() => setPreview3dModalOpen(true)}
+            className="w-full h-10 px-3.5 inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600/12 hover:bg-indigo-600/20 disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:bg-indigo-600/12 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 text-[13px] font-semibold leading-none transition-colors"
+          >
+            <Box className="h-4 w-4 shrink-0" />
+            <span className="leading-none">{t('settings.staircase.open3dPreview')}</span>
+          </button>
+
+          {/* More Staircasing Options toggle + Smooth Animated Extra Modes */}
+          <div>
+            <div className="flex items-center justify-between pt-0.5">
+              <span className="text-[13px] text-[var(--text-secondary)]">
+                {t('settings.staircase.moreOptions')}
+              </span>
+              <ToggleSwitch
+                checked={settings.moreStaircaseOptions}
+                onChange={(moreStaircaseOptions) => updateSettings({ moreStaircaseOptions })}
+                ariaLabel={t('settings.staircase.moreOptions')}
+              />
             </div>
-          )}
+
+            <div
+              className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                settings.moreStaircaseOptions
+                  ? 'grid-rows-[1fr] opacity-100'
+                  : 'grid-rows-[0fr] opacity-0'
+              }`}
+            >
+              <div
+                className="overflow-hidden min-h-0"
+                inert={!settings.moreStaircaseOptions || undefined}
+              >
+                <div className="grid grid-cols-2 gap-2 pt-2.5">
+                  {EXTRA_STAIRCASE_MODES.map((mode) => {
+                    const active = settings.staircaseMode === mode;
+                    return (
+                      <div
+                        key={mode}
+                        onClick={() => updateSettings({ staircaseMode: mode })}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            updateSettings({ staircaseMode: mode });
+                          }
+                        }}
+                        className={`relative rounded-xl px-2.5 pt-2.5 pb-2 border cursor-pointer transition-all flex flex-col items-center justify-between text-center gap-1.5 ${
+                          active
+                            ? 'bg-indigo-500/12 border-indigo-500/60 ring-1 ring-indigo-500/30'
+                            : 'bg-[var(--bg-subtle)]/60 border-[var(--border-subtle)] hover:bg-[var(--bg-hover)]'
+                        }`}
+                      >
+                        <span
+                          className="absolute top-1.5 right-1.5 inline-flex"
+                          onClick={(e) => e.stopPropagation()}
+                          onKeyDown={(e) => e.stopPropagation()}
+                        >
+                          <InfoTooltip
+                            size={14}
+                            title={t(`settings.staircase.${mode}`)}
+                            content={t(`settings.staircase.${mode}.tooltip`)}
+                          />
+                        </span>
+                        <span className="text-xs font-semibold leading-tight px-4 min-h-[28px] flex items-center justify-center">
+                          {t(`settings.staircase.${mode}`)}
+                        </span>
+                        <StaircaseDiagram mode={mode} className="mx-auto" />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
         </CollapsibleIsland>
 
         {/* 4. Support Blocks Island */}
         <CollapsibleIsland
           sectionId="support"
           title={t('settings.support.title')}
+          icon={<Blocks className="h-[18px] w-[18px] shrink-0 text-indigo-500 dark:text-indigo-400" />}
           tooltip={
             <InfoTooltip
               title={t('settings.support.title')}
@@ -627,15 +880,22 @@ export const SettingsSidebar: React.FC = () => {
             })}
           </div>
 
-          {/* Searchable Support Block Autocomplete Picker (always visible for northern noobline) */}
+          {/* Searchable Support Block Floating Portal Dropdown Picker (always visible for northern noobline) */}
           <div className="space-y-2 pt-0.5">
             <div className="text-[13px] text-[var(--text-muted)]">
               {t('settings.support.blockLabel')}
             </div>
             <button
+              ref={supportTriggerRef}
               type="button"
+              aria-expanded={supportSearchOpen}
+              aria-haspopup="listbox"
               onClick={() => setSupportSearchOpen((prev) => !prev)}
-              className="w-full h-10 px-3 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-hover)] border border-[var(--border-subtle)] flex items-center justify-between gap-2 text-[13px] transition-colors"
+              className={`w-full h-10 px-3 rounded-xl border flex items-center justify-between gap-2 text-[13px] transition-colors cursor-pointer ${
+                supportSearchOpen
+                  ? 'bg-indigo-500/12 border-indigo-500/50 text-[var(--text-primary)]'
+                  : 'bg-[var(--bg-subtle)] hover:bg-[var(--bg-hover)] border-[var(--border-subtle)]'
+              }`}
             >
               <span className="flex items-center gap-2.5 min-w-0">
                 <span className="rounded overflow-hidden shrink-0">
@@ -650,7 +910,7 @@ export const SettingsSidebar: React.FC = () => {
                 </span>
               </span>
               <ChevronDown
-                className={`h-4 w-4 text-[var(--text-muted)] transition-transform shrink-0 ${
+                className={`h-4 w-4 text-[var(--text-muted)] transition-transform duration-200 shrink-0 ${
                   supportSearchOpen ? 'rotate-180' : ''
                 }`}
               />
@@ -660,49 +920,6 @@ export const SettingsSidebar: React.FC = () => {
               <p className="text-xs leading-relaxed text-[var(--text-muted)] px-0.5">
                 {t('settings.support.nooblineHint')}
               </p>
-            )}
-
-            {supportSearchOpen && (
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-2.5 space-y-2">
-                <div className="relative">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 shrink-0 text-[var(--text-muted)]" />
-                  <input
-                    type="text"
-                    value={supportQuery}
-                    onChange={(e) => setSupportQuery(e.target.value)}
-                    placeholder={t('settings.support.blockSearchPlaceholder')}
-                    className="w-full h-9 pl-9 pr-3 rounded-lg text-[13px] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-indigo-500/70"
-                  />
-                </div>
-                <div className="max-h-48 overflow-y-auto studio-scroll space-y-1">
-                  {filteredSupportCandidates.map((blk) => {
-                    const active = blk.id === settings.supportBlockId;
-                    return (
-                      <button
-                        key={blk.id}
-                        type="button"
-                        onClick={() => {
-                          updateSettings({ supportBlockId: blk.id });
-                          setSupportSearchOpen(false);
-                          setSupportQuery('');
-                        }}
-                        className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-left text-[13px] transition-colors ${
-                          active
-                            ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-medium'
-                            : 'hover:bg-[var(--bg-hover)] text-[var(--text-primary)]'
-                        }`}
-                      >
-                        <span className="rounded overflow-hidden shrink-0">
-                          <BlockSprite block={blk} size={24} className="block rounded-none" />
-                        </span>
-                        <span className="truncate">
-                          {locale === 'ru' ? blk.nameRu : blk.nameEn}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
             )}
           </div>
         </CollapsibleIsland>
@@ -947,6 +1164,97 @@ export const SettingsSidebar: React.FC = () => {
           </div>
         </CollapsibleIsland>
       </div>
+      {/* Floating Support Block Dropdown Portal */}
+      {supportSearchOpen &&
+        createPortal(
+          <div
+            ref={supportPopupRef}
+            role="dialog"
+            aria-label={t('settings.support.blockLabel')}
+            style={{
+              position: 'fixed',
+              left: supportPopupCoords ? `${supportPopupCoords.left}px` : '-9999px',
+              width: supportPopupCoords ? `${supportPopupCoords.width}px` : '300px',
+              ...(supportPopupCoords?.top !== undefined
+                ? { top: `${supportPopupCoords.top}px` }
+                : supportPopupCoords?.bottom !== undefined
+                  ? { bottom: `${supportPopupCoords.bottom}px` }
+                  : { top: '-9999px' }),
+              maxHeight: supportPopupCoords ? `${supportPopupCoords.maxHeight}px` : '320px',
+              visibility: supportPopupCoords ? 'visible' : 'hidden',
+              zIndex: 52,
+            }}
+            className="rounded-2xl bg-[var(--bg-panel)] border border-[var(--glass-border)] shadow-[var(--shadow-float)] flex flex-col overflow-hidden text-[var(--text-primary)] select-none"
+          >
+            <div className="p-2.5 border-b border-[var(--border-subtle)] shrink-0">
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 shrink-0 text-[var(--text-muted)]" />
+                <input
+                  ref={supportSearchInputRef}
+                  type="text"
+                  value={supportQuery}
+                  onChange={(e) => setSupportQuery(e.target.value)}
+                  placeholder={t('settings.support.blockSearchPlaceholder')}
+                  className={`w-full h-9 pl-9 ${supportQuery ? 'pr-8' : 'pr-3'} rounded-xl text-[13px] bg-[var(--bg-subtle)] border border-[var(--border-subtle)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-indigo-500/70`}
+                />
+                {supportQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSupportQuery('')}
+                    aria-label={t('common.reset')}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 h-5 w-5 inline-flex items-center justify-center rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                  >
+                    <X className="h-3.5 w-3.5 shrink-0" />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div
+              role="listbox"
+              className="flex-1 min-h-0 overflow-y-auto studio-scroll p-2 space-y-1"
+            >
+              {filteredSupportCandidates.length === 0 ? (
+                <div className="py-5 text-center text-xs text-[var(--text-muted)]">
+                  {t('palette.noResults')}
+                </div>
+              ) : (
+                filteredSupportCandidates.map((blk) => {
+                  const active = blk.id === settings.supportBlockId;
+                  return (
+                    <button
+                      key={blk.id}
+                      type="button"
+                      role="option"
+                      aria-selected={active}
+                      onClick={() => {
+                        updateSettings({ supportBlockId: blk.id });
+                        setSupportSearchOpen(false);
+                        setSupportQuery('');
+                      }}
+                      className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left text-[13px] transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-indigo-500/15 ring-1 ring-indigo-500/50 text-indigo-600 dark:text-indigo-300 font-medium'
+                          : 'hover:bg-[var(--bg-hover)] text-[var(--text-primary)]'
+                      }`}
+                    >
+                      <span className="rounded overflow-hidden shrink-0 ring-1 ring-black/15 dark:ring-white/10">
+                        <BlockSprite block={blk} size={24} className="block rounded-none" />
+                      </span>
+                      <span className="flex-1 min-w-0 truncate">
+                        {locale === 'ru' ? blk.nameRu : blk.nameEn}
+                      </span>
+                      {active && (
+                        <Check className="h-4 w-4 text-indigo-500 dark:text-indigo-400 shrink-0" />
+                      )}
+                    </button>
+                  );
+                })
+              )}
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 };

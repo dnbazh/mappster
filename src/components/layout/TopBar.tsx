@@ -1,9 +1,14 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  Archive,
+  ChevronDown,
   Crop,
   Download,
+  FolderArchive,
+  FolderOpen,
   Moon,
   RotateCcw,
+  Save,
   Sun,
   Upload,
 } from 'lucide-react';
@@ -63,6 +68,9 @@ interface TopBarProps {
   onToggleLeft: () => void;
   onToggleRight: () => void;
   onOpenImagePicker: () => void;
+  onOpenProject: () => void;
+  onSaveActiveProject: () => void;
+  onSaveAllProjects: () => void;
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
@@ -71,6 +79,9 @@ export const TopBar: React.FC<TopBarProps> = ({
   onToggleLeft,
   onToggleRight,
   onOpenImagePicker,
+  onOpenProject,
+  onSaveActiveProject,
+  onSaveAllProjects,
 }) => {
   const { t } = useTranslation();
 
@@ -79,13 +90,46 @@ export const TopBar: React.FC<TopBarProps> = ({
   const isRendering = useMapartStore((s) => s.isRendering);
   const renderProgress = useMapartStore((s) => s.renderProgress);
   const lastRenderMs = useMapartStore((s) => s.lastRenderMs);
-  const overridesSize = useMapartStore((s) => s.overrides.size);
+  const manualEditCount = useMapartStore((s) => s.manualEditCount);
+  const tabsCount = useMapartStore((s) => s.tabs.length);
   const theme = useMapartStore((s) => s.theme);
 
   const setTheme = useMapartStore((s) => s.setTheme);
   const resetManualOverrides = useMapartStore((s) => s.resetManualOverrides);
   const setCropperModalOpen = useMapartStore((s) => s.setCropperModalOpen);
   const setExportModalOpen = useMapartStore((s) => s.setExportModalOpen);
+
+  const [projectMenuOpen, setProjectMenuOpen] = useState(false);
+  const projectMenuRef = useRef<HTMLDivElement | null>(null);
+  const projectTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!projectMenuOpen) return;
+
+    const handlePointerDown = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (projectMenuRef.current?.contains(target)) {
+        return;
+      }
+      setProjectMenuOpen(false);
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        setProjectMenuOpen(false);
+        projectTriggerRef.current?.focus();
+      }
+    };
+
+    window.addEventListener('pointerdown', handlePointerDown);
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => {
+      window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('keydown', handleKeyDown, true);
+    };
+  }, [projectMenuOpen]);
 
   const mapW = mapSizeX * 128;
   const mapH = mapSizeY * 128;
@@ -103,7 +147,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         </div>
       )}
 
-      {/* Left Cluster: Collapse Palette + Brand + Upload + Crop Badge */}
+      {/* Left Cluster: Collapse Palette + Brand + Project Menu + Upload + Crop Badge */}
       <div className="flex items-center gap-2 min-w-0">
         <button
           type="button"
@@ -129,6 +173,81 @@ export const TopBar: React.FC<TopBarProps> = ({
         </div>
 
         <div className="hidden sm:block h-6 w-px bg-[var(--border-subtle)] shrink-0" />
+
+        {/* Project Archive Dropdown Menu */}
+        <div ref={projectMenuRef} className="relative shrink-0">
+          <button
+            ref={projectTriggerRef}
+            type="button"
+            onClick={() => setProjectMenuOpen((prev) => !prev)}
+            aria-haspopup="menu"
+            aria-expanded={projectMenuOpen}
+            aria-label={t('project.menu')}
+            title={t('project.menuTooltip')}
+            className={`h-10 px-3 inline-flex items-center justify-center gap-2 rounded-xl border text-sm font-medium leading-none transition-colors shrink-0 ${
+              projectMenuOpen
+                ? 'bg-[var(--bg-hover)] border-indigo-500/50 text-[var(--text-primary)]'
+                : 'bg-[var(--bg-subtle)] hover:bg-[var(--bg-hover)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            <FolderArchive className="h-4 w-4 shrink-0 text-indigo-500 dark:text-indigo-400" />
+            <span className="hidden md:inline leading-none">{t('project.menu')}</span>
+            <ChevronDown
+              className={`h-4 w-4 shrink-0 transition-transform ${projectMenuOpen ? 'rotate-180' : ''}`}
+            />
+          </button>
+
+          {projectMenuOpen && (
+            <div
+              role="menu"
+              aria-label={t('project.menu')}
+              className="absolute left-0 top-full mt-1.5 z-50 min-w-[256px] p-1.5 rounded-xl bg-[var(--bg-panel)] border border-[var(--glass-border)] shadow-[var(--shadow-float)] flex flex-col gap-0.5"
+            >
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setProjectMenuOpen(false);
+                  onOpenProject();
+                }}
+                className="w-full h-10 px-3 rounded-lg inline-flex items-center gap-2.5 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] transition-colors text-left"
+              >
+                <FolderOpen className="h-4 w-4 shrink-0 text-indigo-500 dark:text-indigo-400" />
+                <span className="truncate">{t('project.open')}</span>
+              </button>
+
+              <div className="my-1 h-px bg-[var(--border-subtle)]" />
+
+              <button
+                type="button"
+                role="menuitem"
+                disabled={tabsCount < 1}
+                onClick={() => {
+                  setProjectMenuOpen(false);
+                  onSaveActiveProject();
+                }}
+                className="w-full h-10 px-3 rounded-lg inline-flex items-center gap-2.5 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-40 disabled:pointer-events-none transition-colors text-left"
+              >
+                <Save className="h-4 w-4 shrink-0 text-cyan-600 dark:text-cyan-400" />
+                <span className="truncate">{t('project.saveActive')}</span>
+              </button>
+
+              <button
+                type="button"
+                role="menuitem"
+                disabled={tabsCount < 1}
+                onClick={() => {
+                  setProjectMenuOpen(false);
+                  onSaveAllProjects();
+                }}
+                className="w-full h-10 px-3 rounded-lg inline-flex items-center gap-2.5 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-40 disabled:pointer-events-none transition-colors text-left"
+              >
+                <Archive className="h-4 w-4 shrink-0 text-amber-500 dark:text-amber-400" />
+                <span className="truncate">{t('project.saveAll', { count: tabsCount })}</span>
+              </button>
+            </div>
+          )}
+        </div>
 
         {/* Upload Image Button */}
         <button
@@ -171,17 +290,17 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Right Cluster: Reset Manual Edits + Language + Theme + Export + Collapse Settings */}
       <div className="flex items-center gap-2 shrink-0">
-        {overridesSize > 0 && (
+        {manualEditCount > 0 && (
           <button
             type="button"
             onClick={resetManualOverrides}
-            title={t('topBar.resetOverridesTooltip', { count: overridesSize })}
+            title={t('topBar.resetOverridesTooltip', { count: manualEditCount })}
             className="h-10 px-3 inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500/12 hover:bg-amber-500/20 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-sm font-medium leading-none transition-colors shrink-0"
           >
             <RotateCcw className="h-5 w-5 shrink-0" />
             <span className="hidden 2xl:inline leading-none">{t('topBar.resetOverrides')}</span>
             <span className="inline-flex items-center justify-center text-xs font-mono tabular-nums leading-none px-1.5 py-0.5 rounded-md bg-amber-500/20">
-              {overridesSize}
+              {manualEditCount}
             </span>
           </button>
         )}
@@ -213,9 +332,6 @@ export const TopBar: React.FC<TopBarProps> = ({
         >
           <Download className="h-5 w-5 shrink-0" />
           <span className="leading-none">{t('topBar.export')}</span>
-          <span className="hidden xl:inline-flex items-center justify-center text-xs font-mono leading-none opacity-90 bg-white/15 px-1.5 py-0.5 rounded-md">
-            {t('topBar.exportBadge')}
-          </span>
         </button>
 
         <button

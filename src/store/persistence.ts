@@ -15,23 +15,40 @@ import {
   type ExportFormat,
   type ExportLayout,
   type ExportPreferences,
+  type FloatingToolbarLayout,
+  type FloatingToolbarPos,
+  type LayerKind,
   type Locale,
   type PalettePreset,
   type PaletteSortField,
+  type PersistedLayerRecord,
   type PixelOverride,
   type RenderSettings,
+  type RightSidebarTab,
   type SortDirection,
   type StaircaseMode,
   type SupportBlockMode,
+  type TabMode,
   type ThemeMode,
   type ToneKey,
 } from '../types/mapart';
 
 export const LOCAL_STORAGE_KEY = 'mappster:v1:state';
+export const LOCAL_STORAGE_KEY_V2 = 'mappster:v2:state';
+export const MIGRATED_V1_TAB_ID = 'tab_migrated_1';
 export const IDB_NAME = 'mappster-db';
 export const IDB_VERSION = 1;
 export const IDB_STORE_NAME = 'project';
 export const IDB_RECORD_KEY = 'current';
+export const IDB_TAB_KEY_PREFIX = 'tab:';
+
+const MAX_PERSISTED_TABS = 50;
+const MAX_PERSISTED_LAYERS = 100;
+const MAX_TAB_ID_LENGTH = 64;
+const MAX_TAB_TITLE_LENGTH = 64;
+const MAX_LAYER_ID_LENGTH = 64;
+const MAX_LAYER_NAME_LENGTH = 64;
+const MAX_EXPORT_DESCRIPTION_LENGTH = 500;
 
 export interface PersistedLocalState {
   version: 1;
@@ -47,7 +64,41 @@ export interface PersistedLocalState {
   collapsedSettingsSections?: CollapsedSettingsSections;
   leftSidebarOpen?: boolean;
   rightSidebarOpen?: boolean;
+  rightSidebarTab?: RightSidebarTab;
   exportPreferences?: ExportPreferences;
+}
+
+export interface PersistedTabMeta {
+  id: string;
+  title: string;
+  customTitle: boolean;
+  mode: TabMode;
+  settings: RenderSettings;
+  selectedBlocks: Record<number, string | null>;
+  rememberedBlocks: Record<number, string>;
+  exportDescription: string;
+  floatingToolbarLayout?: FloatingToolbarLayout;
+}
+
+export interface PersistedLocalStateV2 {
+  version: 2;
+  locale: Locale;
+  theme: ThemeMode;
+  activeTabId: string;
+  tabs: PersistedTabMeta[];
+  customPresets: PalettePreset[];
+  paletteSortField?: PaletteSortField;
+  paletteSortDirection?: SortDirection;
+  countDisplayMode?: CountDisplayMode;
+  collapsedSettingsSections?: CollapsedSettingsSections;
+  leftSidebarOpen?: boolean;
+  rightSidebarOpen?: boolean;
+  rightSidebarTab?: RightSidebarTab;
+  exportPreferences?: ExportPreferences;
+}
+
+export interface LoadedLocalStateV2 extends Partial<Omit<PersistedLocalStateV2, 'version'>> {
+  migratedFromV1: boolean;
 }
 
 export interface PersistedImagePayload {
@@ -63,6 +114,8 @@ export interface PersistedProjectRecord {
   updatedAt: number;
   image: PersistedImagePayload | null;
   overrides: Array<[number, PixelOverride]>;
+  layers?: PersistedLayerRecord[];
+  activeLayerId?: string;
 }
 
 const VALID_LOCALES = new Set<Locale>(['ru', 'en']);
@@ -101,6 +154,9 @@ const VALID_SORT_DIRECTIONS = new Set<SortDirection>(['asc', 'desc']);
 const VALID_COUNT_MODES = new Set<CountDisplayMode>(['items', 'stacks', 'shulkers']);
 const VALID_EXPORT_FORMATS = new Set<ExportFormat>(['nbt', 'litematic']);
 const VALID_EXPORT_LAYOUTS = new Set<ExportLayout>(['single', 'split_zip']);
+const VALID_TAB_MODES = new Set<TabMode>(['new', 'canvas']);
+const VALID_RIGHT_SIDEBAR_TABS = new Set<RightSidebarTab>(['settings', 'layers']);
+const VALID_LAYER_KINDS = new Set<LayerKind>(['auto', 'paint']);
 
 export function createDefaultCollapsedSections(): CollapsedSettingsSections {
   return {
@@ -118,6 +174,38 @@ export function createDefaultExportPreferences(): ExportPreferences {
     format: 'litematic',
     layout: 'single',
     author: 'Mappster',
+  };
+}
+
+export function createDefaultFloatingToolbarLayout(): FloatingToolbarLayout {
+  return {
+    main: null,
+    context: null,
+  };
+}
+
+function sanitizeFloatingToolbarPos(raw: unknown): FloatingToolbarPos | null {
+  if (!isRecord(raw)) {
+    return null;
+  }
+  const { x, y } = raw;
+  if (typeof x !== 'number' || !Number.isFinite(x) || typeof y !== 'number' || !Number.isFinite(y)) {
+    return null;
+  }
+  return {
+    x: Math.round(clampFiniteNumber(x, -10000, 10000, 0)),
+    y: Math.round(clampFiniteNumber(y, -10000, 10000, 0)),
+  };
+}
+
+export function sanitizeFloatingToolbarLayout(raw: unknown): FloatingToolbarLayout {
+  const defaults = createDefaultFloatingToolbarLayout();
+  if (!isRecord(raw)) {
+    return defaults;
+  }
+  return {
+    main: sanitizeFloatingToolbarPos(raw.main),
+    context: sanitizeFloatingToolbarPos(raw.context),
   };
 }
 
@@ -216,9 +304,13 @@ function sanitizeBackgroundFill(
   return fallback;
 }
 
-function sanitizeSettings(raw: unknown, defaults: RenderSettings): RenderSettings {
+export function sanitizeSettings(raw: unknown, defaults: RenderSettings): RenderSettings {
   if (!isRecord(raw)) {
-    return { ...defaults, crop: { ...defaults.crop } };
+    return {
+      ...defaults,
+      crop: { ...defaults.crop },
+      backgroundFill: { ...defaults.backgroundFill },
+    };
   }
   const rawCrop = isRecord(raw.crop) ? raw.crop : {};
   const cropMode =
@@ -305,7 +397,7 @@ function sanitizeSettings(raw: unknown, defaults: RenderSettings): RenderSetting
   };
 }
 
-function sanitizeSelectedBlocks(
+export function sanitizeSelectedBlocks(
   raw: unknown,
   fallback: Record<number, string | null>,
 ): Record<number, string | null> {
@@ -326,7 +418,7 @@ function sanitizeSelectedBlocks(
   return out;
 }
 
-function sanitizeRememberedBlocks(
+export function sanitizeRememberedBlocks(
   raw: unknown,
   fallback: Record<number, string>,
 ): Record<number, string> {
@@ -386,6 +478,133 @@ function sanitizeCustomPresets(raw: unknown): PalettePreset[] {
   return out;
 }
 
+type GlobalLocalFields = Partial<
+  Pick<
+    PersistedLocalStateV2,
+    | 'locale'
+    | 'theme'
+    | 'customPresets'
+    | 'paletteSortField'
+    | 'paletteSortDirection'
+    | 'countDisplayMode'
+    | 'collapsedSettingsSections'
+    | 'leftSidebarOpen'
+    | 'rightSidebarOpen'
+    | 'rightSidebarTab'
+    | 'exportPreferences'
+  >
+>;
+
+function extractGlobalLocalFields(parsed: Record<string, unknown>): GlobalLocalFields {
+  const result: GlobalLocalFields = {};
+  if (typeof parsed.locale === 'string' && VALID_LOCALES.has(parsed.locale as Locale)) {
+    result.locale = parsed.locale as Locale;
+  }
+  if (typeof parsed.theme === 'string' && VALID_THEMES.has(parsed.theme as ThemeMode)) {
+    result.theme = parsed.theme as ThemeMode;
+  }
+  if (parsed.customPresets !== undefined) {
+    result.customPresets = sanitizeCustomPresets(parsed.customPresets);
+  }
+  if (
+    typeof parsed.paletteSortField === 'string' &&
+    VALID_SORT_FIELDS.has(parsed.paletteSortField as PaletteSortField)
+  ) {
+    result.paletteSortField = parsed.paletteSortField as PaletteSortField;
+  }
+  if (
+    typeof parsed.paletteSortDirection === 'string' &&
+    VALID_SORT_DIRECTIONS.has(parsed.paletteSortDirection as SortDirection)
+  ) {
+    result.paletteSortDirection = parsed.paletteSortDirection as SortDirection;
+  }
+  if (typeof parsed.countDisplayMode === 'string') {
+    if (VALID_COUNT_MODES.has(parsed.countDisplayMode as CountDisplayMode)) {
+      result.countDisplayMode = parsed.countDisplayMode as CountDisplayMode;
+    } else if (parsed.countDisplayMode === 'full') {
+      result.countDisplayMode = 'items';
+    }
+  }
+  if (parsed.collapsedSettingsSections !== undefined) {
+    result.collapsedSettingsSections = sanitizeCollapsedSections(
+      parsed.collapsedSettingsSections,
+    );
+  }
+  if (typeof parsed.leftSidebarOpen === 'boolean') {
+    result.leftSidebarOpen = parsed.leftSidebarOpen;
+  }
+  if (typeof parsed.rightSidebarOpen === 'boolean') {
+    result.rightSidebarOpen = parsed.rightSidebarOpen;
+  }
+  if (
+    typeof parsed.rightSidebarTab === 'string' &&
+    VALID_RIGHT_SIDEBAR_TABS.has(parsed.rightSidebarTab as RightSidebarTab)
+  ) {
+    result.rightSidebarTab = parsed.rightSidebarTab as RightSidebarTab;
+  }
+  if (parsed.exportPreferences !== undefined) {
+    result.exportPreferences = sanitizeExportPreferences(parsed.exportPreferences);
+  }
+  return result;
+}
+
+function sanitizePersistedTabs(
+  raw: unknown,
+  locale: Locale,
+  defaultSettings: RenderSettings,
+  defaultSelectedBlocks: Record<number, string | null>,
+  defaultRememberedBlocks: Record<number, string>,
+): PersistedTabMeta[] {
+  if (!Array.isArray(raw)) {
+    return [];
+  }
+  const out: PersistedTabMeta[] = [];
+  const seenIds = new Set<string>();
+  const prefix = locale === 'en' ? 'Mapart' : 'Мапарт';
+
+  for (const item of raw) {
+    if (out.length >= MAX_PERSISTED_TABS) {
+      break;
+    }
+    if (!isRecord(item)) {
+      continue;
+    }
+    const rawId = typeof item.id === 'string' ? item.id.trim().slice(0, MAX_TAB_ID_LENGTH) : '';
+    if (!rawId || seenIds.has(rawId)) {
+      continue;
+    }
+    seenIds.add(rawId);
+
+    const rawTitle =
+      typeof item.title === 'string' ? item.title.trim().slice(0, MAX_TAB_TITLE_LENGTH) : '';
+    const hasTitle = rawTitle.length > 0;
+    const title = hasTitle ? rawTitle : `${prefix} ${out.length + 1}`;
+    const customTitle = hasTitle && typeof item.customTitle === 'boolean' ? item.customTitle : false;
+    const mode: TabMode =
+      typeof item.mode === 'string' && VALID_TAB_MODES.has(item.mode as TabMode)
+        ? (item.mode as TabMode)
+        : 'new';
+    const exportDescription =
+      typeof item.exportDescription === 'string'
+        ? item.exportDescription.slice(0, MAX_EXPORT_DESCRIPTION_LENGTH)
+        : '';
+
+    out.push({
+      id: rawId,
+      title,
+      customTitle,
+      mode,
+      settings: sanitizeSettings(item.settings, defaultSettings),
+      selectedBlocks: sanitizeSelectedBlocks(item.selectedBlocks, defaultSelectedBlocks),
+      rememberedBlocks: sanitizeRememberedBlocks(item.rememberedBlocks, defaultRememberedBlocks),
+      exportDescription,
+      floatingToolbarLayout: sanitizeFloatingToolbarLayout(item.floatingToolbarLayout),
+    });
+  }
+
+  return out;
+}
+
 export function loadLocalState(
   defaultSettings: RenderSettings,
   defaultSelectedBlocks: Record<number, string | null>,
@@ -405,13 +624,7 @@ export function loadLocalState(
       return null;
     }
 
-    const result: Partial<Omit<PersistedLocalState, 'version'>> = {};
-    if (typeof parsed.locale === 'string' && VALID_LOCALES.has(parsed.locale as Locale)) {
-      result.locale = parsed.locale as Locale;
-    }
-    if (typeof parsed.theme === 'string' && VALID_THEMES.has(parsed.theme as ThemeMode)) {
-      result.theme = parsed.theme as ThemeMode;
-    }
+    const result: Partial<Omit<PersistedLocalState, 'version'>> = extractGlobalLocalFields(parsed);
     if (parsed.settings !== undefined) {
       result.settings = sanitizeSettings(parsed.settings, defaultSettings);
     }
@@ -423,42 +636,6 @@ export function loadLocalState(
         parsed.rememberedBlocks,
         defaultRememberedBlocks,
       );
-    }
-    if (parsed.customPresets !== undefined) {
-      result.customPresets = sanitizeCustomPresets(parsed.customPresets);
-    }
-    if (
-      typeof parsed.paletteSortField === 'string' &&
-      VALID_SORT_FIELDS.has(parsed.paletteSortField as PaletteSortField)
-    ) {
-      result.paletteSortField = parsed.paletteSortField as PaletteSortField;
-    }
-    if (
-      typeof parsed.paletteSortDirection === 'string' &&
-      VALID_SORT_DIRECTIONS.has(parsed.paletteSortDirection as SortDirection)
-    ) {
-      result.paletteSortDirection = parsed.paletteSortDirection as SortDirection;
-    }
-    if (typeof parsed.countDisplayMode === 'string') {
-      if (VALID_COUNT_MODES.has(parsed.countDisplayMode as CountDisplayMode)) {
-        result.countDisplayMode = parsed.countDisplayMode as CountDisplayMode;
-      } else if (parsed.countDisplayMode === 'full') {
-        result.countDisplayMode = 'items';
-      }
-    }
-    if (parsed.collapsedSettingsSections !== undefined) {
-      result.collapsedSettingsSections = sanitizeCollapsedSections(
-        parsed.collapsedSettingsSections,
-      );
-    }
-    if (typeof parsed.leftSidebarOpen === 'boolean') {
-      result.leftSidebarOpen = parsed.leftSidebarOpen;
-    }
-    if (typeof parsed.rightSidebarOpen === 'boolean') {
-      result.rightSidebarOpen = parsed.rightSidebarOpen;
-    }
-    if (parsed.exportPreferences !== undefined) {
-      result.exportPreferences = sanitizeExportPreferences(parsed.exportPreferences);
     }
     return result;
   } catch {
@@ -477,6 +654,104 @@ export function saveLocalState(state: Omit<PersistedLocalState, 'version'>): voi
       ...state,
     };
     storage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(payload));
+  } catch {
+    // Gracefully ignore QuotaExceededError / SecurityError in private browsing
+  }
+}
+
+export function loadLocalStateV2(
+  defaultSettings: RenderSettings,
+  defaultSelectedBlocks: Record<number, string | null>,
+  defaultRememberedBlocks: Record<number, string>,
+): LoadedLocalStateV2 | null {
+  const storage = getSafeLocalStorage();
+  if (!storage) {
+    return null;
+  }
+
+  try {
+    const rawV2 = storage.getItem(LOCAL_STORAGE_KEY_V2);
+    if (rawV2) {
+      const parsed: unknown = JSON.parse(rawV2);
+      if (isRecord(parsed) && parsed.version === 2) {
+        const globals = extractGlobalLocalFields(parsed);
+        const locale = globals.locale ?? 'ru';
+        const tabs = sanitizePersistedTabs(
+          parsed.tabs,
+          locale,
+          defaultSettings,
+          defaultSelectedBlocks,
+          defaultRememberedBlocks,
+        );
+        const result: LoadedLocalStateV2 = {
+          ...globals,
+          migratedFromV1: false,
+        };
+        if (tabs.length > 0) {
+          result.tabs = tabs;
+          const requestedActive =
+            typeof parsed.activeTabId === 'string' ? parsed.activeTabId.trim() : '';
+          result.activeTabId = tabs.some((t) => t.id === requestedActive)
+            ? requestedActive
+            : tabs[0].id;
+        }
+        return result;
+      }
+    }
+  } catch {
+    // Fall through to v1 migration attempt if v2 payload is malformed
+  }
+
+  const v1 = loadLocalState(defaultSettings, defaultSelectedBlocks, defaultRememberedBlocks);
+  if (!v1) {
+    return null;
+  }
+
+  const locale = v1.locale ?? 'ru';
+  const migratedTab: PersistedTabMeta = {
+    id: MIGRATED_V1_TAB_ID,
+    title: locale === 'en' ? 'Mapart 1' : 'Мапарт 1',
+    customTitle: false,
+    mode: 'new',
+    settings: v1.settings ?? sanitizeSettings(undefined, defaultSettings),
+    selectedBlocks: v1.selectedBlocks ?? { ...defaultSelectedBlocks },
+    rememberedBlocks: v1.rememberedBlocks ?? { ...defaultRememberedBlocks },
+    exportDescription: '',
+  };
+
+  const result: LoadedLocalStateV2 = {
+    migratedFromV1: true,
+    activeTabId: MIGRATED_V1_TAB_ID,
+    tabs: [migratedTab],
+  };
+  if (v1.locale !== undefined) result.locale = v1.locale;
+  if (v1.theme !== undefined) result.theme = v1.theme;
+  if (v1.customPresets !== undefined) result.customPresets = v1.customPresets;
+  if (v1.paletteSortField !== undefined) result.paletteSortField = v1.paletteSortField;
+  if (v1.paletteSortDirection !== undefined) result.paletteSortDirection = v1.paletteSortDirection;
+  if (v1.countDisplayMode !== undefined) result.countDisplayMode = v1.countDisplayMode;
+  if (v1.collapsedSettingsSections !== undefined) {
+    result.collapsedSettingsSections = v1.collapsedSettingsSections;
+  }
+  if (v1.leftSidebarOpen !== undefined) result.leftSidebarOpen = v1.leftSidebarOpen;
+  if (v1.rightSidebarOpen !== undefined) result.rightSidebarOpen = v1.rightSidebarOpen;
+  if (v1.rightSidebarTab !== undefined) result.rightSidebarTab = v1.rightSidebarTab;
+  if (v1.exportPreferences !== undefined) result.exportPreferences = v1.exportPreferences;
+
+  return result;
+}
+
+export function saveLocalStateV2(state: Omit<PersistedLocalStateV2, 'version'>): void {
+  const storage = getSafeLocalStorage();
+  if (!storage) {
+    return;
+  }
+  try {
+    const payload: PersistedLocalStateV2 = {
+      version: 2,
+      ...state,
+    };
+    storage.setItem(LOCAL_STORAGE_KEY_V2, JSON.stringify(payload));
   } catch {
     // Gracefully ignore QuotaExceededError / SecurityError in private browsing
   }
@@ -504,7 +779,7 @@ function openDatabase(): Promise<IDBDatabase | null> {
   });
 }
 
-function sanitizeOverrideEntry(entry: unknown): [number, PixelOverride] | null {
+export function sanitizeOverrideEntry(entry: unknown): [number, PixelOverride] | null {
   if (!Array.isArray(entry) || entry.length !== 2) {
     return null;
   }
@@ -537,6 +812,111 @@ function sanitizeOverrideEntry(entry: unknown): [number, PixelOverride] | null {
   return null;
 }
 
+export function sanitizePersistedLayers(
+  raw: unknown,
+  maxPixelIndex?: number,
+): PersistedLayerRecord[] {
+  if (!Array.isArray(raw)) {
+    return [];
+  }
+  const out: PersistedLayerRecord[] = [];
+  const seenIds = new Set<string>();
+  let seenAuto = false;
+
+  for (const item of raw) {
+    if (out.length >= MAX_PERSISTED_LAYERS) {
+      break;
+    }
+    if (!isRecord(item)) {
+      continue;
+    }
+    const rawId =
+      typeof item.id === 'string' ? item.id.trim().slice(0, MAX_LAYER_ID_LENGTH) : '';
+    if (!rawId || seenIds.has(rawId)) {
+      continue;
+    }
+    seenIds.add(rawId);
+
+    let kind: LayerKind =
+      typeof item.kind === 'string' && VALID_LAYER_KINDS.has(item.kind as LayerKind)
+        ? (item.kind as LayerKind)
+        : 'paint';
+    if (kind === 'auto') {
+      if (seenAuto) {
+        kind = 'paint';
+      } else {
+        seenAuto = true;
+      }
+    }
+
+    const rawName =
+      typeof item.name === 'string' ? item.name.trim().slice(0, MAX_LAYER_NAME_LENGTH) : '';
+    const hasName = rawName.length > 0;
+    const name = hasName ? rawName : kind === 'auto' ? 'Source' : `Layer ${out.length + 1}`;
+    const visible = typeof item.visible === 'boolean' ? item.visible : true;
+    const customName = hasName && typeof item.customName === 'boolean' ? item.customName : undefined;
+    const defaultNameIndex =
+      typeof item.defaultNameIndex === 'number' &&
+      Number.isInteger(item.defaultNameIndex) &&
+      item.defaultNameIndex > 0
+        ? item.defaultNameIndex
+        : undefined;
+
+    const pixels: Array<[number, PixelOverride]> = [];
+    if (Array.isArray(item.pixels)) {
+      const deduped = new Map<number, PixelOverride>();
+      for (const entry of item.pixels) {
+        const valid = sanitizeOverrideEntry(entry);
+        if (!valid) {
+          continue;
+        }
+        const [idx, ov] = valid;
+        if (maxPixelIndex !== undefined && idx >= maxPixelIndex) {
+          continue;
+        }
+        if (kind === 'paint' && ov.kind === 'empty') {
+          continue;
+        }
+        deduped.set(idx, ov);
+      }
+      for (const pair of deduped) {
+        pixels.push(pair);
+      }
+    }
+
+    const record: PersistedLayerRecord = {
+      id: rawId,
+      name,
+      kind,
+      visible,
+      pixels,
+    };
+    if (customName !== undefined) {
+      record.customName = customName;
+    }
+    if (defaultNameIndex !== undefined && customName !== true) {
+      record.defaultNameIndex = defaultNameIndex;
+    }
+    out.push(record);
+  }
+
+  return out;
+}
+
+export function sanitizeActiveLayerId(
+  raw: unknown,
+  layers: readonly PersistedLayerRecord[],
+): string | undefined {
+  if (layers.length === 0) {
+    return undefined;
+  }
+  const trimmed = typeof raw === 'string' ? raw.trim().slice(0, MAX_LAYER_ID_LENGTH) : '';
+  if (trimmed && layers.some((l) => l.id === trimmed)) {
+    return trimmed;
+  }
+  return layers[layers.length - 1].id;
+}
+
 function sanitizePersistedImage(raw: unknown): PersistedImagePayload | null {
   if (!isRecord(raw)) {
     return null;
@@ -566,7 +946,11 @@ function sanitizePersistedImage(raw: unknown): PersistedImagePayload | null {
   };
 }
 
-export async function loadProjectFromIndexedDB(): Promise<PersistedProjectRecord | null> {
+export function getTabIndexedDBKey(tabId: string): string {
+  return `${IDB_TAB_KEY_PREFIX}${tabId}`;
+}
+
+async function loadProjectRecordByKey(key: string): Promise<PersistedProjectRecord | null> {
   const db = await openDatabase();
   if (!db) {
     return null;
@@ -575,7 +959,7 @@ export async function loadProjectFromIndexedDB(): Promise<PersistedProjectRecord
     try {
       const tx = db.transaction(IDB_STORE_NAME, 'readonly');
       const store = tx.objectStore(IDB_STORE_NAME);
-      const req = store.get(IDB_RECORD_KEY);
+      const req = store.get(key);
       req.onsuccess = () => {
         const raw: unknown = req.result;
         if (!isRecord(raw) || raw.version !== 1) {
@@ -591,11 +975,16 @@ export async function loadProjectFromIndexedDB(): Promise<PersistedProjectRecord
             }
           }
         }
+        const layers =
+          raw.layers !== undefined ? sanitizePersistedLayers(raw.layers) : [];
+        const activeLayerId =
+          layers.length > 0 ? sanitizeActiveLayerId(raw.activeLayerId, layers) : undefined;
         resolve({
           version: 1,
           updatedAt: typeof raw.updatedAt === 'number' ? raw.updatedAt : Date.now(),
           image: sanitizePersistedImage(raw.image),
           overrides,
+          ...(layers.length > 0 ? { layers, activeLayerId } : {}),
         });
       };
       req.onerror = () => resolve(null);
@@ -615,7 +1004,8 @@ export async function loadProjectFromIndexedDB(): Promise<PersistedProjectRecord
   });
 }
 
-export async function saveProjectToIndexedDB(
+async function saveProjectRecordByKey(
+  key: string,
   payload: Omit<PersistedProjectRecord, 'version' | 'updatedAt'>,
 ): Promise<void> {
   const db = await openDatabase();
@@ -631,8 +1021,10 @@ export async function saveProjectToIndexedDB(
         updatedAt: Date.now(),
         image: payload.image,
         overrides: payload.overrides,
+        ...(payload.layers !== undefined ? { layers: payload.layers } : {}),
+        ...(payload.activeLayerId !== undefined ? { activeLayerId: payload.activeLayerId } : {}),
       };
-      store.put(record, IDB_RECORD_KEY);
+      store.put(record, key);
       tx.oncomplete = () => {
         db.close();
         resolve();
@@ -652,7 +1044,7 @@ export async function saveProjectToIndexedDB(
   });
 }
 
-export async function clearProjectInIndexedDB(): Promise<void> {
+async function deleteProjectRecordByKey(key: string): Promise<void> {
   const db = await openDatabase();
   if (!db) {
     return;
@@ -660,7 +1052,7 @@ export async function clearProjectInIndexedDB(): Promise<void> {
   return new Promise((resolve) => {
     try {
       const tx = db.transaction(IDB_STORE_NAME, 'readwrite');
-      tx.objectStore(IDB_STORE_NAME).delete(IDB_RECORD_KEY);
+      tx.objectStore(IDB_STORE_NAME).delete(key);
       tx.oncomplete = () => {
         db.close();
         resolve();
@@ -678,4 +1070,35 @@ export async function clearProjectInIndexedDB(): Promise<void> {
       resolve();
     }
   });
+}
+
+export async function loadTabProjectFromIndexedDB(
+  tabId: string,
+): Promise<PersistedProjectRecord | null> {
+  return loadProjectRecordByKey(getTabIndexedDBKey(tabId));
+}
+
+export async function saveTabProjectToIndexedDB(
+  tabId: string,
+  payload: Omit<PersistedProjectRecord, 'version' | 'updatedAt'>,
+): Promise<void> {
+  return saveProjectRecordByKey(getTabIndexedDBKey(tabId), payload);
+}
+
+export async function deleteTabProjectInIndexedDB(tabId: string): Promise<void> {
+  return deleteProjectRecordByKey(getTabIndexedDBKey(tabId));
+}
+
+export async function loadProjectFromIndexedDB(): Promise<PersistedProjectRecord | null> {
+  return loadProjectRecordByKey(IDB_RECORD_KEY);
+}
+
+export async function saveProjectToIndexedDB(
+  payload: Omit<PersistedProjectRecord, 'version' | 'updatedAt'>,
+): Promise<void> {
+  return saveProjectRecordByKey(IDB_RECORD_KEY, payload);
+}
+
+export async function clearProjectInIndexedDB(): Promise<void> {
+  return deleteProjectRecordByKey(IDB_RECORD_KEY);
 }
